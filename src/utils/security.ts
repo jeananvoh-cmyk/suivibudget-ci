@@ -51,9 +51,26 @@ export async function validateImageBinary(file: File): Promise<{ isValid: boolea
     return { isValid: true, format: 'image/webp' };
   }
 
+  // HEIC/HEIF (common on some phone cameras and gallery exports) is not
+  // decoded consistently by browser Image/Canvas APIs. Detect it explicitly
+  // so users receive an actionable message instead of a silent preview failure.
+  const isHeicContainer =
+    bytes[4] === 0x66 && bytes[5] === 0x74 && bytes[6] === 0x79 && bytes[7] === 0x70 &&
+    ['heic', 'heix', 'hevc', 'hevx', 'mif1', 'msf1'].some((brand) =>
+      String.fromCharCode(...bytes.slice(8, 12)) === brand
+    );
+
+  if (isHeicContainer) {
+    return {
+      isValid: false,
+      format: 'image/heic',
+      error: "Cette photo est au format HEIC/HEIF, qui n'est pas pris en charge de façon fiable par votre navigateur. Choisissez une version JPEG ou PNG, ou utilisez l'appareil photo avec le format JPEG.",
+    };
+  }
+
   return {
     isValid: false,
-    error: 'Format de fichier non sécurisé. Seules les photographies JPEG, PNG et WebP authentiques sont acceptées.',
+    error: 'Format de fichier non sécurisé. Formats acceptés : JPEG, PNG et WebP.',
   };
 }
 
