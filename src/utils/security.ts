@@ -51,9 +51,26 @@ export async function validateImageBinary(file: File): Promise<{ isValid: boolea
     return { isValid: true, format: 'image/webp' };
   }
 
+  // HEIC/HEIF (common on some phone cameras and gallery exports) is not
+  // decoded consistently by browser Image/Canvas APIs. Detect it explicitly
+  // so users receive an actionable message instead of a silent preview failure.
+  const isHeicContainer =
+    bytes[4] === 0x66 && bytes[5] === 0x74 && bytes[6] === 0x79 && bytes[7] === 0x70 &&
+    ['heic', 'heix', 'hevc', 'hevx', 'mif1', 'msf1'].some((brand) =>
+      String.fromCharCode(...bytes.slice(8, 12)) === brand
+    );
+
+  if (isHeicContainer) {
+    return {
+      isValid: false,
+      format: 'image/heic',
+      error: "Cette photo est au format HEIC/HEIF, qui n'est pas pris en charge de façon fiable par votre navigateur. Choisissez une version JPEG ou PNG, ou utilisez l'appareil photo avec le format JPEG.",
+    };
+  }
+
   return {
     isValid: false,
-    error: 'Format de fichier non sécurisé. Seules les photographies JPEG, PNG et WebP authentiques sont acceptées.',
+    error: 'Format de fichier non sécurisé. Formats acceptés : JPEG, PNG et WebP.',
   };
 }
 
@@ -91,48 +108,59 @@ export async function compressAndSanitizeImage(file: File, maxDimension = 1280, 
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (e) => {
+      const source = e.target?.result;
+      if (typeof source !== 'string' || !source.startsWith('data:image/')) {
+        reject(new Error("Le fichier image n'a pas pu être lu."));
+        return;
+      }
+
       const img = new Image();
       img.onload = () => {
-        let width = img.width;
-        let height = img.height;
-
-        if (width > maxDimension || height > maxDimension) {
-          if (width > height) {
-            height = Math.round((height * maxDimension) / width);
-            width = maxDimension;
-          } else {
-            width = Math.round((width * maxDimension) / height);
-            height = maxDimension;
-          }
-        }
-
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-
-        const ctx = canvas.getContext('2d');
-        if (!ctx) {
-          resolve(e.target?.result as string);
-          return;
-        }
-
-        ctx.drawImage(img, 0, 0, width, height);
-        let dataUrl: string;
         try {
-          dataUrl = canvas.toDataURL('image/webp', quality);
+          let width = img.width;
+          let height = img.height;
+          if (!width || !height) throw new Error("Dimensions de l'image invalides.");
+
+          if (width > maxDimension || height > maxDimension) {
+            if (width > height) {
+              height = Math.round((height * maxDimension) / width);
+              width = maxDimension;
+            } else {
+              width = Math.round((width * maxDimension) / height);
+              height = maxDimension;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+
+          const ctx = canvas.getContext('2d');
+          if (!ctx) throw new Error("Le traitement d'image n'est pas disponible sur cet appareil.");
+
+          ctx.drawImage(img, 0, 0, width, height);
+          let dataUrl = canvas.toDataURL('image/webp', quality);
           if (!dataUrl.startsWith('data:image/webp')) {
             dataUrl = canvas.toDataURL('image/jpeg', quality);
           }
-        } catch {
-          dataUrl = canvas.toDataURL('image/jpeg', quality);
+          if (!dataUrl.startsWith('data:image/webp') && !dataUrl.startsWith('data:image/jpeg')) {
+            throw new Error("Le navigateur n'a pas pu convertir la photo.");
+          }
+          resolve(dataUrl);
+        } catch (error) {
+          reject(error instanceof Error ? error : new Error("Échec du traitement de la photo."));
         }
-        resolve(dataUrl);
       };
-      img.onerror = () => reject(new Error("Impossible de décoder l'image fournie."));
-      img.src = e.target?.result as string;
+      img.onerror = () => reject(new Error("Impossible de décoder cette image. Si elle est au format HEIC/HEIF, choisissez une version JPEG ou PNG."));
+      img.src = source;
     };
     reader.onerror = () => reject(new Error("Erreur de lecture du fichier."));
-    reader.readAsDataURL(file);
+    reader.onabort = () => reject(new Error("La lecture du fichier a été interrompue."));
+    try {
+      reader.readAsDataURL(file);
+    } catch (error) {
+      reject(error instanceof Error ? error : new Error("Impossible de lire ce fichier."));
+    }
   });
 }
 

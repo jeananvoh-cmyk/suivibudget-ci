@@ -210,59 +210,68 @@ export const SendProofModal: React.FC<SendProofModalProps> = ({
   // Handle Photo Selection
   const handlePhotoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      setErrorMessage(null);
-      setIsProcessingMedia(true);
+    if (!file) return;
 
-      // 1. Validate binary signature
+    setErrorMessage(null);
+    setPreviewImage(null);
+    setIsProcessingMedia(true);
+
+    try {
+      // Keep binary reading inside the guarded block: arrayBuffer() can reject
+      // on mobile browsers or interrupted file reads.
       const validation = await validateImageBinary(file);
       if (!validation.isValid) {
-        setErrorMessage(validation.error || "Fichier d'image non valide.");
-        setIsProcessingMedia(false);
-        if (fileInputRef.current) fileInputRef.current.value = '';
-        if (cameraInputRef.current) cameraInputRef.current.value = '';
-        return;
+        throw new Error(validation.error || "Fichier d'image non valide.");
       }
 
-      try {
-        // 2. Compress and sanitize via Canvas
-        const sanitizedDataUrl = await compressAndSanitizeImage(file);
-        setPreviewImage(sanitizedDataUrl);
-        setPreviewVideo(null);
-        setVideoFile(null);
-        setMediaType('IMAGE');
-      } catch (err: any) {
-        setErrorMessage("Erreur lors du traitement de l'image : " + (err.message || ''));
-      } finally {
-        setIsProcessingMedia(false);
+      const sanitizedDataUrl = await compressAndSanitizeImage(file);
+      if (!sanitizedDataUrl?.startsWith('data:image/')) {
+        throw new Error("L'aperçu de la photo n'a pas pu être créé. Choisissez une autre image.");
       }
+
+      setPreviewImage(sanitizedDataUrl);
+      setPreviewVideo(null);
+      setVideoFile(null);
+      setMediaType('IMAGE');
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Erreur inconnue pendant la lecture de la photo.";
+      console.error('[CitizenProof] Photo selection/preview failed:', err);
+      setErrorMessage("Impossible de charger cette photo : " + message);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      if (cameraInputRef.current) cameraInputRef.current.value = '';
+    } finally {
+      setIsProcessingMedia(false);
     }
   };
 
   // Handle Secondary Photo Selection (Signboard or Landmark)
   const handleSecondaryPhotoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      setErrorMessage(null);
-      setIsProcessingMedia(true);
+    if (!file) return;
 
+    setErrorMessage(null);
+    setPreviewSecondaryImage(null);
+    setIsProcessingMedia(true);
+
+    try {
       const validation = await validateImageBinary(file);
       if (!validation.isValid) {
-        setErrorMessage(validation.error || "Fichier d'image secondaire non valide.");
-        setIsProcessingMedia(false);
-        if (secondaryFileInputRef.current) secondaryFileInputRef.current.value = '';
-        if (secondaryCameraInputRef.current) secondaryCameraInputRef.current.value = '';
-        return;
+        throw new Error(validation.error || "Fichier d'image secondaire non valide.");
       }
 
-      try {
-        const sanitizedDataUrl = await compressAndSanitizeImage(file);
-        setPreviewSecondaryImage(sanitizedDataUrl);
-      } catch (err: any) {
-        setErrorMessage("Erreur lors du traitement de l'image secondaire : " + (err.message || ''));
-      } finally {
-        setIsProcessingMedia(false);
+      const sanitizedDataUrl = await compressAndSanitizeImage(file);
+      if (!sanitizedDataUrl?.startsWith('data:image/')) {
+        throw new Error("L'aperçu de la photo secondaire n'a pas pu être créé.");
       }
+      setPreviewSecondaryImage(sanitizedDataUrl);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Erreur inconnue pendant la lecture de la photo.";
+      console.error('[CitizenProof] Secondary photo selection/preview failed:', err);
+      setErrorMessage("Impossible de charger cette photo : " + message);
+      if (secondaryFileInputRef.current) secondaryFileInputRef.current.value = '';
+      if (secondaryCameraInputRef.current) secondaryCameraInputRef.current.value = '';
+    } finally {
+      setIsProcessingMedia(false);
     }
   };
 
