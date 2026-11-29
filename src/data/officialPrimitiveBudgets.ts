@@ -223,7 +223,7 @@ export const OFFICIAL_PRIMITIVE_BUDGETS: Record<string, PrimitiveBudgetInfo> = {
     editor_source: "Abidjan.net / Le Nouveau Réveil",
     verification_status: "REPORTED",
     verification_note: "Le titre et le contexte rapportent environ 19,7 milliards FCFA, mais le corps de l'article présente une unité incohérente (« 19 764 660 milliards »). Le montant est donc arrondi et approximatif, non certifié ; ventilation masquée en attente d'une délibération primaire.",
-    session_notes: "L'article donne 19 764 660 avec une unité typographiquement incohérente ('milliards') mais le titre et le contexte établissent un budget de 19,7 milliards FCFA. La ventilation publiée comporte également des omissions d'unités ; elle n'est donc pas injectée comme montant exact.",
+    session_notes: "Le titre et le contexte rapportent environ 19,7 milliards FCFA. Le corps de l'article présente une unité incohérente ; le montant reste approximatif et la ventilation n'est pas publiée faute de délibération primaire vérifiée.",
   },
 
   // Danané (Commune)
