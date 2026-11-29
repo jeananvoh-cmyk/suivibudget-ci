@@ -465,7 +465,7 @@ describe('Financial Integrity & Data Sanitation (LOT 1)', () => {
       expect(cocody.total_voted_fcfa).toBe(19_764_660_000);
       expect(cocody.functioning_voted_fcfa).toBeNull();
       expect(cocody.investment_voted_fcfa).toBeNull();
-      expect(cocody.precision).toBe('EXACT');
+      expect(cocody.precision).toBe('APPROXIMATE');
     });
 
     it('Zero arbitrary split: no 65/35, 70/30 or fabricated ratios in institutions or budgets', () => {
