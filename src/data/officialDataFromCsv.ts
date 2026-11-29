@@ -2246,6 +2246,22 @@ export const ALL_COMMUNES_DATA: Institution[] = [
     "budget_functioning_fcfa": 224163617,
     "budget_investment_fcfa": 793621679,
     "total_budget_fcfa": 1017785296,
+    "state_grant_evidence": {
+      "budget_basis": "LFI",
+      "credit_nature": "Concours financiers de l'État — fonctionnement et investissement",
+      "institution_id": "inst-com-bingerville",
+      "fiscal_year": 2026,
+      "amount_fcfa": 1017785296,
+      "grant_type": "CONCOURS_ETAT",
+      "source": {
+        "document_title": "Loi de Finances 2026 — concours financiers aux collectivités territoriales",
+        "document_reference": "LFI 2026 — dotation nominative de Bingerville",
+        "source_url": "https://www.dgbf.ci/wp-content/uploads/2025/12/Loi-de-Finances-2026.pdf",
+        "pdf_page": 207,
+        "sha256": "f06035b6af6f15f1777b3e843198df2763f72fe9b15a04de1a16c4553a507d76",
+        "note": "Montant composé de 224 163 617 FCFA en fonctionnement et 793 621 679 FCFA en investissement ; somme arithmétique égale au total."
+      }
+    },
     "is_tax_quota_commune": false,
     "tax_quota_note": "Commune périphérique du District Autonome d'Abidjan bénéficiant d'une Dotation Globale d'Équipement (DGE) de 793 621 679 FCFA (28 chantiers de l'État) en complément de son budget primitif voté de 4,05 Md FCFA.",
     "leader_name": "DOUMBIA ISSOUF",
