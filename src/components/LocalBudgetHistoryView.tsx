@@ -2,6 +2,7 @@ import React from 'react';
 import { Institution } from '../types';
 import { 
   getLocalBudgetsForInstitution, 
+  getValidatedPublicBudgetNote,
   exportLocalBudgetsToCsv, 
   exportLocalBudgetsToJson 
 } from '../data/localBudgetsReferential';
@@ -223,11 +224,15 @@ export const LocalBudgetHistoryView: React.FC<LocalBudgetHistoryViewProps> = ({
                   </div>
                 </div>
 
-                {amountPrecision(b, 'total_amount') === 'APPROXIMATE' && b.notes && (
-                  <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-medium text-amber-950 leading-snug" role="note">
-                    {b.notes}
-                  </p>
-                )}
+                {(() => {
+                  const publicNote = getValidatedPublicBudgetNote(b);
+                  if (!publicNote) return null;
+                  return (
+                    <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-medium text-amber-950 leading-snug" role="note">
+                      {publicNote}
+                    </p>
+                  );
+                })()}
 
                 {/* Historique des révisions de tutelle */}
                 {b.revision_history && b.revision_history.length > 0 && (

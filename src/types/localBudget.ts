@@ -204,6 +204,11 @@ export interface LocalBudget {
   source_role?: SourceRole;
   verification_status: LocalVerificationStatus;
   confidence_level: 'HIGH' | 'MEDIUM' | 'LOW';
+  /** Note explicitement validée pour restitution citoyenne et exports publics */
+  public_note?: string;
+  /** Note interne réservée au suivi technique / administration (jamais exposée au public) */
+  internal_note?: string;
+  /** Champ technique / hérité (traité comme interne par défaut, jamais affiché au public) */
   notes?: string;
   session_notes?: string;
   projects_count?: number;                 // Nombre d'opérations physiques inscrites
@@ -245,4 +250,40 @@ export interface ImportProvenance {
   source?: { name: string; reference: string; date: string; date_kind: string; url?: string; page?: number };
   import_id?: string;
   match_evidence?: string;
+}
+
+/**
+ * Projection publique à liste blanche pour les exports JSON citoyens.
+ * Exclut strictement toute note interne (`notes`, `internal_note`, `session_notes`),
+ * les métadonnées techniques d'import (`import_provenance`, `source_document_id`)
+ * et l'historique interne de révision (`revision_history`).
+ */
+export interface PublicLocalBudgetExport {
+  id: string;
+  institution_id: string;
+  institution_type: LocalInstitutionType;
+  institution_name: string;
+  fiscal_year: number;
+  budget_type: BudgetEventType;
+  is_current_version: boolean;
+  version_number: number | null;
+  total_amount: number | null;
+  operating_amount: number | null;
+  investment_amount: number | null;
+  operating_percentage: number | null;
+  investment_percentage: number | null;
+  amount_precision: AmountPrecision;
+  operating_precision: AmountPrecision;
+  investment_precision: AmountPrecision;
+  adoption_date: string | null;
+  tutelle_approval_date: string | null;
+  execution_authorization_date: string | null;
+  publication_date: string | null;
+  verification_status: LocalVerificationStatus;
+  source_role: SourceRole | null;
+  primary_source_label: string | null;
+  primary_source_url: string | null;
+  document_url: string | null;
+  source_page: number | null;
+  public_note: string | null;
 }

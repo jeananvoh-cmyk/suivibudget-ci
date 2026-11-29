@@ -10,6 +10,7 @@ import {
   getAdministrativeAccountsForInstitution, 
   getLatestAvailableCA 
 } from '../data/administrativeAccountsData';
+import { isInternalTechnicalNote } from '../data/localBudgetsReferential';
 import { 
   calculateExecutionRate, 
   getExecutionRateBadgeColor, 
@@ -1603,7 +1604,7 @@ export const AdministrativeAccountView: React.FC<AdministrativeAccountViewProps>
                 <strong className="font-bold">Pagination du fichier :</strong> {resolvedPaginationNote}
               </p>
             )}
-            {currentCA.notes && (
+            {currentCA.notes && !isInternalTechnicalNote(currentCA.notes) && (
               <p className="text-slate-600 text-[11px] leading-snug pt-0.5">
                 {currentCA.notes}
               </p>

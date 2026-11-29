@@ -34,6 +34,7 @@ import {
 } from '../types/localBudget';
 import {
   LOCAL_BUDGETS_REFERENTIAL,
+  getValidatedPublicBudgetNote,
   mergePublishedLocalBudgets,
   setPublishedLocalBudgets,
   getLocalBudgetsForInstitution,
@@ -482,7 +483,7 @@ class DataStore {
           source_title: descriptiveTitle,
           source_url: current.primary_source_url || baselinePrimitive?.source_url,
           precision: current.amount_precision,
-          session_notes: current.session_notes || current.notes,
+          session_notes: getValidatedPublicBudgetNote(current) || baselinePrimitive?.session_notes || undefined,
           projects_count: current.projects_count,
           ...(baselinePrimitive?.corroborating_sources?.length ? { corroborating_sources: baselinePrimitive.corroborating_sources } : {}),
         } : (baselinePrimitive || inst.primitive_budget)
