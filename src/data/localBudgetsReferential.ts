@@ -408,7 +408,7 @@ export const LOCAL_BUDGETS_REFERENTIAL: LocalBudget[] = [
     status: 'PUBLISHED',
     is_current_version: true,
     version_number: 1,
-    total_amount: 19764660000,
+    total_amount: 19700000000,
     operating_amount: null,
     investment_amount: null,
     operating_percentage: null,
