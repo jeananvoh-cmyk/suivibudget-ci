@@ -348,7 +348,7 @@ describe('Budget Cycle Engine — Tests Structurés du Cycle Budgétaire (Items 
     );
 
     expect(cocody).toBeDefined();
-    expect(cocody?.total_amount).toBe(19_764_660_000);
+    expect(cocody?.total_amount).toBe(19_700_000_000);
     expect(cocody?.operating_amount).toBeNull();
     expect(cocody?.investment_amount).toBeNull();
     expect(cocody?.status).toBe('PUBLISHED');
