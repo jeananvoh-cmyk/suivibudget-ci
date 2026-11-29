@@ -417,7 +417,7 @@ export const LOCAL_BUDGETS_REFERENTIAL: LocalBudget[] = [
     adoption_date: '2026-02-25',
     verification_status: 'SECONDARY_TO_CORROBORATE',
     confidence_level: 'MEDIUM',
-    notes: "L'article donne 19 764 660 avec une unité typographiquement incohérente ('milliards') mais le titre et le contexte établissent un budget de 19,7 milliards FCFA. La ventilation publiée comporte également des omissions d'unités ; elle n'est donc pas injectée comme montant exact.",
+    notes: "Le titre et le contexte de l'article rapportent environ 19,7 milliards FCFA, mais le corps comporte une unité incohérente (« 19 764 660 milliards »). Le montant est conservé uniquement comme approximation rapportée (19 700 000 000 FCFA) ; la ventilation est masquée jusqu'à consultation d'une délibération primaire.",
     source_role: 'SECONDARY',
     sources: [{ source: LOCAL_BUDGET_SOURCES['src-abidjan-net'], role: 'SECONDARY' }],
     primary_source_label: "Abidjan.net / Le Nouveau Réveil",
