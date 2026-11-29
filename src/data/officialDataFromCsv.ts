@@ -2246,6 +2246,19 @@ export const ALL_COMMUNES_DATA: Institution[] = [
     "budget_functioning_fcfa": 224163617,
     "budget_investment_fcfa": 793621679,
     "total_budget_fcfa": 1017785296,
+    "breakdown_evidence": {
+      "institution_id": "inst-com-bingerville",
+      "fiscal_year": 2026,
+      "budget_basis": "LFI",
+      "document_title": "Loi de Finances 2026 — concours financiers aux collectivités territoriales",
+      "document_reference": "LFI 2026 — dotation nominative de Bingerville",
+      "source_url": "https://www.dgbf.ci/wp-content/uploads/2025/12/Loi-de-Finances-2026.pdf",
+      "pdf_page": 207,
+      "sha256": "f06035b6af6f15f1777b3e843198df2763f72fe9b15a04de1a16c4553a507d76",
+      "total_fcfa": 1017785296,
+      "functioning_fcfa": 224163617,
+      "investment_fcfa": 793621679
+    },
     "state_grant_evidence": {
       "budget_basis": "LFI",
       "credit_nature": "Concours financiers de l'État — fonctionnement et investissement",
