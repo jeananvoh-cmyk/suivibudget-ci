@@ -210,7 +210,7 @@ export const OFFICIAL_PRIMITIVE_BUDGETS: Record<string, PrimitiveBudgetInfo> = {
 
   // Cocody (Commune)
   'inst-com-cocody': {
-    total_voted_fcfa: 19764660000,
+    total_voted_fcfa: 19700000000,
     investment_voted_fcfa: null,
     functioning_voted_fcfa: null,
     voted_date: "25 février 2026",
@@ -219,10 +219,10 @@ export const OFFICIAL_PRIMITIVE_BUDGETS: Record<string, PrimitiveBudgetInfo> = {
     source_type: "SECONDARY_MEDIA",
     source_title: "Abidjan.net / Le Nouveau Réveil — Budget primitif 2026 (Mairie de Cocody)",
     source_url: "https://news.abidjan.net/articles/746842/1ere-session-du-conseil-municipal-de-cocody-un-budget-primitif-de-197-milliards-pour-booster-les-travaux-innovants",
-    precision: "EXACT",
+    precision: "APPROXIMATE",
     editor_source: "Abidjan.net / Le Nouveau Réveil",
     verification_status: "REPORTED",
-    verification_note: "Montant total exact rapporté sur presse secondaire ; ventilation complète absente ou non réconciliée (maintenue à null en attente de délibération primaire PDF).",
+    verification_note: "Le titre et le contexte rapportent environ 19,7 milliards FCFA, mais le corps de l'article présente une unité incohérente (« 19 764 660 milliards »). Le montant est donc arrondi et approximatif, non certifié ; ventilation masquée en attente d'une délibération primaire.",
     session_notes: "L'article donne 19 764 660 avec une unité typographiquement incohérente ('milliards') mais le titre et le contexte établissent un budget de 19,7 milliards FCFA. La ventilation publiée comporte également des omissions d'unités ; elle n'est donc pas injectée comme montant exact.",
   },
 
