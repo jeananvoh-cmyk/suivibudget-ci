@@ -210,7 +210,7 @@ export const OFFICIAL_PRIMITIVE_BUDGETS: Record<string, PrimitiveBudgetInfo> = {
 
   // Cocody (Commune)
   'inst-com-cocody': {
-    total_voted_fcfa: 19764660000,
+    total_voted_fcfa: 19700000000,
     investment_voted_fcfa: null,
     functioning_voted_fcfa: null,
     voted_date: "25 février 2026",
