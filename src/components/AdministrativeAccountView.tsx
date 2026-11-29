@@ -153,6 +153,96 @@ export const formatReadableRecordAmount = <T extends { import_provenance?: any; 
   return formatRecordAmount(record, field);
 };
 
+export const isProcurementMatchPendingVerification = (match: Pick<ProcurementMatch, 'match_level' | 'verification_status'> | null | undefined): boolean => {
+  if (!match) return false;
+  return match.match_level === 'TO_VERIFY' || match.verification_status === 'TO_VERIFY';
+};
+
+/**
+ * Projection JSON publique à liste blanche pour l'export citoyen d'un Compte Administratif.
+ * Exclut strictement toute note interne (`Suivi interne`, `Ne pas exposer`, etc.),
+ * les métadonnées techniques (`import_provenance`, `source_document_id`, `reconciled_at`,
+ * `reconciled_by`, `created_at`, `updated_at`) et conserve la provenance documentaire
+ * ainsi que le statut explicite `verification_status` des rapprochements DGMP.
+ */
+export const buildPublicAdministrativeAccountJson = (account: AdministrativeAccount): string => {
+  const publicNote = account.notes && !isInternalTechnicalNote(account.notes) ? account.notes : null;
+  const publicOperations = (account.operations || []).map(op => {
+    const opMatches = getOperationProcurementMatches(op).map(m => ({
+      id: m.id,
+      lot: m.lot ?? null,
+      tender_number: m.tender_number ?? null,
+      contract_number: m.contract_number ?? null,
+      procurement_object: m.procurement_object ?? null,
+      contractor: m.contractor ?? null,
+      award_amount: m.award_amount ?? null,
+      award_date: m.award_date ?? null,
+      match_level: m.match_level,
+      verification_status: m.verification_status ?? 'TO_VERIFY',
+      source: m.source ?? null,
+      source_url: m.source_url && isSafeUrl(m.source_url) ? m.source_url : null,
+      source_page: m.source_page ?? null,
+    }));
+    return {
+      id: op.id,
+      operation_reference: op.operation_reference ?? null,
+      title: op.title,
+      sector: op.sector,
+      location: op.location ?? null,
+      planned_amount: op.planned_amount ?? null,
+      executed_amount: op.executed_amount ?? null,
+      planned_precision: amountPrecision(op, 'planned_amount'),
+      executed_precision: amountPrecision(op, 'executed_amount'),
+      source_page: op.source_page ?? null,
+      source_reference: op.source_reference ?? null,
+      citizen_status: op.citizen_status ?? null,
+      procurement_matches: opMatches,
+    };
+  });
+
+  const payload = {
+    id: account.id,
+    institution_id: account.institution_id,
+    institution_type: account.institution_type,
+    institution_name: account.institution_name,
+    fiscal_year: account.fiscal_year,
+    verification_status: account.verification_status,
+    reconciliation_status: account.reconciliation_status ?? null,
+    reconciliation_notes:
+      account.reconciliation_notes && !isInternalTechnicalNote(account.reconciliation_notes)
+        ? account.reconciliation_notes
+        : null,
+    accounting_stage: account.accounting_stage ?? null,
+    operating_planned: account.operating_planned ?? null,
+    operating_realized: account.operating_realized ?? null,
+    operating_revenue_realized: account.operating_revenue_realized ?? null,
+    investment_planned: account.investment_planned ?? null,
+    investment_realized: account.investment_realized ?? null,
+    investment_revenue_realized: account.investment_revenue_realized ?? null,
+    total_planned: account.total_planned ?? null,
+    total_realized: account.total_realized ?? null,
+    total_revenue_collected: account.total_revenue_collected ?? null,
+    total_expenditure_engaged: account.total_expenditure_engaged ?? null,
+    total_expenditure_ordered: account.total_expenditure_ordered ?? null,
+    total_expenditure_paid: account.total_expenditure_paid ?? null,
+    surplus_or_deficit: account.surplus_or_deficit ?? null,
+    arithmetic_difference: account.arithmetic_difference ?? null,
+    previous_result_reported: account.previous_result_reported ?? null,
+    cumulative_result: account.cumulative_result ?? null,
+    source_document: account.source_document,
+    source_document_sha256: account.source_document_sha256 ?? null,
+    source_url: account.source_url && isSafeUrl(account.source_url) ? account.source_url : null,
+    source_page: account.source_page ?? null,
+    approval_date: account.approval_date ?? null,
+    prefecture_visa_date: account.prefecture_visa_date ?? null,
+    public_note: publicNote,
+    operations_count: publicOperations.length,
+    operations: publicOperations,
+  };
+
+  return JSON.stringify(payload, null, 2);
+};
+
 export const buildCaOperationsCsvContent = (account: Pick<AdministrativeAccount, 'operations'>): string => {
   const headers = ["Reference", "Titre", "Secteur", "Localisation", "Prevu_FCFA", "Realise_FCFA", "Taux_Execution_Pct", "Marche_DGMP", "Attributaire", "Statut_Terrain"];
   const rows = (account.operations || []).map(op => {
@@ -264,13 +354,16 @@ export const AdministrativeAccountView: React.FC<AdministrativeAccountViewProps>
   // Export functions
   const handleExportJson = () => {
     if (!currentCA) return;
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(currentCA, null, 2));
+    const jsonContent = buildPublicAdministrativeAccountJson(currentCA);
+    const blob = new Blob([jsonContent], { type: 'application/json;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
     const downloadAnchor = document.createElement('a');
-    downloadAnchor.setAttribute("href", dataStr);
-    downloadAnchor.setAttribute("download", `compte_administratif_${currentCA.institution_name.replace(/\s+/g, '_')}_${currentCA.fiscal_year}.json`);
+    downloadAnchor.setAttribute('href', url);
+    downloadAnchor.setAttribute('download', `compte_administratif_${currentCA.institution_name.replace(/\s+/g, '_')}_${currentCA.fiscal_year}.json`);
     document.body.appendChild(downloadAnchor);
     downloadAnchor.click();
     downloadAnchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   const handleExportCsv = () => {
@@ -1168,6 +1261,45 @@ export const AdministrativeAccountView: React.FC<AdministrativeAccountViewProps>
           </div>
         </div>
 
+        {/* Périmètre de couverture des opérations documentées vs total d'investissement du CA */}
+        {currentCA.operations.length > 0 && currentCA.investment_realized != null && (() => {
+          const opsExecutedSum = currentCA.operations.reduce(
+            (sum, op) => sum + (typeof op.executed_amount === 'number' && Number.isFinite(op.executed_amount) ? op.executed_amount : 0),
+            0
+          );
+          if (opsExecutedSum < currentCA.investment_realized) {
+            return (
+              <div
+                className="rounded-2xl border border-amber-200 bg-amber-50/80 p-3.5 text-xs text-amber-950 leading-relaxed flex items-start gap-2.5"
+                role="note"
+              >
+                <AlertCircle className="w-4 h-4 text-amber-700 flex-shrink-0 mt-0.5" />
+                <div>
+                  <strong className="font-black">Couverture partielle des investissements :</strong>{' '}
+                  seules <strong>{currentCA.operations.length} {currentCA.operations.length > 1 ? 'opérations sont documentées' : 'opération est documentée'}</strong> dans cette liste
+                  (cumul exécuté documenté : <strong>{formatFCFA(opsExecutedSum)}</strong> sur <strong>{formatFCFA(currentCA.investment_realized)}</strong> de dépenses d&apos;investissement réalisées au CA {currentCA.fiscal_year}).
+                  Ces opérations ne couvrent pas l&apos;ensemble des dépenses d&apos;investissement de l&apos;exercice.
+                </div>
+              </div>
+            );
+          }
+          if (opsExecutedSum > currentCA.investment_realized) {
+            return (
+              <div
+                className="rounded-2xl border border-blue-200 bg-blue-50/60 p-3.5 text-xs text-slate-800 leading-relaxed flex items-start gap-2.5"
+                role="note"
+              >
+                <Info className="w-4 h-4 text-brand-blue flex-shrink-0 mt-0.5" />
+                <div>
+                  <strong className="font-black text-slate-900">Périmètre des opérations détaillées :</strong>{' '}
+                  <strong>{currentCA.operations.length} opérations</strong> individualisées (cumul des lignes détaillées : <strong>{formatFCFA(opsExecutedSum)}</strong> ; total synthétique d&apos;investissement du tableau des résultats : <strong>{formatFCFA(currentCA.investment_realized)}</strong>). Les rapprochements DGMP marqués « à vérifier » restent en attente de validation documentaire.
+                </div>
+              </div>
+            );
+          }
+          return null;
+        })()}
+
         {/* Filtres Opérations */}
         <div className="flex flex-col lg:flex-row items-center gap-2.5">
           <div className="relative flex-1 w-full">
@@ -1295,27 +1427,37 @@ export const AdministrativeAccountView: React.FC<AdministrativeAccountViewProps>
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                         Marchés publics rapprochés (DGMP) :
                       </span>
-                      {nonEmptyMatches.length > 1 ? (
-                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase border flex items-center gap-1 ${
-                          nonEmptyMatches.some(m => m.match_level === 'STRONG')
-                            ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                            : 'bg-amber-100 text-amber-800 border-amber-300'
-                        }`}>
-                          <CheckCircle2 className="w-3 h-3" />
-                          {nonEmptyMatches.length} lots DGMP rapprochés
-                        </span>
-                      ) : (
+                      {nonEmptyMatches.length > 1 ? (() => {
+                        const anyPendingVerification = nonEmptyMatches.some(isProcurementMatchPendingVerification);
+                        const isVerifiedStrong = !anyPendingVerification && nonEmptyMatches.some(m => m.match_level === 'STRONG');
+                        return (
+                          <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase border flex items-center gap-1 ${
+                            isVerifiedStrong
+                              ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                              : 'bg-amber-100 text-amber-800 border-amber-300'
+                          }`}>
+                            {isVerifiedStrong ? <CheckCircle2 className="w-3 h-3" /> : <AlertCircle className="w-3 h-3 text-amber-700" />}
+                            {nonEmptyMatches.length} lots DGMP rapprochés{anyPendingVerification ? ' (à vérifier)' : ''}
+                          </span>
+                        );
+                      })() : (
                         <>
-                          {match?.match_level === 'STRONG' && (
+                          {match?.match_level === 'STRONG' && !isProcurementMatchPendingVerification(match) && (
                             <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
                               <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                               Marché DGMP Retrouvé
                             </span>
                           )}
+                          {match?.match_level === 'STRONG' && isProcurementMatchPendingVerification(match) && (
+                            <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-amber-100 text-amber-800 border border-amber-300 flex items-center gap-1">
+                              <AlertCircle className="w-3 h-3 text-amber-700" />
+                              Rapprochement DGMP à vérifier
+                            </span>
+                          )}
                           {match?.match_level === 'PARTIAL' && (
                             <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-amber-100 text-amber-800 border border-amber-300 flex items-center gap-1">
                               <AlertCircle className="w-3 h-3 text-amber-700" />
-                              Rapprochement Partiel
+                              {isProcurementMatchPendingVerification(match) ? 'Rapprochement Partiel — à vérifier' : 'Rapprochement Partiel'}
                             </span>
                           )}
                           {match?.match_level === 'TO_VERIFY' && (
@@ -1355,14 +1497,14 @@ export const AdministrativeAccountView: React.FC<AdministrativeAccountViewProps>
                                   {lotMatch.lot ? `Lot ${lotMatch.lot}` : `Lot #${idx + 1}`}
                                 </span>
                                 <span className={`px-1.5 py-0.5 rounded text-[10px] font-black uppercase border ${
-                                  lotMatch.match_level === 'STRONG'
+                                  lotMatch.match_level === 'STRONG' && !isProcurementMatchPendingVerification(lotMatch)
                                     ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
                                     : 'bg-amber-100 text-amber-800 border-amber-300'
                                 }`}>
                                   {lotMatch.match_level === 'STRONG'
-                                    ? 'Marché DGMP Retrouvé'
+                                    ? (isProcurementMatchPendingVerification(lotMatch) ? 'Rapprochement DGMP à vérifier' : 'Marché DGMP Retrouvé')
                                     : lotMatch.match_level === 'PARTIAL'
-                                    ? 'Rapprochement Partiel'
+                                    ? (isProcurementMatchPendingVerification(lotMatch) ? 'Rapprochement Partiel — à vérifier' : 'Rapprochement Partiel')
                                     : 'À vérifier'}
                                 </span>
                               </div>

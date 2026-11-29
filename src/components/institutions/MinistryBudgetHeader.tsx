@@ -204,7 +204,7 @@ export const BudgetReferenceHeader: React.FC<{ institution: Partial<Institution>
       {lfi?.status === 'NO_NOMINATIVE_LFI_LINE' && (
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-[11px] text-slate-700 leading-relaxed space-y-1">
           <p>
-            <strong className="text-slate-900">Dotation de l’État (Loi de finances 2026) :</strong> aucune ligne nominative identifiée dans le bloc des concours aux collectivités (pp. 200–207) — cela ne prouve pas l’absence de concours financiers.
+            <strong className="text-slate-900">Dotation de l’État (Loi de finances 2026) :</strong> Non documenté — aucune ligne nominative identifiée dans le bloc des concours aux collectivités (pp. 200–207). Cela ne signifie pas zéro ressource publique ni l’absence de concours financiers.
           </p>
           {lfi.source.source_url && (
             <a
