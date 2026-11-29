@@ -462,7 +462,7 @@ describe('Financial Integrity & Data Sanitation (LOT 1)', () => {
       // 4. Cocody BP 2026 : maintien du budget partiel vérifié sans répartition inventée
       const cocody = OFFICIAL_PRIMITIVE_BUDGETS['inst-com-cocody'];
       expect(cocody).toBeDefined();
-      expect(cocody.total_voted_fcfa).toBe(19_700_000_000);
+      expect(cocody.total_voted_fcfa).toBe(19_764_660_000);
       expect(cocody.functioning_voted_fcfa).toBeNull();
       expect(cocody.investment_voted_fcfa).toBeNull();
       expect(cocody.precision).toBe('APPROXIMATE');
