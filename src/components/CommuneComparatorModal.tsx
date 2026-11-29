@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, ArrowRightLeft, Building2, MapPin, CheckCircle, TrendingUp, DollarSign, Briefcase } from 'lucide-react';
 import { Institution, BudgetProject } from '../types';
 import { formatFCFA, formatAmountInWords } from '../utils/formatters';
+import { resolveInstitutionBudgetPresentation } from '../utils/institutionBudgetHelper';
 
 interface CommuneComparatorModalProps {
   isOpen: boolean;
@@ -51,59 +52,48 @@ export const CommuneComparatorModal: React.FC<CommuneComparatorModalProps> = ({
   const projectsA = getProjectsCount(communeA);
   const projectsB = getProjectsCount(communeB);
 
-  const hasValidTotalA =
-    typeof communeA.total_budget_fcfa === 'number' &&
-    Number.isFinite(communeA.total_budget_fcfa) &&
-    communeA.total_budget_fcfa >= 0;
-  const hasBreakdownA =
-    communeA.budget_functioning_fcfa != null &&
-    communeA.budget_investment_fcfa != null &&
-    hasValidTotalA &&
-    communeA.total_budget_fcfa! > 0 &&
-    Number.isSafeInteger(communeA.budget_functioning_fcfa) &&
-    Number.isSafeInteger(communeA.budget_investment_fcfa) &&
-    communeA.budget_functioning_fcfa >= 0 &&
-    communeA.budget_investment_fcfa >= 0 &&
-    communeA.budget_functioning_fcfa + communeA.budget_investment_fcfa === communeA.total_budget_fcfa &&
-    communeA.breakdown_evidence?.budget_basis === 'LFI' &&
-    communeA.breakdown_evidence.institution_id === communeA.id &&
-    communeA.breakdown_evidence.fiscal_year === 2026 &&
-    communeA.breakdown_evidence.total_fcfa === communeA.total_budget_fcfa &&
-    communeA.breakdown_evidence.functioning_fcfa === communeA.budget_functioning_fcfa &&
-    communeA.breakdown_evidence.investment_fcfa === communeA.budget_investment_fcfa &&
-    Boolean(communeA.breakdown_evidence.source_url) &&
-    Number.isInteger(communeA.breakdown_evidence.pdf_page);
-  const functioningPctA = hasBreakdownA ? Math.round((communeA.budget_functioning_fcfa! / communeA.total_budget_fcfa!) * 100) : 0;
+  const presentationA = resolveInstitutionBudgetPresentation(communeA);
+  const presentationB = resolveInstitutionBudgetPresentation(communeB);
+  const grantA = presentationA.lfi_grant?.status === 'VERIFIED_LFI' ? presentationA.lfi_grant : null;
+  const grantB = presentationB.lfi_grant?.status === 'VERIFIED_LFI' ? presentationB.lfi_grant : null;
+
+  // Le comparateur ne traite que les crédits LFI certifiés par le référentiel central.
+  // Les ventilations à plus de deux composantes ne sont pas aplaties artificiellement.
+  const hasBreakdownA = Boolean(
+    grantA &&
+    Number.isSafeInteger(grantA.total_cp_fcfa) &&
+    Number.isSafeInteger(grantA.operating_cp_fcfa) &&
+    Number.isSafeInteger(grantA.investment_cp_fcfa) &&
+    grantA.total_cp_fcfa! > 0 &&
+    grantA.operating_cp_fcfa >= 0 &&
+    grantA.investment_cp_fcfa >= 0 &&
+    grantA.salaries_cp_fcfa === 0 &&
+    grantA.canteens_cp_fcfa === 0 &&
+    grantA.annexe4_supplement_fcfa === 0 &&
+    grantA.annexe8_supplement_fcfa === 0 &&
+    grantA.operating_cp_fcfa + grantA.investment_cp_fcfa === grantA.total_cp_fcfa
+  );
+  const hasBreakdownB = Boolean(
+    grantB &&
+    Number.isSafeInteger(grantB.total_cp_fcfa) &&
+    Number.isSafeInteger(grantB.operating_cp_fcfa) &&
+    Number.isSafeInteger(grantB.investment_cp_fcfa) &&
+    grantB.total_cp_fcfa! > 0 &&
+    grantB.operating_cp_fcfa >= 0 &&
+    grantB.investment_cp_fcfa >= 0 &&
+    grantB.salaries_cp_fcfa === 0 &&
+    grantB.canteens_cp_fcfa === 0 &&
+    grantB.annexe4_supplement_fcfa === 0 &&
+    grantB.annexe8_supplement_fcfa === 0 &&
+    grantB.operating_cp_fcfa + grantB.investment_cp_fcfa === grantB.total_cp_fcfa
+  );
+  const functioningPctA = hasBreakdownA ? Math.round((grantA!.operating_cp_fcfa / grantA!.total_cp_fcfa!) * 100) : 0;
   const investmentPctA = hasBreakdownA ? (100 - functioningPctA) : 0;
-
-  const hasValidTotalB =
-    typeof communeB.total_budget_fcfa === 'number' &&
-    Number.isFinite(communeB.total_budget_fcfa) &&
-    communeB.total_budget_fcfa >= 0;
-  const hasBreakdownB =
-    communeB.budget_functioning_fcfa != null &&
-    communeB.budget_investment_fcfa != null &&
-    hasValidTotalB &&
-    communeB.total_budget_fcfa! > 0 &&
-    Number.isSafeInteger(communeB.budget_functioning_fcfa) &&
-    Number.isSafeInteger(communeB.budget_investment_fcfa) &&
-    communeB.budget_functioning_fcfa >= 0 &&
-    communeB.budget_investment_fcfa >= 0 &&
-    communeB.budget_functioning_fcfa + communeB.budget_investment_fcfa === communeB.total_budget_fcfa &&
-    communeB.breakdown_evidence?.budget_basis === 'LFI' &&
-    communeB.breakdown_evidence.institution_id === communeB.id &&
-    communeB.breakdown_evidence.fiscal_year === 2026 &&
-    communeB.breakdown_evidence.total_fcfa === communeB.total_budget_fcfa &&
-    communeB.breakdown_evidence.functioning_fcfa === communeB.budget_functioning_fcfa &&
-    communeB.breakdown_evidence.investment_fcfa === communeB.budget_investment_fcfa &&
-    Boolean(communeB.breakdown_evidence.source_url) &&
-    Number.isInteger(communeB.breakdown_evidence.pdf_page);
-  const functioningPctB = hasBreakdownB ? Math.round((communeB.budget_functioning_fcfa! / communeB.total_budget_fcfa!) * 100) : 0;
+  const functioningPctB = hasBreakdownB ? Math.round((grantB!.operating_cp_fcfa / grantB!.total_cp_fcfa!) * 100) : 0;
   const investmentPctB = hasBreakdownB ? (100 - functioningPctB) : 0;
-
-  const grantA = communeA.state_grant_evidence?.budget_basis === 'LFI' && communeA.state_grant_evidence.institution_id === communeA.id && communeA.state_grant_evidence.fiscal_year === 2026 && Number.isSafeInteger(communeA.state_grant_evidence.amount_fcfa) && communeA.state_grant_evidence.amount_fcfa > 0 && Boolean(communeA.state_grant_evidence.source?.source_url) && Number.isInteger(communeA.state_grant_evidence.source?.pdf_page) ? communeA.state_grant_evidence.amount_fcfa : null;
-  const grantB = communeB.state_grant_evidence?.budget_basis === 'LFI' && communeB.state_grant_evidence.institution_id === communeB.id && communeB.state_grant_evidence.fiscal_year === 2026 && Number.isSafeInteger(communeB.state_grant_evidence.amount_fcfa) && communeB.state_grant_evidence.amount_fcfa > 0 && Boolean(communeB.state_grant_evidence.source?.source_url) && Number.isInteger(communeB.state_grant_evidence.source?.pdf_page) ? communeB.state_grant_evidence.amount_fcfa : null;
-  const budgetDiff = grantA !== null && grantB !== null ? Math.abs(grantA - grantB) : null;
+  const budgetDiff = grantA && grantB && grantA.total_cp_fcfa != null && grantB.total_cp_fcfa != null
+    ? Math.abs(grantA.total_cp_fcfa - grantB.total_cp_fcfa)
+    : null;
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
@@ -200,18 +190,12 @@ export const CommuneComparatorModal: React.FC<CommuneComparatorModalProps> = ({
                   </div>
                 ) : (
                   <div>
-                    {communeA.state_grant_evidence?.budget_basis === 'LFI' &&
-                      communeA.state_grant_evidence.institution_id === communeA.id &&
-                      communeA.state_grant_evidence.fiscal_year === 2026 &&
-                      Number.isSafeInteger(communeA.state_grant_evidence.amount_fcfa) &&
-                      communeA.state_grant_evidence.amount_fcfa > 0 &&
-                      Boolean(communeA.state_grant_evidence.source?.source_url) &&
-                      Number.isInteger(communeA.state_grant_evidence.source?.pdf_page) ? (
+                    {grantA && grantA.total_cp_fcfa != null && grantA.source.source_url && Number.isInteger(Number(grantA.source.pdf_page)) ? (
                       <>
-                        <div className="text-2xl font-black text-slate-900">{formatFCFA(communeA.state_grant_evidence.amount_fcfa)}</div>
-                        <div className="text-xs font-bold text-brand-blue">({formatAmountInWords(communeA.state_grant_evidence.amount_fcfa)})</div>
-                        <a className="text-xs text-brand-blue underline" href={communeA.state_grant_evidence.source.source_url} target="_blank" rel="noopener noreferrer">
-                          {communeA.state_grant_evidence.source.document_title} — p. {communeA.state_grant_evidence.source.pdf_page}
+                        <div className="text-2xl font-black text-slate-900">{formatFCFA(grantA.total_cp_fcfa)}</div>
+                        <div className="text-xs font-bold text-brand-blue">({formatAmountInWords(grantA.total_cp_fcfa)})</div>
+                        <a className="text-xs text-brand-blue underline" href={grantA.source.source_url} target="_blank" rel="noopener noreferrer">
+                          {grantA.source.document_title} — p. {grantA.source.pdf_page}
                         </a>
                       </>
                     ) : (
@@ -283,18 +267,12 @@ export const CommuneComparatorModal: React.FC<CommuneComparatorModalProps> = ({
                   </div>
                 ) : (
                   <div>
-                    {communeB.state_grant_evidence?.budget_basis === 'LFI' &&
-                      communeB.state_grant_evidence.institution_id === communeB.id &&
-                      communeB.state_grant_evidence.fiscal_year === 2026 &&
-                      Number.isSafeInteger(communeB.state_grant_evidence.amount_fcfa) &&
-                      communeB.state_grant_evidence.amount_fcfa > 0 &&
-                      Boolean(communeB.state_grant_evidence.source?.source_url) &&
-                      Number.isInteger(communeB.state_grant_evidence.source?.pdf_page) ? (
+                    {grantB && grantB.total_cp_fcfa != null && grantB.source.source_url && Number.isInteger(Number(grantB.source.pdf_page)) ? (
                       <>
-                        <div className="text-2xl font-black text-slate-900">{formatFCFA(communeB.state_grant_evidence.amount_fcfa)}</div>
-                        <div className="text-xs font-bold text-brand-orange">({formatAmountInWords(communeB.state_grant_evidence.amount_fcfa)})</div>
-                        <a className="text-xs text-brand-orange underline" href={communeB.state_grant_evidence.source.source_url} target="_blank" rel="noopener noreferrer">
-                          {communeB.state_grant_evidence.source.document_title} — p. {communeB.state_grant_evidence.source.pdf_page}
+                        <div className="text-2xl font-black text-slate-900">{formatFCFA(grantB.total_cp_fcfa)}</div>
+                        <div className="text-xs font-bold text-brand-orange">({formatAmountInWords(grantB.total_cp_fcfa)})</div>
+                        <a className="text-xs text-brand-orange underline" href={grantB.source.source_url} target="_blank" rel="noopener noreferrer">
+                          {grantB.source.document_title} — p. {grantB.source.pdf_page}
                         </a>
                       </>
                     ) : (
