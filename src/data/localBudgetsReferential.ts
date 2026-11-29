@@ -1607,16 +1607,18 @@ export function mergePublishedLocalBudgets(remoteBudgets: LocalBudget[]): LocalB
       const resolvedPublicNote = validatedRemotePublicNote ?? validatedLocalPublicNote ?? undefined;
       acceptedRemote.push({
         ...remote,
-        // Préserve le marqueur local curé `is_current_version=true` (ex. Bingerville V2)
-        // sans jamais transformer une ancienne version en courante ni modifier
-        // les montants, la provenance ou le statut de vérification distants.
-        is_current_version: matchingLocal.is_current_version ? true : Boolean(remote.is_current_version),
+        // Le statut `is_current_version` établi dans le référentiel local curé fait foi :
+        // préserve `true` sur Bingerville V2 (même si distant = `false`) et maintient
+        // impérativement `false` sur une version historique V1 (même si distant = `true`),
+        // sans modifier les montants, la provenance ou le statut de vérification distants.
+        is_current_version: Boolean(matchingLocal.is_current_version),
         ...(resolvedPublicNote ? { public_note: resolvedPublicNote } : { public_note: undefined }),
       });
     } else {
       const validatedRemotePublicNote = getValidatedPublicBudgetNote(remote);
       acceptedRemote.push({
         ...remote,
+        is_current_version: Boolean(remote.is_current_version),
         ...(validatedRemotePublicNote ? { public_note: validatedRemotePublicNote } : { public_note: undefined }),
       });
     }

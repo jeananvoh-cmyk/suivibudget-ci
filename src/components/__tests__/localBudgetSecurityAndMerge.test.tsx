@@ -323,6 +323,45 @@ describe('P1 — Préservation de is_current_version=true pour Bingerville V2 lo
     expect(idxCurrentBadge).toBeLessThan(idxV1);
   });
 
+  it('maintient impérativement is_current_version=false lorsque la version locale V1 est false et la version distante V1 est true', () => {
+    const remoteStaleCurrentV1: LocalBudget = {
+      ...REMOTE_BINGERVILLE_2026_V2_NOT_CURRENT,
+      id: 'remote-bingerville-2026-v1-stale-true',
+      budget_type: 'PRIMITIF_ADOPTE',
+      version_number: 1,
+      is_current_version: true,
+      total_amount: 4_144_682_000,
+      operating_amount: 1_475_739_000,
+      investment_amount: 2_668_943_000,
+      adoption_date: '2025-11-20',
+      primary_source_label: 'Conseil Municipal de Bingerville & AIP',
+      primary_source_url: 'https://www.aip.ci/session-initiale-bingerville-2026',
+      verification_status: 'AIP_REPORTED',
+    };
+
+    const merged = mergePublishedLocalBudgets([
+      remoteStaleCurrentV1,
+      REMOTE_BINGERVILLE_2026_V2_NOT_CURRENT,
+    ]);
+    const v1 = merged.find(b => b.id === 'remote-bingerville-2026-v1-stale-true');
+    const v2 = merged.find(b => b.id === REMOTE_BINGERVILLE_2026_V2_NOT_CURRENT.id);
+
+    // V1 locale false + distante true => résultat fusionné impérativement false
+    expect(v1).toBeDefined();
+    expect(v1!.is_current_version).toBe(false);
+    // Montants, provenance et statut documentaire distants de V1 inchangés
+    expect(v1!.total_amount).toBe(4_144_682_000);
+    expect(v1!.operating_amount).toBe(1_475_739_000);
+    expect(v1!.investment_amount).toBe(2_668_943_000);
+    expect(v1!.primary_source_label).toBe('Conseil Municipal de Bingerville & AIP');
+    expect(v1!.primary_source_url).toBe('https://www.aip.ci/session-initiale-bingerville-2026');
+    expect(v1!.verification_status).toBe('AIP_REPORTED');
+
+    // V2 locale true + distante false => résultat fusionné toujours true
+    expect(v2).toBeDefined();
+    expect(v2!.is_current_version).toBe(true);
+  });
+
   it('ne transforme jamais une version ancienne (locale false + distante false) en version courante', () => {
     const remoteOldV1: LocalBudget = {
       ...REMOTE_BINGERVILLE_2026_V2_NOT_CURRENT,
