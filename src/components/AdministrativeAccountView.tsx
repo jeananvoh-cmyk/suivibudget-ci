@@ -16,7 +16,7 @@ import {
   getExecutionStatusLabel 
 } from '../utils/budgetCalculations';
 import { 
-  formatFCFA, formatFCFAWithWords, formatQualifiedFCFA, formatRecordAmount, amountPrecision, isExactAmount, formatAmountInWords
+  formatFCFA, formatFCFAWithWords, formatQualifiedFCFA, formatRecordAmount, amountPrecision, isExactAmount, isApproximateBillionAmount, formatAmountInWords
 } from '../utils/formatters';
 import { isSafeUrl, sanitizeCsvCell } from '../utils/security';
 import { openPublicDocument } from '../services/documentStorageService';
@@ -141,7 +141,11 @@ export const formatReadableRecordAmount = <T extends { import_provenance?: any; 
   field: keyof T
 ) => {
   const value = record[field];
-  if (typeof value === 'number' && Number.isFinite(value) && amountPrecision(record, String(field)) !== 'UNKNOWN') {
+  const precision = amountPrecision(record, String(field));
+  if (typeof value === 'number' && Number.isFinite(value) && precision !== 'UNKNOWN') {
+    if (isApproximateBillionAmount(value, precision)) {
+      return formatRecordAmount(record, field);
+    }
     const words = formatAmountInWords(value);
     return `${formatRecordAmount(record, field)} (${words.endsWith('FCFA') ? words : `${words} FCFA`})`;
   }

@@ -277,7 +277,7 @@ export const LOCAL_BUDGETS_REFERENTIAL: LocalBudget[] = [
     adoption_date: '2026-01-28',
     verification_status: 'AIP_REPORTED',
     confidence_level: 'HIGH',
-    notes: "Budget primitif 2026 revu à 4 046 222 000 FCFA par la commission d'approbation tutelle DGDDL (initialement adopté à 4 144 152 000 FCFA). Rapporté par dépêche AIP du 28/01/2026 ; délibération primaire originale non consultée.",
+    notes: "Budget primitif 2026 arrêté à 4 046 222 000 FCFA après révision du budget initial par la commission d'approbation de tutelle DGDDL (voir la version historique v1 pour le détail du montant initial). Rapporté par dépêche AIP du 28/01/2026 ; délibération primaire originale non consultée.",
     source_role: 'SECONDARY',
     sources: [{ source: LOCAL_BUDGET_SOURCES['src-aip'], role: 'SECONDARY' }],
     primary_source_label: "AIP — Budget primitif 2026 de Bingerville",
@@ -408,7 +408,7 @@ export const LOCAL_BUDGETS_REFERENTIAL: LocalBudget[] = [
     status: 'PUBLISHED',
     is_current_version: true,
     version_number: 1,
-    total_amount: 19764660000,
+    total_amount: 19700000000,
     operating_amount: null,
     investment_amount: null,
     operating_percentage: null,
@@ -417,7 +417,7 @@ export const LOCAL_BUDGETS_REFERENTIAL: LocalBudget[] = [
     adoption_date: '2026-02-25',
     verification_status: 'SECONDARY_TO_CORROBORATE',
     confidence_level: 'MEDIUM',
-    notes: "Le titre et le contexte de l'article rapportent environ 19,7 milliards FCFA, mais le corps comporte une unité incohérente (« 19 764 660 milliards »). Le montant est conservé uniquement comme approximation rapportée (19 700 000 000 FCFA) ; la ventilation est masquée jusqu'à consultation d'une délibération primaire.",
+    notes: "Montant approximatif rapporté par la presse (environ 19,7 milliards FCFA) : le corps de l'article comporte une incohérence d'unité (« 19 764 660 milliards »). La ventilation fonctionnement/investissement est masquée jusqu'à consultation d'une délibération primaire.",
     source_role: 'SECONDARY',
     sources: [{ source: LOCAL_BUDGET_SOURCES['src-abidjan-net'], role: 'SECONDARY' }],
     primary_source_label: "Abidjan.net / Le Nouveau Réveil",
@@ -1520,14 +1520,70 @@ export const LOCAL_BUDGETS_REFERENTIAL: LocalBudget[] = [
 
 let publishedRemoteBudgets: LocalBudget[] = [];
 
+const OFFICIAL_REMOTE_VERIFICATION_STATUSES = new Set<LocalBudget['verification_status']>([
+  'OFFICIAL_DOCUMENT',
+  'OFFICIAL_INSTITUTION',
+]);
+
+function isSameLocalBudgetKey(a: LocalBudget, b: LocalBudget): boolean {
+  return (
+    a.institution_id === b.institution_id &&
+    a.fiscal_year === b.fiscal_year &&
+    a.budget_type === b.budget_type &&
+    a.version_number === b.version_number
+  );
+}
+
+function getEffectiveTotalPrecision(budget: LocalBudget): LocalBudget['amount_precision'] {
+  return budget.import_provenance?.precision?.total_amount ?? budget.amount_precision;
+}
+
+function isSecondaryRemoteBudget(remote: LocalBudget): boolean {
+  if (OFFICIAL_REMOTE_VERIFICATION_STATUSES.has(remote.verification_status)) {
+    return false;
+  }
+  if (remote.source_role === 'PRIMARY') {
+    return false;
+  }
+  return true;
+}
+
+/**
+ * Protège une fiche locale curée APPROXIMATE contre un écrasement par une ligne
+ * distante secondaire marquée EXACT qui contredit cette précaution (ex. Cocody BP 2026).
+ * Les autres budgets publiés et les délibérations officielles/primaires conservent leur priorité.
+ */
+export function shouldPreserveCuratedApproximateOverRemote(
+  local: LocalBudget,
+  remote: LocalBudget
+): boolean {
+  if (!isSameLocalBudgetKey(local, remote)) return false;
+  return (
+    getEffectiveTotalPrecision(local) === 'APPROXIMATE' &&
+    getEffectiveTotalPrecision(remote) === 'EXACT' &&
+    isSecondaryRemoteBudget(remote)
+  );
+}
+
+export function mergePublishedLocalBudgets(remoteBudgets: LocalBudget[]): LocalBudget[] {
+  const publishedRemote = remoteBudgets.filter(b => b.status === 'PUBLISHED');
+  const acceptedRemote = publishedRemote.filter(remote => {
+    const matchingLocal = LOCAL_BUDGETS_REFERENTIAL.find(local => isSameLocalBudgetKey(local, remote));
+    return !(matchingLocal && shouldPreserveCuratedApproximateOverRemote(matchingLocal, remote));
+  });
+  const local = LOCAL_BUDGETS_REFERENTIAL.filter(
+    b => !acceptedRemote.some(remote => isSameLocalBudgetKey(b, remote))
+  );
+  return [...acceptedRemote, ...local];
+}
+
 export function setPublishedLocalBudgets(budgets: LocalBudget[]): void {
   publishedRemoteBudgets = budgets.filter(b => b.status === 'PUBLISHED');
 }
 
 export function getLocalBudgetsForInstitution(institutionId: string): LocalBudget[] {
-  const local = LOCAL_BUDGETS_REFERENTIAL.filter(b => !publishedRemoteBudgets.some(remote =>
-    remote.institution_id === b.institution_id && remote.fiscal_year === b.fiscal_year && remote.budget_type === b.budget_type && remote.version_number === b.version_number));
-  return [...publishedRemoteBudgets, ...local].filter(b => b.institution_id === institutionId || b.institution_name === institutionId)
+  return mergePublishedLocalBudgets(publishedRemoteBudgets)
+    .filter(b => b.institution_id === institutionId || b.institution_name === institutionId)
     .sort((a, b) => b.fiscal_year - a.fiscal_year || (b.version_number ?? 0) - (a.version_number ?? 0));
 }
 

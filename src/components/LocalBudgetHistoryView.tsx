@@ -223,6 +223,12 @@ export const LocalBudgetHistoryView: React.FC<LocalBudgetHistoryViewProps> = ({
                   </div>
                 </div>
 
+                {amountPrecision(b, 'total_amount') === 'APPROXIMATE' && b.notes && (
+                  <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-medium text-amber-950 leading-snug" role="note">
+                    {b.notes}
+                  </p>
+                )}
+
                 {/* Historique des révisions de tutelle */}
                 {b.revision_history && b.revision_history.length > 0 && (
                   <div className="pt-2 border-t border-slate-100 space-y-1.5 text-[11px]">

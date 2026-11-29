@@ -182,45 +182,61 @@ export const CommuneComparatorModal: React.FC<CommuneComparatorModalProps> = ({
               </div>
 
               {/* Budget Total */}
-              <div className="space-y-1">
+              <div className="space-y-2">
                 <span className="text-xs font-bold text-slate-400 uppercase">Crédits de l'État documentés (LFI 2026)</span>
-                {communeA.is_tax_quota_commune ? (
-                  <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs font-bold text-amber-900">
-                    Autonomie Fiscale (Quote-part d'impôts DGI)
-                  </div>
-                ) : (
-                  <div>
-                    {grantA && grantA.total_cp_fcfa != null && grantA.source.source_url && Number.isInteger(Number(grantA.source.pdf_page)) ? (
-                      <>
-                        <div className="text-2xl font-black text-slate-900">{formatFCFA(grantA.total_cp_fcfa)}</div>
-                        <div className="text-xs font-bold text-brand-blue">({formatAmountInWords(grantA.total_cp_fcfa)})</div>
-                        <a className="text-xs text-brand-blue underline" href={grantA.source.source_url} target="_blank" rel="noopener noreferrer">
-                          {grantA.source.document_title} — p. {grantA.source.pdf_page}
+                <div className="space-y-1">
+                  {grantA && grantA.total_cp_fcfa != null && Number.isFinite(grantA.total_cp_fcfa) && grantA.source.source_url && Number.isInteger(Number(grantA.source.pdf_page)) ? (
+                    <>
+                      <div className="text-2xl font-black text-slate-900">{formatFCFA(grantA.total_cp_fcfa)}</div>
+                      <div className="text-xs font-bold text-brand-blue">({formatAmountInWords(grantA.total_cp_fcfa)})</div>
+                      <a
+                        className="text-xs text-brand-blue underline inline-block"
+                        href={`${grantA.source.source_url}#page=${grantA.source.pdf_page}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {grantA.source.document_title} — p. {grantA.source.pdf_page}
+                      </a>
+                    </>
+                  ) : (
+                    <>
+                      <div className="text-sm font-semibold text-slate-600">
+                        Non documenté — Aucune ligne LFI nominative identifiée dans le bloc des concours aux collectivités (pp. 200–207). Cela ne signifie pas zéro ressource publique.
+                      </div>
+                      {presentationA.lfi_grant?.source?.source_url && Number.isInteger(Number(presentationA.lfi_grant.source.pdf_page)) && (
+                        <a
+                          className="text-xs text-brand-blue underline inline-block"
+                          href={`${presentationA.lfi_grant.source.source_url}#page=${presentationA.lfi_grant.source.pdf_page}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {presentationA.lfi_grant.source.document_title} — p. {presentationA.lfi_grant.source.pdf_page}
                         </a>
-                      </>
-                    ) : (
-                      <div className="text-sm font-semibold text-slate-500">Aucune ligne LFI nominative documentée pour cet affichage. Cela ne signifie pas zéro ressource publique.</div>
-                    )}
+                      )}
+                    </>
+                  )}
+                </div>
+                {communeA.is_tax_quota_commune && (
+                  <div className="inline-flex items-center px-3 py-1.5 bg-amber-50 rounded-xl border border-amber-200 text-xs font-bold text-amber-900">
+                    Autonomie fiscale (quote-part d'impôts DGI)
                   </div>
                 )}
               </div>
 
               {/* Ratios Breakdown */}
-              {!communeA.is_tax_quota_commune && (
-                hasBreakdownA ? (
-                  <div className="space-y-2">
-                    <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden flex">
-                      <div className="bg-brand-blue h-full" style={{ width: `${functioningPctA}%` }}></div>
-                      <div className="bg-emerald-500 h-full" style={{ width: `${investmentPctA}%` }}></div>
-                    </div>
-                    <div className="flex justify-between text-xs font-semibold">
-                      <span className="text-brand-blue">Fonctionnement : {functioningPctA}%</span>
-                      <span className="text-emerald-700">Investissement : {investmentPctA}%</span>
-                    </div>
+              {hasBreakdownA ? (
+                <div className="space-y-2">
+                  <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden flex">
+                    <div className="bg-brand-blue h-full" style={{ width: `${functioningPctA}%` }}></div>
+                    <div className="bg-emerald-500 h-full" style={{ width: `${investmentPctA}%` }}></div>
                   </div>
-                ) : (
-                  <div className="text-xs text-slate-400 italic">Ventilation non disponible</div>
-                )
+                  <div className="flex justify-between text-xs font-semibold">
+                    <span className="text-brand-blue">Fonctionnement : {functioningPctA}%</span>
+                    <span className="text-emerald-700">Investissement : {investmentPctA}%</span>
+                  </div>
+                </div>
+              ) : (
+                <div className="text-xs text-slate-400 italic">Ventilation non disponible</div>
               )}
 
               {/* Opérations liées */}
@@ -259,45 +275,61 @@ export const CommuneComparatorModal: React.FC<CommuneComparatorModalProps> = ({
               </div>
 
               {/* Budget Total */}
-              <div className="space-y-1">
+              <div className="space-y-2">
                 <span className="text-xs font-bold text-slate-400 uppercase">Crédits de l'État documentés (LFI 2026)</span>
-                {communeB.is_tax_quota_commune ? (
-                  <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs font-bold text-amber-900">
-                    Autonomie Fiscale (Quote-part d'impôts DGI)
-                  </div>
-                ) : (
-                  <div>
-                    {grantB && grantB.total_cp_fcfa != null && grantB.source.source_url && Number.isInteger(Number(grantB.source.pdf_page)) ? (
-                      <>
-                        <div className="text-2xl font-black text-slate-900">{formatFCFA(grantB.total_cp_fcfa)}</div>
-                        <div className="text-xs font-bold text-brand-orange">({formatAmountInWords(grantB.total_cp_fcfa)})</div>
-                        <a className="text-xs text-brand-orange underline" href={grantB.source.source_url} target="_blank" rel="noopener noreferrer">
-                          {grantB.source.document_title} — p. {grantB.source.pdf_page}
+                <div className="space-y-1">
+                  {grantB && grantB.total_cp_fcfa != null && Number.isFinite(grantB.total_cp_fcfa) && grantB.source.source_url && Number.isInteger(Number(grantB.source.pdf_page)) ? (
+                    <>
+                      <div className="text-2xl font-black text-slate-900">{formatFCFA(grantB.total_cp_fcfa)}</div>
+                      <div className="text-xs font-bold text-brand-orange">({formatAmountInWords(grantB.total_cp_fcfa)})</div>
+                      <a
+                        className="text-xs text-brand-orange underline inline-block"
+                        href={`${grantB.source.source_url}#page=${grantB.source.pdf_page}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {grantB.source.document_title} — p. {grantB.source.pdf_page}
+                      </a>
+                    </>
+                  ) : (
+                    <>
+                      <div className="text-sm font-semibold text-slate-600">
+                        Non documenté — Aucune ligne LFI nominative identifiée dans le bloc des concours aux collectivités (pp. 200–207). Cela ne signifie pas zéro ressource publique.
+                      </div>
+                      {presentationB.lfi_grant?.source?.source_url && Number.isInteger(Number(presentationB.lfi_grant.source.pdf_page)) && (
+                        <a
+                          className="text-xs text-brand-orange underline inline-block"
+                          href={`${presentationB.lfi_grant.source.source_url}#page=${presentationB.lfi_grant.source.pdf_page}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {presentationB.lfi_grant.source.document_title} — p. {presentationB.lfi_grant.source.pdf_page}
                         </a>
-                      </>
-                    ) : (
-                      <div className="text-sm font-semibold text-slate-500">Aucune ligne LFI nominative documentée pour cet affichage. Cela ne signifie pas zéro ressource publique.</div>
-                    )}
+                      )}
+                    </>
+                  )}
+                </div>
+                {communeB.is_tax_quota_commune && (
+                  <div className="inline-flex items-center px-3 py-1.5 bg-amber-50 rounded-xl border border-amber-200 text-xs font-bold text-amber-900">
+                    Autonomie fiscale (quote-part d'impôts DGI)
                   </div>
                 )}
               </div>
 
               {/* Ratios Breakdown */}
-              {!communeB.is_tax_quota_commune && (
-                hasBreakdownB ? (
-                  <div className="space-y-2">
-                    <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden flex">
-                      <div className="bg-brand-blue h-full" style={{ width: `${functioningPctB}%` }}></div>
-                      <div className="bg-emerald-500 h-full" style={{ width: `${investmentPctB}%` }}></div>
-                    </div>
-                    <div className="flex justify-between text-xs font-semibold">
-                      <span className="text-brand-blue">Fonctionnement : {functioningPctB}%</span>
-                      <span className="text-emerald-700">Investissement : {investmentPctB}%</span>
-                    </div>
+              {hasBreakdownB ? (
+                <div className="space-y-2">
+                  <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden flex">
+                    <div className="bg-brand-blue h-full" style={{ width: `${functioningPctB}%` }}></div>
+                    <div className="bg-emerald-500 h-full" style={{ width: `${investmentPctB}%` }}></div>
                   </div>
-                ) : (
-                  <div className="text-xs text-slate-400 italic">Ventilation non disponible</div>
-                )
+                  <div className="flex justify-between text-xs font-semibold">
+                    <span className="text-brand-blue">Fonctionnement : {functioningPctB}%</span>
+                    <span className="text-emerald-700">Investissement : {investmentPctB}%</span>
+                  </div>
+                </div>
+              ) : (
+                <div className="text-xs text-slate-400 italic">Ventilation non disponible</div>
               )}
 
               {/* Opérations liées */}
@@ -325,20 +357,18 @@ export const CommuneComparatorModal: React.FC<CommuneComparatorModalProps> = ({
           </div>
 
           {/* Key Insight Difference */}
-          {!communeA.is_tax_quota_commune && !communeB.is_tax_quota_commune && (
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 flex items-center justify-between text-xs text-slate-600">
-              <span className="font-semibold">Écart entre crédits LFI documentés :</span>
-              {budgetDiff !== null ? (
-                <strong className="text-slate-900 font-black text-sm">
-                  {formatFCFA(budgetDiff)} <span className="text-brand-blue text-xs font-bold">({formatAmountInWords(budgetDiff)})</span>
-                </strong>
-              ) : (
-                <strong className="text-slate-500 font-bold text-xs">
-                  Écart non calculable (au moins un montant non documenté)
-                </strong>
-              )}
-            </div>
-          )}
+          <div className="bg-white p-4 rounded-2xl border border-slate-200 flex items-center justify-between gap-3 text-xs text-slate-600">
+            <span className="font-semibold">Écart entre crédits LFI documentés :</span>
+            {budgetDiff !== null ? (
+              <strong className="text-slate-900 font-black text-sm">
+                {formatFCFA(budgetDiff)} <span className="text-brand-blue text-xs font-bold">({formatAmountInWords(budgetDiff)})</span>
+              </strong>
+            ) : (
+              <strong className="text-slate-500 font-bold text-xs">
+                Écart non calculable (au moins un montant non documenté)
+              </strong>
+            )}
+          </div>
 
         </div>
 

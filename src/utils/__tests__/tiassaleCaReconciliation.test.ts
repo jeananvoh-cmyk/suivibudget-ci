@@ -232,10 +232,11 @@ describe('Réconciliation & Fiabilisation — Tiassalé Compte Administratif 202
     it('conserve le support budget partiel Cocody BP 2026 intact', () => {
       const cocody = LOCAL_BUDGETS_REFERENTIAL.find(b => b.institution_id === 'inst-com-cocody' && b.fiscal_year === 2026);
       if (cocody) {
-        expect(cocody.total_amount).toBe(19764660000);
+        expect(cocody.total_amount).toBe(19700000000);
+        expect(cocody.amount_precision).toBe('APPROXIMATE');
       }
       // Vérifie que les calculs de budget partiel fonctionnent pour Cocody
-      const cocodyRate = calculateExecutionRate(0, 19764660000);
+      const cocodyRate = calculateExecutionRate(0, 19700000000);
       expect(cocodyRate.status).toBe('ZERO_EXECUTED');
     });
   });

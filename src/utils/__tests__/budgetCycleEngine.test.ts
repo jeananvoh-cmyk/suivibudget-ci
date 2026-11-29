@@ -342,13 +342,14 @@ describe('Budget Cycle Engine — Tests Structurés du Cycle Budgétaire (Items 
   });
 
   // TEST 18
-  it('Test 18 : Non-régression Cocody BP 2026 inchangé (NULL != 0)', () => {
+  it('Test 18 : Non-régression Cocody BP 2026 harmonisé APPROXIMATE (NULL != 0)', () => {
     const cocody = LOCAL_BUDGETS_REFERENTIAL.find(
       b => b.institution_id === 'inst-com-cocody' && b.fiscal_year === 2026
     );
 
     expect(cocody).toBeDefined();
-    expect(cocody?.total_amount).toBe(19_764_660_000);
+    expect(cocody?.total_amount).toBe(19_700_000_000);
+    expect(cocody?.amount_precision).toBe('APPROXIMATE');
     expect(cocody?.operating_amount).toBeNull();
     expect(cocody?.investment_amount).toBeNull();
     expect(cocody?.status).toBe('PUBLISHED');

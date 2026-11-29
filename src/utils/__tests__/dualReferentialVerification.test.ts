@@ -32,10 +32,10 @@ describe('Dual-Referential Verification Suite (M2 Verification Gate)', () => {
       }
     });
 
-    it('respecte la ventilation des statuts de vérification secondaire (35 REPORTED, 8 APPROXIMATE, 3 LOWER_BOUND)', () => {
+    it('respecte la ventilation des statuts de vérification secondaire (34 REPORTED, 9 APPROXIMATE, 3 LOWER_BOUND)', () => {
       const stats = getPrimitiveBudgetCatalogStats();
-      expect(stats.byVerificationStatus.REPORTED).toBe(35);
-      expect(stats.byVerificationStatus.APPROXIMATE).toBe(8);
+      expect(stats.byVerificationStatus.REPORTED).toBe(34);
+      expect(stats.byVerificationStatus.APPROXIMATE).toBe(9);
       expect(stats.byVerificationStatus.LOWER_BOUND).toBe(3);
     });
 
@@ -197,12 +197,13 @@ describe('Dual-Referential Verification Suite (M2 Verification Gate)', () => {
       expect(statusCounts.OFFICIAL_DOCUMENT).toBeUndefined();
     });
 
-    it('conserve Cocody 2026 en SECONDARY_TO_CORROBORATE sans inventer de ventilation', () => {
+    it('conserve Cocody 2026 en SECONDARY_TO_CORROBORATE APPROXIMATE sans inventer de ventilation', () => {
       const cocody = LOCAL_BUDGETS_REFERENTIAL.find(
         (b) => b.institution_id === 'inst-com-cocody' && b.fiscal_year === 2026
       );
       expect(cocody).toBeDefined();
-      expect(cocody!.total_amount).toBe(19_764_660_000);
+      expect(cocody!.total_amount).toBe(19_700_000_000);
+      expect(cocody!.amount_precision).toBe('APPROXIMATE');
       expect(cocody!.operating_amount).toBeNull();
       expect(cocody!.investment_amount).toBeNull();
       expect(cocody!.verification_status).toBe('SECONDARY_TO_CORROBORATE');

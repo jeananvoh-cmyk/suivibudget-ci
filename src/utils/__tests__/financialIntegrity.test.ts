@@ -10,16 +10,26 @@ if (typeof globalThis.localStorage === 'undefined') {
   } as Storage;
 }
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { ALL_MINISTRIES_DATA } from '../../data/institutionsData';
 import { ALL_COMMUNES_DATA } from '../../data/communesData';
 import { GOVERNMENT_OFFICIALS } from '../../data/governmentData';
 import { dataStore } from '../../services/dataStore';
+import * as accountService from '../../services/administrativeAccountsService';
 import { OFFICIAL_PRIMITIVE_BUDGETS } from '../../data/officialPrimitiveBudgets';
 import { Institution } from '../../types';
 import { readFileSync } from 'node:fs';
 import { CA_PILOT_FIXTURES } from './caPilotFixtures';
-import { LOCAL_BUDGETS_REFERENTIAL, exportLocalBudgetsToCsv } from '../../data/localBudgetsReferential';
+import {
+  LOCAL_BUDGETS_REFERENTIAL,
+  exportLocalBudgetsToCsv,
+  getLocalBudgetsForInstitution,
+  mergePublishedLocalBudgets,
+  setPublishedLocalBudgets,
+} from '../../data/localBudgetsReferential';
+import { BudgetReferenceHeader } from '../../components/institutions/MinistryBudgetHeader';
 import { validateBudgetRecord } from '../budgetValidation';
 import { LocalBudget } from '../../types/localBudget';
 import {
@@ -459,13 +469,145 @@ describe('Financial Integrity & Data Sanitation (LOT 1)', () => {
       expect(tiassaleBp2026!.investment_amount).toBeNull();
       expect(tiassaleBp2026!.amount_precision).toBe('APPROXIMATE');
 
-      // 4. Cocody BP 2026 : maintien du budget partiel vérifié sans répartition inventée
+      // 4. Cocody BP 2026 : montant approximatif harmonisé sans répartition inventée
       const cocody = OFFICIAL_PRIMITIVE_BUDGETS['inst-com-cocody'];
       expect(cocody).toBeDefined();
-      expect(cocody.total_voted_fcfa).toBe(19_764_660_000);
+      expect(cocody.total_voted_fcfa).toBe(19_700_000_000);
       expect(cocody.functioning_voted_fcfa).toBeNull();
       expect(cocody.investment_voted_fcfa).toBeNull();
       expect(cocody.precision).toBe('APPROXIMATE');
+      expect(formatQualifiedFCFA(cocody.total_voted_fcfa, cocody.precision)).toBe('Environ 19,7 Milliards FCFA');
+    });
+
+    it('K. Cocody BP 2026: curated APPROXIMATE resists secondary EXACT Supabase row and renders rounded warning without 11-digit exact display', async () => {
+      const legacyRemoteCocody: LocalBudget = {
+        id: 'import-e6d25d636215ab4f3f5006bcb1f7ef9eb3d9798aea446915d4fad4e0ddf51c79',
+        institution_id: 'inst-com-cocody',
+        institution_type: 'COMMUNE',
+        institution_name: 'Mairie de Cocody',
+        fiscal_year: 2026,
+        budget_type: 'PRIMITIF_ADOPTE',
+        status: 'PUBLISHED',
+        is_current_version: true,
+        version_number: 1,
+        total_amount: 19_764_660_000,
+        operating_amount: null,
+        investment_amount: null,
+        operating_percentage: null,
+        investment_percentage: null,
+        amount_precision: 'EXACT',
+        adoption_date: '2026-02-25',
+        verification_status: 'SECONDARY_TO_CORROBORATE',
+        confidence_level: 'MEDIUM',
+        notes: 'Source de presse nationale classée SECONDARY_TO_CORROBORATE. Ventilation fonctionnement/investissement inconnue et conservée à null.',
+        source_role: 'SECONDARY',
+        sources: [],
+        primary_source_label: 'Abidjan.net / Le Nouveau Réveil',
+        primary_source_url: 'https://news.abidjan.net/articles/746842/1ere-session-du-conseil-municipal-de-cocody-un-budget-primitif-de-197-milliards-pour-booster-les-travaux-innovants',
+        created_at: '2026-02-25T10:00:00Z',
+        updated_at: '2026-02-25T10:00:00Z',
+      };
+
+      const fetchSpy = vi.spyOn(accountService, 'fetchPublishedLocalBudgets').mockResolvedValue([legacyRemoteCocody]);
+      try {
+        setPublishedLocalBudgets([legacyRemoteCocody]);
+        const cocodyBudgets = getLocalBudgetsForInstitution('inst-com-cocody');
+        const cocody = cocodyBudgets.find(b => b.fiscal_year === 2026 && b.budget_type === 'PRIMITIF_ADOPTE');
+
+        expect(cocody).toBeDefined();
+        expect(cocody!.amount_precision).toBe('APPROXIMATE');
+        expect(cocody!.total_amount).toBe(19_700_000_000);
+        expect(cocody!.operating_amount).toBeNull();
+        expect(cocody!.investment_amount).toBeNull();
+        expect(cocody!.operating_percentage).toBeNull();
+        expect(cocody!.investment_percentage).toBeNull();
+        expect(cocody!.notes).toMatch(/incohérence d'unité/i);
+        expect(cocody!.notes).toContain('19 764 660 milliards');
+        expect(formatRecordAmount(cocody!, 'total_amount')).toBe('Environ 19,7 Milliards FCFA');
+        expect(formatQualifiedFCFA(cocody!.total_amount, cocody!.amount_precision)).toBe('Environ 19,7 Milliards FCFA');
+
+        await dataStore.refreshPublishedBudgets();
+        const cocodyInst = dataStore.getInstitutions().find(i => i.id === 'inst-com-cocody');
+        expect(cocodyInst).toBeDefined();
+        expect(cocodyInst!.primitive_budget?.precision).toBe('APPROXIMATE');
+        expect(cocodyInst!.primitive_budget?.total_voted_fcfa).toBe(19_700_000_000);
+        expect(cocodyInst!.primitive_budget?.functioning_voted_fcfa).toBeNull();
+        expect(cocodyInst!.primitive_budget?.investment_voted_fcfa).toBeNull();
+        expect(cocodyInst!.primitive_budget?.session_notes).toMatch(/incohérence d'unité/i);
+
+        const rendered = renderToStaticMarkup(
+          React.createElement(BudgetReferenceHeader, { institution: cocodyInst! })
+        ).replace(/&#x27;/g, "'");
+
+        expect(rendered).toContain('Environ 19,7 Milliards FCFA');
+        expect(rendered).toMatch(/Montant approximatif rapporté par la presse/i);
+        expect(rendered).toMatch(/incohérence d[’']unité/i);
+        expect(rendered).toContain('Abidjan.net / Le Nouveau Réveil');
+        expect(rendered).toContain('https://news.abidjan.net/articles/746842/1ere-session-du-conseil-municipal-de-cocody-un-budget-primitif-de-197-milliards-pour-booster-les-travaux-innovants');
+        expect(rendered).not.toMatch(/19[\s\u00a0\u202f]700[\s\u00a0\u202f]000[\s\u00a0\u202f]000 FCFA/);
+        expect(rendered).not.toMatch(/19[\s\u00a0\u202f]764[\s\u00a0\u202f]660[\s\u00a0\u202f]000/);
+        expect(rendered).not.toContain('19,76');
+
+        // Vérifie que les autres lignes Supabase publiées et officielles ne sont pas bloquées
+        const officialRemoteCocody: LocalBudget = {
+          ...legacyRemoteCocody,
+          id: 'official-cocody-delib-2026',
+          total_amount: 19_750_000_000,
+          verification_status: 'OFFICIAL_DOCUMENT',
+          source_role: 'PRIMARY',
+        };
+        const mergedOfficial = mergePublishedLocalBudgets([officialRemoteCocody])
+          .find(b => b.institution_id === 'inst-com-cocody' && b.fiscal_year === 2026);
+        expect(mergedOfficial?.id).toBe('official-cocody-delib-2026');
+        expect(mergedOfficial?.amount_precision).toBe('EXACT');
+
+        const newRemoteOtherCommune: LocalBudget = {
+          ...legacyRemoteCocody,
+          id: 'remote-abobo-bp-2026',
+          institution_id: 'inst-com-abobo',
+          institution_name: "Mairie d'Abobo",
+          total_amount: 12_345_000_000,
+        };
+        const mergedOther = mergePublishedLocalBudgets([newRemoteOtherCommune])
+          .find(b => b.institution_id === 'inst-com-abobo' && b.fiscal_year === 2026);
+        expect(mergedOther?.id).toBe('remote-abobo-bp-2026');
+        expect(mergedOther?.total_amount).toBe(12_345_000_000);
+      } finally {
+        fetchSpy.mockRestore();
+        setPublishedLocalBudgets([]);
+        const cleanSpy = vi.spyOn(accountService, 'fetchPublishedLocalBudgets').mockResolvedValue([]);
+        await dataStore.refreshPublishedBudgets();
+        cleanSpy.mockRestore();
+      }
+    });
+
+    it('L. Bingerville BP 2026 historical note coherence: v2 refers to tutelle revision and v1 without contradicting v1 total', () => {
+      const bingervilleV2 = LOCAL_BUDGETS_REFERENTIAL.find(b => b.id === 'lbud-bingerville-2026');
+      const bingervilleV1 = LOCAL_BUDGETS_REFERENTIAL.find(b => b.id === 'lbud-bingerville-2026-v1');
+      const bingervillePrim = OFFICIAL_PRIMITIVE_BUDGETS['inst-com-bingerville'];
+
+      expect(bingervilleV2).toBeDefined();
+      expect(bingervilleV1).toBeDefined();
+      expect(bingervillePrim).toBeDefined();
+
+      // Montant actuel révisé et ventilation conservés
+      expect(bingervilleV2!.total_amount).toBe(4_046_222_000);
+      expect(bingervilleV2!.operating_amount).toBe(1_877_888_000);
+      expect(bingervilleV2!.investment_amount).toBe(2_168_334_000);
+      expect(bingervilleV2!.operating_amount! + bingervilleV2!.investment_amount!).toBe(bingervilleV2!.total_amount);
+
+      // Version historique v1 intacte
+      expect(bingervilleV1!.total_amount).toBe(4_144_682_000);
+      expect(bingervilleV1!.operating_amount).toBe(1_475_739_000);
+      expect(bingervilleV1!.investment_amount).toBe(2_668_943_000);
+      expect(bingervilleV1!.operating_amount! + bingervilleV1!.investment_amount!).toBe(bingervilleV1!.total_amount);
+
+      // Aucune mention du montant contradictoire 4 144 152 000 et renvoi explicite à v1 + tutelle
+      expect(bingervilleV2!.notes).not.toContain('4 144 152 000');
+      expect(bingervilleV2!.notes).toMatch(/commission d'approbation de tutelle/i);
+      expect(bingervilleV2!.notes).toMatch(/version historique v1/i);
+      expect(bingervillePrim.session_notes).not.toContain('4 144 152 000');
+      expect(bingervillePrim.session_notes).toMatch(/version historique v1/i);
     });
 
     it('Zero arbitrary split: no 65/35, 70/30 or fabricated ratios in institutions or budgets', () => {

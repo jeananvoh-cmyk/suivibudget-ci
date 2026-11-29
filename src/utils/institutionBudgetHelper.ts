@@ -892,6 +892,7 @@ export interface BudgetPresentationAmount {
   precision: 'EXACT' | 'APPROXIMATE' | 'LOWER_BOUND' | 'UPPER_BOUND' | 'UNKNOWN';
   verification: 'VERIFIED_AMOUNT' | 'SECONDARY_SOURCE' | 'TO_VERIFY' | 'UNKNOWN';
   source: DocumentaryProvenance | null;
+  precision_warning?: string;
   corroborating_sources?: ReadonlyArray<{ title: string; url: string; note?: string }>;
 }
 
@@ -1238,6 +1239,13 @@ export function resolveInstitutionBudgetPresentation(institution: Partial<Instit
     const isBalancedExact = primitive.precision === 'EXACT' && Boolean(primitive.source_url) && arithmetic.isBalanced && arithmetic.status === 'RECONCILED';
     const verification = primitiveVerification(primitive, id, 2026);
     const isPrimaryDoc = verification === 'VERIFIED_AMOUNT';
+    const noteText = `${primitive.session_notes ?? ''} ${primitive.verification_note ?? ''}`;
+    const hasUnitInconsistency = /(incohéren|unité)/i.test(noteText);
+    const precisionWarning = primitive.precision === 'APPROXIMATE'
+      ? hasUnitInconsistency
+        ? 'Montant approximatif rapporté par la presse : l’article comporte une incohérence d’unité dans le corps du texte. Ventilation masquée jusqu’à consultation d’une délibération officielle.'
+        : 'Montant approximatif rapporté par la presse (ordre de grandeur non certifié par délibération officielle).'
+      : undefined;
     result.reference = {
       amount_fcfa: primitive.total_voted_fcfa,
       label: isPrimaryDoc ? 'Budget primitif propre (BP) — délibération officielle' : verification === 'SECONDARY_SOURCE' ? 'Budget primitif propre (BP) rapporté' : 'Budget primitif déclaré — preuve à vérifier',
@@ -1250,6 +1258,7 @@ export function resolveInstitutionBudgetPresentation(institution: Partial<Instit
         pdf_page: isPrimaryDoc ? primitive.pdf_page! : null,
         sha256: isPrimaryDoc ? primitive.sha256! : null,
       },
+      ...(precisionWarning ? { precision_warning: precisionWarning } : {}),
       ...(primitive.corroborating_sources?.length ? { corroborating_sources: primitive.corroborating_sources } : {}),
     };
     result.notice = isPrimaryDoc

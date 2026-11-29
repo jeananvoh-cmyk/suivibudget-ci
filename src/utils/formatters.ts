@@ -2,8 +2,26 @@
 import { Institution } from '../types';
 import type { AmountPrecision, ImportProvenance } from '../types/localBudget';
 
+export function isApproximateBillionAmount(
+  value: number | null | undefined,
+  precision: AmountPrecision = 'EXACT'
+): boolean {
+  return precision === 'APPROXIMATE' && value != null && Number.isFinite(value) && Math.abs(value) >= 1_000_000_000;
+}
+
 export function formatQualifiedFCFA(value: number | null | undefined, precision: AmountPrecision = 'EXACT'): string {
   if (value == null || !Number.isFinite(value) || precision === 'UNKNOWN') return 'Montant à confirmer';
+  if (isApproximateBillionAmount(value, precision)) {
+    const rounded = Math.round((value / 1_000_000_000) * 10) / 10;
+    const formatted = new Intl.NumberFormat('fr-FR', {
+      minimumFractionDigits: Number.isInteger(rounded) ? 0 : 1,
+      maximumFractionDigits: 1,
+    })
+      .format(rounded)
+      .replace(/[\u202F\u00A0]/g, ' ');
+    const unit = Math.abs(rounded) >= 2 ? 'Milliards' : 'Milliard';
+    return `Environ ${formatted} ${unit} FCFA`;
+  }
   const prefix = precision === 'APPROXIMATE' ? 'Environ ' : precision === 'LOWER_BOUND' ? 'Plus de ' : precision === 'UPPER_BOUND' ? 'Au plus ' : '';
   return prefix + formatFCFA(value);
 }

@@ -1,7 +1,7 @@
 import React from 'react';
 import { ShieldCheck, Sparkles } from 'lucide-react';
 import { MinistryBudget } from '../../types/ministryBudget';
-import { formatFCFA, formatAmountInWords, formatQualifiedFCFA, formatInstitutionDisplayName } from '../../utils/formatters';
+import { formatFCFA, formatAmountInWords, formatQualifiedFCFA, isApproximateBillionAmount, formatInstitutionDisplayName } from '../../utils/formatters';
 import { Institution } from '../../types';
 import { BudgetPresentationAmount, resolveInstitutionBudgetPresentation, exportInstitutionBudget } from '../../utils/institutionBudgetHelper';
 import { ProvenanceLink } from '../common/ProvenanceLink';
@@ -63,36 +63,49 @@ export const BudgetReferenceHeader: React.FC<{ institution: Partial<Institution>
     TO_VERIFY: 'À vérifier',
     UNKNOWN: isLocalEntity ? 'Aucune source en ligne disponible pour ce budget prévisionnel' : 'Non documenté',
   };
-  const renderAmount = (amount: BudgetPresentationAmount) => (
-    <div className="space-y-1 min-w-0">
-      <p className="text-xs font-bold text-slate-700">{amount.label} ({view.fiscal_year})</p>
-      <p className={`${compact ? 'text-sm' : 'text-xl sm:text-2xl'} font-black text-slate-900 break-words`}>
-        {amount.amount_fcfa == null
-          ? 'Non documenté'
-          : amount.precision === 'UNKNOWN'
-            ? formatFCFA(amount.amount_fcfa)
-            : formatQualifiedFCFA(amount.amount_fcfa, amount.precision)}
-      </p>
-      {amount.amount_fcfa != null && <p className="text-xs text-slate-600 break-words">{formatAmountInWords(amount.amount_fcfa)}</p>}
-      <p className="text-[11px] text-slate-600">{statusLabels[amount.verification]}</p>
-      {amount.source?.source_url && (
-        <a href={`${amount.source.source_url}${amount.source.pdf_page ? `#page=${amount.source.pdf_page}` : ''}`} target="_blank" rel="noopener noreferrer"
-          onClick={event => event.stopPropagation()} className="inline-flex items-center gap-1 py-0.5 text-xs underline text-brand-blue focus-visible:outline focus-visible:outline-2 rounded break-words">
-          {formatInstitutionDisplayName(amount.source.document_title)}{amount.source.pdf_page ? ` (PDF p. ${amount.source.pdf_page})` : ''}
-        </a>
-      )}
-      {amount.corroborating_sources?.map((item) => (
-        <p key={item.url} className="text-[11px] text-slate-600 break-words">
-          Confirmé par :{' '}
-          <a href={item.url} target="_blank" rel="noopener noreferrer"
-            onClick={event => event.stopPropagation()} className="underline text-brand-blue focus-visible:outline focus-visible:outline-2 rounded">
-            {formatInstitutionDisplayName(item.title)}
-          </a>
-          {item.note ? ` (${item.note})` : ''}
+  const renderAmount = (amount: BudgetPresentationAmount) => {
+    const hideSecondaryWords = isApproximateBillionAmount(amount.amount_fcfa, amount.precision);
+    return (
+      <div className="space-y-1 min-w-0">
+        <p className="text-xs font-bold text-slate-700">{amount.label} ({view.fiscal_year})</p>
+        <p className={`${compact ? 'text-sm' : 'text-xl sm:text-2xl'} font-black text-slate-900 break-words`}>
+          {amount.amount_fcfa == null
+            ? 'Non documenté'
+            : amount.precision === 'UNKNOWN'
+              ? formatFCFA(amount.amount_fcfa)
+              : formatQualifiedFCFA(amount.amount_fcfa, amount.precision)}
         </p>
-      ))}
-    </div>
-  );
+        {amount.amount_fcfa != null && !hideSecondaryWords && (
+          <p className="text-xs text-slate-600 break-words">{formatAmountInWords(amount.amount_fcfa)}</p>
+        )}
+        {amount.precision === 'APPROXIMATE' && (
+          <p
+            className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] font-medium text-amber-950 leading-snug"
+            role="note"
+          >
+            {amount.precision_warning || 'Montant approximatif rapporté par la presse (ordre de grandeur non certifié par délibération officielle).'}
+          </p>
+        )}
+        <p className="text-[11px] text-slate-600">{statusLabels[amount.verification]}</p>
+        {amount.source?.source_url && (
+          <a href={`${amount.source.source_url}${amount.source.pdf_page ? `#page=${amount.source.pdf_page}` : ''}`} target="_blank" rel="noopener noreferrer"
+            onClick={event => event.stopPropagation()} className="inline-flex items-center gap-1 py-0.5 text-xs underline text-brand-blue focus-visible:outline focus-visible:outline-2 rounded break-words">
+            {formatInstitutionDisplayName(amount.source.document_title)}{amount.source.pdf_page ? ` (PDF p. ${amount.source.pdf_page})` : ''}
+          </a>
+        )}
+        {amount.corroborating_sources?.map((item) => (
+          <p key={item.url} className="text-[11px] text-slate-600 break-words">
+            Confirmé par :{' '}
+            <a href={item.url} target="_blank" rel="noopener noreferrer"
+              onClick={event => event.stopPropagation()} className="underline text-brand-blue focus-visible:outline focus-visible:outline-2 rounded">
+              {formatInstitutionDisplayName(item.title)}
+            </a>
+            {item.note ? ` (${item.note})` : ''}
+          </p>
+        ))}
+      </div>
+    );
+  };
   const visibleSupplements = view.supplements.filter((amount) => !(
     view.lfi_grant?.status === 'VERIFIED_LFI' &&
     amount.source == null &&
