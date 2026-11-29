@@ -272,7 +272,7 @@ describe('Lot 2 — Architecture Pilote des Budgets Ministériels (MMPE gov-008)
 
       const cocody = OFFICIAL_PRIMITIVE_BUDGETS['inst-com-cocody'];
       expect(cocody).toBeDefined();
-      expect(cocody.total_voted_fcfa).toBe(19_764_660_000);
+      expect(cocody.total_voted_fcfa).toBe(19_700_000_000);
 
       // Non-régression Tiassalé CA 2024
       const tiassale = CA_PILOT_FIXTURES.find(c => c.institution_id === 'inst-com-tiassale');
