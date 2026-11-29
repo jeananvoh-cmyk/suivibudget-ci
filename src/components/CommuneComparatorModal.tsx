@@ -64,7 +64,15 @@ export const CommuneComparatorModal: React.FC<CommuneComparatorModalProps> = ({
     Number.isSafeInteger(communeA.budget_investment_fcfa) &&
     communeA.budget_functioning_fcfa >= 0 &&
     communeA.budget_investment_fcfa >= 0 &&
-    communeA.budget_functioning_fcfa + communeA.budget_investment_fcfa === communeA.total_budget_fcfa;
+    communeA.budget_functioning_fcfa + communeA.budget_investment_fcfa === communeA.total_budget_fcfa &&
+    communeA.breakdown_evidence?.budget_basis === 'LFI' &&
+    communeA.breakdown_evidence.institution_id === communeA.id &&
+    communeA.breakdown_evidence.fiscal_year === 2026 &&
+    communeA.breakdown_evidence.total_fcfa === communeA.total_budget_fcfa &&
+    communeA.breakdown_evidence.functioning_fcfa === communeA.budget_functioning_fcfa &&
+    communeA.breakdown_evidence.investment_fcfa === communeA.budget_investment_fcfa &&
+    Boolean(communeA.breakdown_evidence.source_url) &&
+    Number.isInteger(communeA.breakdown_evidence.pdf_page);
   const functioningPctA = hasBreakdownA ? Math.round((communeA.budget_functioning_fcfa! / communeA.total_budget_fcfa!) * 100) : 0;
   const investmentPctA = hasBreakdownA ? (100 - functioningPctA) : 0;
 
@@ -81,7 +89,15 @@ export const CommuneComparatorModal: React.FC<CommuneComparatorModalProps> = ({
     Number.isSafeInteger(communeB.budget_investment_fcfa) &&
     communeB.budget_functioning_fcfa >= 0 &&
     communeB.budget_investment_fcfa >= 0 &&
-    communeB.budget_functioning_fcfa + communeB.budget_investment_fcfa === communeB.total_budget_fcfa;
+    communeB.budget_functioning_fcfa + communeB.budget_investment_fcfa === communeB.total_budget_fcfa &&
+    communeB.breakdown_evidence?.budget_basis === 'LFI' &&
+    communeB.breakdown_evidence.institution_id === communeB.id &&
+    communeB.breakdown_evidence.fiscal_year === 2026 &&
+    communeB.breakdown_evidence.total_fcfa === communeB.total_budget_fcfa &&
+    communeB.breakdown_evidence.functioning_fcfa === communeB.budget_functioning_fcfa &&
+    communeB.breakdown_evidence.investment_fcfa === communeB.budget_investment_fcfa &&
+    Boolean(communeB.breakdown_evidence.source_url) &&
+    Number.isInteger(communeB.breakdown_evidence.pdf_page);
   const functioningPctB = hasBreakdownB ? Math.round((communeB.budget_functioning_fcfa! / communeB.total_budget_fcfa!) * 100) : 0;
   const investmentPctB = hasBreakdownB ? (100 - functioningPctB) : 0;
 
