@@ -59,7 +59,12 @@ export const CommuneComparatorModal: React.FC<CommuneComparatorModalProps> = ({
     communeA.budget_functioning_fcfa != null &&
     communeA.budget_investment_fcfa != null &&
     hasValidTotalA &&
-    communeA.total_budget_fcfa! > 0;
+    communeA.total_budget_fcfa! > 0 &&
+    Number.isSafeInteger(communeA.budget_functioning_fcfa) &&
+    Number.isSafeInteger(communeA.budget_investment_fcfa) &&
+    communeA.budget_functioning_fcfa >= 0 &&
+    communeA.budget_investment_fcfa >= 0 &&
+    communeA.budget_functioning_fcfa + communeA.budget_investment_fcfa === communeA.total_budget_fcfa;
   const functioningPctA = hasBreakdownA ? Math.round((communeA.budget_functioning_fcfa! / communeA.total_budget_fcfa!) * 100) : 0;
   const investmentPctA = hasBreakdownA ? (100 - functioningPctA) : 0;
 
@@ -71,14 +76,18 @@ export const CommuneComparatorModal: React.FC<CommuneComparatorModalProps> = ({
     communeB.budget_functioning_fcfa != null &&
     communeB.budget_investment_fcfa != null &&
     hasValidTotalB &&
-    communeB.total_budget_fcfa! > 0;
+    communeB.total_budget_fcfa! > 0 &&
+    Number.isSafeInteger(communeB.budget_functioning_fcfa) &&
+    Number.isSafeInteger(communeB.budget_investment_fcfa) &&
+    communeB.budget_functioning_fcfa >= 0 &&
+    communeB.budget_investment_fcfa >= 0 &&
+    communeB.budget_functioning_fcfa + communeB.budget_investment_fcfa === communeB.total_budget_fcfa;
   const functioningPctB = hasBreakdownB ? Math.round((communeB.budget_functioning_fcfa! / communeB.total_budget_fcfa!) * 100) : 0;
   const investmentPctB = hasBreakdownB ? (100 - functioningPctB) : 0;
 
-  const budgetDiff =
-    hasValidTotalA && hasValidTotalB
-      ? Math.abs(communeA.total_budget_fcfa! - communeB.total_budget_fcfa!)
-      : null;
+  const grantA = communeA.state_grant_evidence?.budget_basis === 'LFI' && communeA.state_grant_evidence.institution_id === communeA.id && communeA.state_grant_evidence.fiscal_year === 2026 && Number.isSafeInteger(communeA.state_grant_evidence.amount_fcfa) && communeA.state_grant_evidence.amount_fcfa > 0 && Boolean(communeA.state_grant_evidence.source?.source_url) && Number.isInteger(communeA.state_grant_evidence.source?.pdf_page) ? communeA.state_grant_evidence.amount_fcfa : null;
+  const grantB = communeB.state_grant_evidence?.budget_basis === 'LFI' && communeB.state_grant_evidence.institution_id === communeB.id && communeB.state_grant_evidence.fiscal_year === 2026 && Number.isSafeInteger(communeB.state_grant_evidence.amount_fcfa) && communeB.state_grant_evidence.amount_fcfa > 0 && Boolean(communeB.state_grant_evidence.source?.source_url) && Number.isInteger(communeB.state_grant_evidence.source?.pdf_page) ? communeB.state_grant_evidence.amount_fcfa : null;
+  const budgetDiff = grantA !== null && grantB !== null ? Math.abs(grantA - grantB) : null;
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
@@ -168,15 +177,30 @@ export const CommuneComparatorModal: React.FC<CommuneComparatorModalProps> = ({
 
               {/* Budget Total */}
               <div className="space-y-1">
-                <span className="text-xs font-bold text-slate-400 uppercase">Dotation Budgétaire de l'État</span>
+                <span className="text-xs font-bold text-slate-400 uppercase">Crédits de l'État documentés (LFI 2026)</span>
                 {communeA.is_tax_quota_commune ? (
                   <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs font-bold text-amber-900">
                     Autonomie Fiscale (Quote-part d'impôts DGI)
                   </div>
                 ) : (
                   <div>
-                    <div className="text-2xl font-black text-slate-900">{formatFCFA(communeA.total_budget_fcfa)}</div>
-                    <div className="text-xs font-bold text-brand-blue">({formatAmountInWords(communeA.total_budget_fcfa)})</div>
+                    {communeA.state_grant_evidence?.budget_basis === 'LFI' &&
+                      communeA.state_grant_evidence.institution_id === communeA.id &&
+                      communeA.state_grant_evidence.fiscal_year === 2026 &&
+                      Number.isSafeInteger(communeA.state_grant_evidence.amount_fcfa) &&
+                      communeA.state_grant_evidence.amount_fcfa > 0 &&
+                      Boolean(communeA.state_grant_evidence.source?.source_url) &&
+                      Number.isInteger(communeA.state_grant_evidence.source?.pdf_page) ? (
+                      <>
+                        <div className="text-2xl font-black text-slate-900">{formatFCFA(communeA.state_grant_evidence.amount_fcfa)}</div>
+                        <div className="text-xs font-bold text-brand-blue">({formatAmountInWords(communeA.state_grant_evidence.amount_fcfa)})</div>
+                        <a className="text-xs text-brand-blue underline" href={communeA.state_grant_evidence.source.source_url} target="_blank" rel="noopener noreferrer">
+                          {communeA.state_grant_evidence.source.document_title} — p. {communeA.state_grant_evidence.source.pdf_page}
+                        </a>
+                      </>
+                    ) : (
+                      <div className="text-sm font-semibold text-slate-500">Aucune ligne LFI nominative documentée pour cet affichage. Cela ne signifie pas zéro ressource publique.</div>
+                    )}
                   </div>
                 )}
               </div>
@@ -236,15 +260,30 @@ export const CommuneComparatorModal: React.FC<CommuneComparatorModalProps> = ({
 
               {/* Budget Total */}
               <div className="space-y-1">
-                <span className="text-xs font-bold text-slate-400 uppercase">Dotation Budgétaire de l'État</span>
+                <span className="text-xs font-bold text-slate-400 uppercase">Crédits de l'État documentés (LFI 2026)</span>
                 {communeB.is_tax_quota_commune ? (
                   <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs font-bold text-amber-900">
                     Autonomie Fiscale (Quote-part d'impôts DGI)
                   </div>
                 ) : (
                   <div>
-                    <div className="text-2xl font-black text-slate-900">{formatFCFA(communeB.total_budget_fcfa)}</div>
-                    <div className="text-xs font-bold text-brand-orange">({formatAmountInWords(communeB.total_budget_fcfa)})</div>
+                    {communeB.state_grant_evidence?.budget_basis === 'LFI' &&
+                      communeB.state_grant_evidence.institution_id === communeB.id &&
+                      communeB.state_grant_evidence.fiscal_year === 2026 &&
+                      Number.isSafeInteger(communeB.state_grant_evidence.amount_fcfa) &&
+                      communeB.state_grant_evidence.amount_fcfa > 0 &&
+                      Boolean(communeB.state_grant_evidence.source?.source_url) &&
+                      Number.isInteger(communeB.state_grant_evidence.source?.pdf_page) ? (
+                      <>
+                        <div className="text-2xl font-black text-slate-900">{formatFCFA(communeB.state_grant_evidence.amount_fcfa)}</div>
+                        <div className="text-xs font-bold text-brand-orange">({formatAmountInWords(communeB.state_grant_evidence.amount_fcfa)})</div>
+                        <a className="text-xs text-brand-orange underline" href={communeB.state_grant_evidence.source.source_url} target="_blank" rel="noopener noreferrer">
+                          {communeB.state_grant_evidence.source.document_title} — p. {communeB.state_grant_evidence.source.pdf_page}
+                        </a>
+                      </>
+                    ) : (
+                      <div className="text-sm font-semibold text-slate-500">Aucune ligne LFI nominative documentée pour cet affichage. Cela ne signifie pas zéro ressource publique.</div>
+                    )}
                   </div>
                 )}
               </div>
@@ -294,7 +333,7 @@ export const CommuneComparatorModal: React.FC<CommuneComparatorModalProps> = ({
           {/* Key Insight Difference */}
           {!communeA.is_tax_quota_commune && !communeB.is_tax_quota_commune && (
             <div className="bg-white p-4 rounded-2xl border border-slate-200 flex items-center justify-between text-xs text-slate-600">
-              <span className="font-semibold">Écart de dotation de l'État :</span>
+              <span className="font-semibold">Écart entre crédits LFI documentés :</span>
               {budgetDiff !== null ? (
                 <strong className="text-slate-900 font-black text-sm">
                   {formatFCFA(budgetDiff)} <span className="text-brand-blue text-xs font-bold">({formatAmountInWords(budgetDiff)})</span>
