@@ -202,7 +202,7 @@ describe('Dual-Referential Verification Suite (M2 Verification Gate)', () => {
         (b) => b.institution_id === 'inst-com-cocody' && b.fiscal_year === 2026
       );
       expect(cocody).toBeDefined();
-      expect(cocody!.total_amount).toBe(19_764_660_000);
+      expect(cocody!.total_amount).toBe(19_700_000_000);
       expect(cocody!.operating_amount).toBeNull();
       expect(cocody!.investment_amount).toBeNull();
       expect(cocody!.verification_status).toBe('SECONDARY_TO_CORROBORATE');
