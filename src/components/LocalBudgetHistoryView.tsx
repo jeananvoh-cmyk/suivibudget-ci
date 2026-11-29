@@ -27,6 +27,19 @@ interface LocalBudgetHistoryViewProps {
   onOpenDocRequest: (documentTitle?: string) => void;
 }
 
+export function getEntityScopeLabel(type?: Institution['type']): string {
+  switch (type) {
+    case 'INSTITUTION':
+      return 'pour cette institution';
+    case 'AUTORITE_REGULATION':
+      return 'pour cette autorité de régulation';
+    case 'MINISTERE':
+      return 'pour ce ministère';
+    default:
+      return 'pour cette collectivité';
+  }
+}
+
 export const LocalBudgetHistoryView: React.FC<LocalBudgetHistoryViewProps> = ({
   institution,
   onOpenDocRequest,
@@ -166,7 +179,7 @@ export const LocalBudgetHistoryView: React.FC<LocalBudgetHistoryViewProps> = ({
         ) : (
           <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-500 flex items-center gap-2">
             <Info className="w-4 h-4 text-slate-400 flex-shrink-0" />
-            <span>Aucun compte administratif antérieur archivé dans le référentiel pour cette collectivité.</span>
+            <span>Aucun compte administratif antérieur archivé dans le référentiel {getEntityScopeLabel(institution.type)}.</span>
           </div>
         )}
       </div>
@@ -265,7 +278,7 @@ export const LocalBudgetHistoryView: React.FC<LocalBudgetHistoryViewProps> = ({
         ) : (
           <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-500 flex items-center gap-2">
             <Info className="w-4 h-4 text-slate-400 flex-shrink-0" />
-            <span>Aucune version antérieure de budget primitif enregistrée pour cette collectivité.</span>
+            <span>Aucune version antérieure de budget primitif enregistrée {getEntityScopeLabel(institution.type)}.</span>
           </div>
         )}
       </div>

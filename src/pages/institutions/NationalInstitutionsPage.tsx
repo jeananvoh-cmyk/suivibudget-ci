@@ -15,6 +15,7 @@ interface NationalInstitutionsPageProps {
   onNavigateToProjects: (query: string) => void;
   allProjects?: BudgetProject[];
   institutions?: Institution[];
+  initialSearchQuery?: string;
 }
 
 const InstitutionPhoto: React.FC<{
@@ -48,11 +49,18 @@ export const NationalInstitutionsPage: React.FC<NationalInstitutionsPageProps> =
   onNavigateToProjects,
   allProjects = [],
   institutions = [],
+  initialSearchQuery,
 }) => {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialSearchQuery || '');
   const [selectedCategory, setSelectedCategory] = useState<'ALL' | 'PARLEMENT' | 'CONSTITUTIONNEL' | 'CONTROLE'>('ALL');
   const [selectedInstForDoc, setSelectedInstForDoc] = useState<Institution | null>(null);
   const [selectedInstForDetail, setSelectedInstForDetail] = useState<Institution | null>(null);
+
+  React.useEffect(() => {
+    if (initialSearchQuery !== undefined) {
+      setSearchQuery(initialSearchQuery);
+    }
+  }, [initialSearchQuery]);
 
   const [storeTick, setStoreTick] = useState(0);
   React.useEffect(() => {

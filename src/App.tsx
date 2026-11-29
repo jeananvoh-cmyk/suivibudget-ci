@@ -200,6 +200,7 @@ export function App() {
   };
 
   const handleNavigateToAnnuaireSection = (section: any) => {
+    setSearchQuery('');
     navigateTo('institutions', section);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -294,6 +295,7 @@ export function App() {
               setSearchQuery={setSearchQuery}
               onNavigateToProjects={handleNavigateToProjectsWithFilter}
               initialView={annuaireView}
+              onSectionChange={setAnnuaireView}
               key={annuaireView}
             />
           )}
@@ -378,11 +380,20 @@ export function App() {
             institutions={institutions}
             projects={allProjects}
             onSelectInstitution={(instName, type) => {
-              if (type === 'MAIRIE' || type === 'REGION') {
-                setSearchQuery(instName.replace('Mairie de ', '').replace('Mairie d\'', '').replace('Mairie du ', ''));
-                handleTabChange('institutions');
+              if (type === 'MAIRIE') {
+                setSearchQuery(instName.replace(/^Mairie\s+(?:de\s+la\s+|des\s+|du\s+|de\s+|d['’]\s*)/i, '').trim());
+                navigateTo('institutions', 'MUNICIPAL');
+              } else if (type === 'REGION') {
+                setSearchQuery(instName);
+                navigateTo('institutions', 'REGIONAL');
+              } else if (type === 'NATIONAL') {
+                setSearchQuery(instName);
+                navigateTo('institutions', 'INSTITUTIONS');
+              } else if (type === 'REGULATOR') {
+                setSearchQuery(instName);
+                navigateTo('institutions', 'REGULATORS');
               } else {
-                handleTabChange('institutions');
+                navigateTo('institutions', 'INDEX');
               }
             }}
             onSelectProject={(projId) => {
@@ -393,8 +404,8 @@ export function App() {
               }
             }}
             onSelectOfficial={(official) => {
-              setSearchQuery(official.department_ministry.replace('Ministère d\'État, ', '').replace('Ministère de ', '').replace('Ministère des ', ''));
-              handleTabChange('institutions');
+              setSearchQuery(official.name);
+              navigateTo('institutions', 'MINISTRIES');
             }}
           />
         )}

@@ -56,6 +56,7 @@ interface RegulatoryAuthoritiesPageProps {
   onNavigateToProjects: (query: string) => void;
   allProjects?: BudgetProject[];
   institutions?: Institution[];
+  initialSearchQuery?: string;
 }
 
 type RegulatorCategory = 'ALL' | 'MEDIA_TELECOM' | 'TRANSPARENCY_PROCUREMENT' | 'ENERGY_HEALTH_RIGHTS';
@@ -65,11 +66,18 @@ export const RegulatoryAuthoritiesPage: React.FC<RegulatoryAuthoritiesPageProps>
   allProjects = [],
   onNavigateToProjects,
   institutions = [],
+  initialSearchQuery,
 }) => {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialSearchQuery || '');
   const [selectedCategory, setSelectedCategory] = useState<RegulatorCategory>('ALL');
   const [selectedInstForDetail, setSelectedInstForDetail] = useState<Institution | null>(null);
   const [selectedInstForDoc, setSelectedInstForDoc] = useState<Institution | null>(null);
+
+  React.useEffect(() => {
+    if (initialSearchQuery !== undefined) {
+      setSearchQuery(initialSearchQuery);
+    }
+  }, [initialSearchQuery]);
 
   const [storeTick, setStoreTick] = useState(0);
   React.useEffect(() => {
@@ -125,7 +133,7 @@ export const RegulatoryAuthoritiesPage: React.FC<RegulatoryAuthoritiesPageProps>
 
       return true;
     });
-  }, [searchQuery, selectedCategory]);
+  }, [baseAuthorities, searchQuery, selectedCategory]);
 
   return (
     <div className="space-y-10 animate-in fade-in duration-300">

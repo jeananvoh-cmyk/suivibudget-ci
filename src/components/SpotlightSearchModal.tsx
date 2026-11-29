@@ -1,9 +1,10 @@
 import { matchesSmartSearch } from '../utils/searchHelpers';
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, X, Building2, Landmark, User, FileText, ArrowRight, CornerDownLeft, MapPin } from 'lucide-react';
+import { Search, X, Building2, Landmark, User, FileText, ArrowRight, CornerDownLeft, MapPin, ShieldCheck } from 'lucide-react';
 import { Institution, BudgetProject } from '../types';
 import { GOVERNMENT_OFFICIALS, OfficialLeader } from '../data/governmentData';
 import { NATIONAL_INSTITUTIONS_DATA } from '../data/nationalBudgetData';
+import { REGULATORY_AUTHORITIES_DATA } from '../data/regulatoryAuthoritiesData';
 import { OFFICIAL_PRIMITIVE_BUDGETS } from '../data/officialPrimitiveBudgets';
 import { LFI_LOCAL_GRANTS_2026 } from '../data/lfiLocalGrants2026';
 import { formatFCFA, formatAmountInWords, formatInstitutionDisplayName } from '../utils/formatters';
@@ -57,7 +58,11 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
     .slice(0, 3);
 
   const nationalInstResults = !q ? [] : NATIONAL_INSTITUTIONS_DATA
-    .filter((inst: any) => matchesSmartSearch([inst.name, inst.president_name, inst.title, inst.description], query))
+    .filter((inst: Institution) => matchesSmartSearch([inst.name, inst.leader_name, inst.leader_title, inst.mission_summary, inst.info_officer_name], query))
+    .slice(0, 3);
+
+  const regulatorsResults = !q ? [] : REGULATORY_AUTHORITIES_DATA
+    .filter((reg: Institution) => matchesSmartSearch([reg.name, reg.leader_name, reg.leader_title, reg.mission_summary, reg.info_officer_name], query))
     .slice(0, 3);
 
   const projectsResults = !q ? [] : projects
@@ -71,13 +76,14 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
 
   // Flattened results for keyboard navigation
   const allResults: Array<{
-    type: 'MAIRIE' | 'REGION' | 'MINISTER' | 'NATIONAL' | 'PROJECT';
+    type: 'MAIRIE' | 'REGION' | 'MINISTER' | 'NATIONAL' | 'REGULATOR' | 'PROJECT';
     data: any;
   }> = [
     ...mairiesResults.map((data: any) => ({ type: 'MAIRIE' as const, data })),
     ...regionsResults.map((data: any) => ({ type: 'REGION' as const, data })),
     ...ministersResults.map((data: any) => ({ type: 'MINISTER' as const, data })),
     ...nationalInstResults.map((data: any) => ({ type: 'NATIONAL' as const, data })),
+    ...regulatorsResults.map((data: any) => ({ type: 'REGULATOR' as const, data })),
     ...projectsResults.map((data: any) => ({ type: 'PROJECT' as const, data })),
   ];
 
@@ -114,6 +120,8 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
       onSelectOfficial(item.data);
     } else if (item.type === 'NATIONAL') {
       onSelectInstitution(item.data.name, 'NATIONAL');
+    } else if (item.type === 'REGULATOR') {
+      onSelectInstitution(item.data.name, 'REGULATOR');
     } else if (item.type === 'PROJECT') {
       onSelectProject(item.data.id);
     }
@@ -133,7 +141,7 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
           <input
             ref={inputRef}
             type="text"
-            placeholder="Rechercher une commune, une région, un ministre, un député, un chantier (ex: Cocody, Santé, Pont)..."
+            placeholder="Rechercher une commune, une région, un ministre, une institution, un régulateur, un chantier (ex: Cocody, Santé, ARTCI)..."
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -166,7 +174,7 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
               <div className="space-y-1">
                 <h4 className="text-sm font-black text-slate-900">Recherche Universelle Suivi Budget CI</h4>
                 <p className="text-xs text-slate-500 max-w-md mx-auto">
-                  Accédez instantanément aux 201 communes, 31 conseils régionaux, 2 districts autonomes, membres du gouvernement et opérations répertoriées de Côte d'Ivoire.
+                  Accédez instantanément aux 201 communes, 31 conseils régionaux, 2 districts autonomes, membres du gouvernement, grandes institutions, autorités de régulation et opérations répertoriées de Côte d'Ivoire.
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
@@ -351,7 +359,46 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
                           {inst.name}
                         </div>
                         <div className="text-[11px] text-slate-500">
-                          RI : {inst.info_officer_name}, {inst.address}
+                          {inst.info_officer_name
+                            ? `RI : ${inst.info_officer_name}, ${inst.address}`
+                            : inst.leader_name
+                              ? `${inst.leader_title} : ${inst.leader_name} — ${inst.address}`
+                              : inst.address}
+                        </div>
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-brand-blue group-hover:translate-x-1 transition-all" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 4b. Regulatory Authorities */}
+          {regulatorsResults.length > 0 && (
+            <div className="space-y-2 pt-4">
+              <div className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-slate-400 px-2">
+                <ShieldCheck className="w-3.5 h-3.5 text-indigo-700" />
+                <span>Autorités & Régulateurs ({regulatorsResults.length})</span>
+              </div>
+              <div className="space-y-1">
+                {regulatorsResults.map((reg: Institution) => (
+                  <div
+                    key={reg.id}
+                    onClick={() => handleSelect({ type: 'REGULATOR', data: reg })}
+                    className="flex items-center justify-between p-3 rounded-2xl hover:bg-slate-50 border border-transparent hover:border-slate-200 cursor-pointer transition-all group"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-sm">
+                        <ShieldCheck className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div className="text-xs font-bold text-slate-900 group-hover:text-brand-blue transition-colors">
+                          {reg.name}
+                        </div>
+                        <div className="text-[11px] text-slate-500">
+                          {reg.leader_title ? `${reg.leader_title} : ${reg.leader_name}` : reg.leader_name}
+                          {reg.address ? ` — ${reg.address}` : ''}
                         </div>
                       </div>
                     </div>

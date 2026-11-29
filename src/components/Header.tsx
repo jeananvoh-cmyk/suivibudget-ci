@@ -2,6 +2,7 @@ import React from 'react';
 import { Search } from 'lucide-react';
 import { ActiveTab } from '../types';
 import { dataStore } from '../services/dataStore';
+import { NATIONAL_INSTITUTIONS_DATA } from '../data/nationalBudgetData';
 
 interface HeaderProps {
   onOpenPrivateSentinel?: () => void;
@@ -134,7 +135,7 @@ export const Header: React.FC<HeaderProps> = ({
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition-colors flex items-center justify-between"
                   >
                     <span>Institutions de la République</span>
-                    <span className="text-[10px] font-black text-purple-700 bg-purple-50 px-1.5 py-0.5 rounded">13</span>
+                    <span className="text-[10px] font-black text-purple-700 bg-purple-50 px-1.5 py-0.5 rounded">{NATIONAL_INSTITUTIONS_DATA.length}</span>
                   </button>
 
                   <button
