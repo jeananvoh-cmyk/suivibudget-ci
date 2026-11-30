@@ -14,8 +14,11 @@ import { isInternalTechnicalNote } from '../data/localBudgetsReferential';
 import { 
   calculateExecutionRate, 
   getExecutionRateBadgeColor, 
-  getExecutionStatusLabel 
+  getExecutionStatusLabel,
+  resolveArithmeticDifference,
+  isClosingResultUnconfirmed,
 } from '../utils/budgetCalculations';
+export { resolveArithmeticDifference, isClosingResultUnconfirmed };
 import { 
   formatFCFA, formatFCFAWithWords, formatQualifiedFCFA, formatRecordAmount, amountPrecision, isExactAmount, isApproximateBillionAmount, formatAmountInWords
 } from '../utils/formatters';
@@ -72,6 +75,69 @@ const detectInstitutionKind = (label: string): 'MAIRIE' | 'REGION' | null => {
   if (/\b(conseil\s+regional|region)\b/.test(l)) return 'REGION';
   if (/\b(mairie|commune|municipal)\b/.test(l)) return 'MAIRIE';
   return null;
+};
+
+type InstitutionMatchTarget = {
+  id?: string | null;
+  name: string;
+  type?: Institution['type'] | AdministrativeAccount['institution_type'];
+};
+
+const resolveInstitutionKind = (target: InstitutionMatchTarget): 'MAIRIE' | 'REGION' | null => {
+  if (target.type === 'MAIRIE' || target.type === 'COMMUNE') return 'MAIRIE';
+  if (target.type === 'REGION' || target.type === 'REGIONAL_COUNCIL') return 'REGION';
+  return detectInstitutionKind(target.name);
+};
+
+export const isInstitutionCADoc = (d: PublicDocument, institution: InstitutionMatchTarget): boolean => {
+  const isCADoc = d.category === 'COMPTE_ADMINISTRATIF' || d.document_type === 'COMPTE_ADMINISTRATIF';
+  if (!isCADoc) return false;
+  if (d.institution_id) {
+    return Boolean(institution.id && d.institution_id === institution.id);
+  }
+  const docKind = detectInstitutionKind(d.institution_name);
+  const instKind = resolveInstitutionKind(institution);
+  if (docKind && instKind && docKind !== instKind) {
+    return false;
+  }
+  const cleanInstName = normalizeInstitutionLabel(institution.name);
+  const docInst = normalizeInstitutionLabel(d.institution_name);
+  return Boolean(cleanInstName && docInst && docInst === cleanInstName);
+};
+
+export const findMatchingCADocument = (
+  currentCA: AdministrativeAccount | undefined,
+  institution: InstitutionMatchTarget,
+  documents: readonly PublicDocument[]
+): PublicDocument | undefined => {
+  if (currentCA) {
+    if (currentCA.source_document_id) {
+      const byId = documents.find(d => d.id === currentCA.source_document_id);
+      if (byId) return byId;
+    }
+    if (currentCA.source_document_sha256) {
+      const bySha = documents.find(d => d.checksum_sha256 === currentCA.source_document_sha256);
+      if (bySha) return bySha;
+    }
+    const byYear = documents.find(
+      d =>
+        isInstitutionCADoc(d, institution) &&
+        (d.year === currentCA.fiscal_year || d.fiscal_year === currentCA.fiscal_year)
+    );
+    if (byYear) return byYear;
+    if (currentCA.source_document) {
+      const sourceDocNeedle = currentCA.source_document;
+      return documents.find(
+        d =>
+          isInstitutionCADoc(d, institution) &&
+          ((d.title || '').includes(sourceDocNeedle) || (d.file_name || '').includes(sourceDocNeedle))
+      );
+    }
+    return undefined;
+  }
+  return [...documents]
+    .filter(d => isInstitutionCADoc(d, institution))
+    .sort((a, b) => (b.fiscal_year || b.year || 0) - (a.fiscal_year || a.year || 0))[0];
 };
 
 export const getOperationPhysicalStatusLabel = (status: CAInvestmentOperation['citizen_status'] | string | null | undefined): string => {
@@ -158,6 +224,14 @@ export const isProcurementMatchPendingVerification = (match: Pick<ProcurementMat
   return match.match_level === 'TO_VERIFY' || match.verification_status === 'TO_VERIFY';
 };
 
+export interface BuildPublicAdministrativeAccountJsonOptions {
+  sourceDocumentSha256?: string | null;
+  matchingDocument?: PublicDocument | null;
+}
+
+const nonEmptyString = (val?: string | null): string | null =>
+  typeof val === 'string' && val.trim().length > 0 ? val.trim() : null;
+
 /**
  * Projection JSON publique à liste blanche pour l'export citoyen d'un Compte Administratif.
  * Exclut strictement toute note interne (`Suivi interne`, `Ne pas exposer`, etc.),
@@ -165,7 +239,26 @@ export const isProcurementMatchPendingVerification = (match: Pick<ProcurementMat
  * `reconciled_by`, `created_at`, `updated_at`) et conserve la provenance documentaire
  * ainsi que le statut explicite `verification_status` des rapprochements DGMP.
  */
-export const buildPublicAdministrativeAccountJson = (account: AdministrativeAccount): string => {
+export const buildPublicAdministrativeAccountJson = (
+  account: AdministrativeAccount,
+  options?: BuildPublicAdministrativeAccountJsonOptions
+): string => {
+  const resolvedMatchingDoc =
+    options?.matchingDocument ??
+    findMatchingCADocument(
+      account,
+      {
+        id: account.institution_id,
+        name: account.institution_name,
+        type: account.institution_type,
+      },
+      dataStore.getDocuments()
+    );
+  const resolvedSourceDocumentSha256 =
+    nonEmptyString(options?.sourceDocumentSha256) ??
+    nonEmptyString(account.source_document_sha256) ??
+    nonEmptyString(resolvedMatchingDoc?.checksum_sha256) ??
+    null;
   const publicNote = account.notes && !isInternalTechnicalNote(account.notes) ? account.notes : null;
   const publicOperations = (account.operations || []).map(op => {
     const opMatches = getOperationProcurementMatches(op).map(m => ({
@@ -230,7 +323,7 @@ export const buildPublicAdministrativeAccountJson = (account: AdministrativeAcco
     previous_result_reported: account.previous_result_reported ?? null,
     cumulative_result: account.cumulative_result ?? null,
     source_document: account.source_document,
-    source_document_sha256: account.source_document_sha256 ?? null,
+    source_document_sha256: resolvedSourceDocumentSha256,
     source_url: account.source_url && isSafeUrl(account.source_url) ? account.source_url : null,
     source_page: account.source_page ?? null,
     approval_date: account.approval_date ?? null,
@@ -354,7 +447,10 @@ export const AdministrativeAccountView: React.FC<AdministrativeAccountViewProps>
   // Export functions
   const handleExportJson = () => {
     if (!currentCA) return;
-    const jsonContent = buildPublicAdministrativeAccountJson(currentCA);
+    const jsonContent = buildPublicAdministrativeAccountJson(currentCA, {
+      sourceDocumentSha256: sha256,
+      matchingDocument: matchingDoc,
+    });
     const blob = new Blob([jsonContent], { type: 'application/json;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const downloadAnchor = document.createElement('a');
@@ -385,30 +481,7 @@ export const AdministrativeAccountView: React.FC<AdministrativeAccountViewProps>
 
   // Matching document from public library (even when structured CA row is not yet published)
   const documents = dataStore.getDocuments();
-  const cleanInstName = normalizeInstitutionLabel(institution.name);
-  const isInstitutionCADoc = (d: PublicDocument) => {
-    const isCADoc = d.category === 'COMPTE_ADMINISTRATIF' || d.document_type === 'COMPTE_ADMINISTRATIF';
-    if (!isCADoc) return false;
-    if (d.institution_id) {
-      return d.institution_id === institution.id;
-    }
-    const docKind = detectInstitutionKind(d.institution_name);
-    if (docKind && (institution.type === 'MAIRIE' || institution.type === 'REGION') && docKind !== institution.type) {
-      return false;
-    }
-    const docInst = normalizeInstitutionLabel(d.institution_name);
-    return Boolean(cleanInstName && docInst && docInst === cleanInstName);
-  };
-
-  const matchingDoc = currentCA
-    ? documents.find(d => 
-        (currentCA.source_document_sha256 && d.checksum_sha256 === currentCA.source_document_sha256) ||
-        (isInstitutionCADoc(d) && d.year === currentCA.fiscal_year) ||
-        (currentCA.source_document && isInstitutionCADoc(d) && (d.title.includes(currentCA.source_document) || d.file_name.includes(currentCA.source_document)))
-      )
-    : [...documents]
-        .filter(isInstitutionCADoc)
-        .sort((a, b) => (b.year || 0) - (a.year || 0))[0];
+  const matchingDoc = findMatchingCADocument(currentCA, institution, documents);
 
   const sha256 = currentCA?.source_document_sha256 || matchingDoc?.checksum_sha256 || null;
   const paginationControl = sha256 ? VERIFIED_DOCUMENT_PAGINATION_CONTROLS[sha256.toLowerCase()] : undefined;
@@ -690,29 +763,11 @@ export const AdministrativeAccountView: React.FC<AdministrativeAccountViewProps>
       ? (currentCA.operating_revenue_realized || 0) + (currentCA.investment_revenue_realized || 0)
       : null);
 
-  const isArithmeticCalculable =
-    totalRevenueResolved != null &&
-    currentCA.total_realized != null &&
-    amountPrecision(currentCA, 'total_realized') !== 'UNKNOWN';
-
-  const computedArithmeticDiff = isArithmeticCalculable
-    ? totalRevenueResolved - currentCA.total_realized!
-    : null;
-
-  const arithmeticDiffResolved = !isArithmeticCalculable
-    ? null
-    : currentCA.arithmetic_difference != null &&
-      !(currentCA.arithmetic_difference === 0 && computedArithmeticDiff !== 0)
-      ? currentCA.arithmetic_difference
-      : computedArithmeticDiff;
+  const arithmeticDiffResolved = resolveArithmeticDifference(currentCA);
 
   const isVerifiedCA = currentCA.verification_status !== 'TO_VERIFY';
 
-  const isClosingResultUnconfirmed =
-    currentCA.surplus_or_deficit == null ||
-    currentCA.reconciliation_status === 'SOURCE_ANOMALY' ||
-    amountPrecision(currentCA, 'surplus_or_deficit') === 'UNKNOWN' ||
-    (currentCA.surplus_or_deficit === 0 && arithmeticDiffResolved != null && arithmeticDiffResolved !== 0);
+  const closingResultUnconfirmed = isClosingResultUnconfirmed(currentCA);
 
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
@@ -1025,10 +1080,10 @@ export const AdministrativeAccountView: React.FC<AdministrativeAccountViewProps>
           <div>
             <span className="text-[10px] font-bold uppercase text-slate-500 block">Résultat de l'exercice (clôture)</span>
             <strong className={`text-sm ${
-              isClosingResultUnconfirmed ? 'text-amber-800' :
+              closingResultUnconfirmed ? 'text-amber-800' :
               (currentCA.surplus_or_deficit ?? 0) >= 0 ? 'text-emerald-700' : 'text-rose-700'
             }`}>
-              {isClosingResultUnconfirmed
+              {closingResultUnconfirmed
                 ? 'Résultat de clôture à confirmer'
                 : `${(currentCA.surplus_or_deficit ?? 0) >= 0 ? 'Excédent : +' : 'Déficit : -'}${formatReadableAmount(Math.abs(currentCA.surplus_or_deficit ?? 0))}`}
             </strong>
@@ -1048,7 +1103,7 @@ export const AdministrativeAccountView: React.FC<AdministrativeAccountViewProps>
                 ? 'Résultat de clôture à confirmer'
                 : currentCA.cumulative_result != null
                 ? `${currentCA.cumulative_result >= 0 ? '+' : '-'}${formatReadableAmount(Math.abs(currentCA.cumulative_result))}`
-                : (!isClosingResultUnconfirmed && currentCA.surplus_or_deficit != null && currentCA.previous_result_reported != null
+                : (!closingResultUnconfirmed && currentCA.surplus_or_deficit != null && currentCA.previous_result_reported != null
                     ? `${(currentCA.surplus_or_deficit + currentCA.previous_result_reported) >= 0 ? '+' : '-'}${formatReadableAmount(Math.abs(currentCA.surplus_or_deficit + currentCA.previous_result_reported))}`
                     : 'Non documenté au CA')}
             </strong>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { readFileSync } from 'node:fs';
 import { OFFICIAL_PRIMITIVE_BUDGETS, getPrimitiveBudgetCatalogStats } from '../../data/officialPrimitiveBudgets';
@@ -19,9 +19,13 @@ import {
   AdministrativeAccountView,
   buildCaOperationsCsvContent,
   buildPublicAdministrativeAccountJson,
+  findMatchingCADocument,
   isProcurementMatchPendingVerification,
 } from '../AdministrativeAccountView';
-import type { AdministrativeAccount, Institution } from '../../types';
+import { LocalBudgetHistoryView } from '../LocalBudgetHistoryView';
+import { dataStore } from '../../services/dataStore';
+import { isClosingResultUnconfirmed, resolveArithmeticDifference } from '../../utils/budgetCalculations';
+import type { AdministrativeAccount, Institution, PublicDocument } from '../../types';
 
 function decodeHtml(html: string): string {
   return html
@@ -60,6 +64,7 @@ const NINE_NON_NOMINATIVE_COMMUNE_IDS = [
 
 afterEach(() => {
   ADMINISTRATIVE_ACCOUNTS_DATA.splice(0, ADMINISTRATIVE_ACCOUNTS_DATA.length);
+  vi.restoreAllMocks();
 });
 
 describe('Recette transversale Lots 1–6 — Parcours financiers communaux (PR #89)', () => {
@@ -314,5 +319,248 @@ describe('Recette transversale Lots 1–6 — Parcours financiers communaux (PR 
     expect(parsedCa).not.toHaveProperty('notes');
     expect(parsedCa).not.toHaveProperty('import_provenance');
     expect(parsedCa).not.toHaveProperty('source_document_id');
+  });
+
+  it('R1 : LocalBudgetHistoryView affiche « Résultat de clôture à confirmer » (jamais +0 FCFA) pour Tiassalé CA 2024 et gère les cas limites de clôture', () => {
+    const tiassale = getCommune('inst-com-tiassale');
+    const cocody = getCommune('inst-com-cocody');
+
+    const tiassaleCa2024: AdministrativeAccount = {
+      id: 'ca-tiassale-2024-history',
+      institution_id: 'inst-com-tiassale',
+      institution_type: 'COMMUNE',
+      institution_name: 'Mairie de Tiassale',
+      fiscal_year: 2024,
+      status: 'PUBLISHED',
+      operating_planned: 618_000_000,
+      operating_realized: 726_260_304,
+      operating_revenue_realized: 883_184_725,
+      investment_planned: 389_841_000,
+      investment_realized: 332_995_454,
+      investment_revenue_realized: 333_151_833,
+      total_planned: 1_007_841_000,
+      total_realized: 1_059_255_758,
+      total_revenue_collected: 1_216_336_558,
+      surplus_or_deficit: 0,
+      arithmetic_difference: 157_080_800,
+      reconciliation_status: 'SOURCE_ANOMALY',
+      source_document: 'COMMUNE DE TIASSALE — Compte administratif 2024',
+      approval_date: '2025-05-15',
+      verification_status: 'TO_VERIFY',
+      operations: [],
+      created_at: '2026-09-29T11:24:30Z',
+      updated_at: '2026-10-04T17:03:30Z',
+    };
+
+    expect(resolveArithmeticDifference(tiassaleCa2024)).toBe(157_080_800);
+    expect(isClosingResultUnconfirmed(tiassaleCa2024)).toBe(true);
+
+    ADMINISTRATIVE_ACCOUNTS_DATA.splice(0, ADMINISTRATIVE_ACCOUNTS_DATA.length, tiassaleCa2024);
+    const tiassaleHistoryHtml = decodeHtml(
+      renderToStaticMarkup(<LocalBudgetHistoryView institution={tiassale} onOpenDocRequest={() => {}} />)
+    );
+    expect(tiassaleHistoryHtml).toContain('Solde de clôture :');
+    expect(tiassaleHistoryHtml).toContain('Résultat de clôture à confirmer');
+    expect(tiassaleHistoryHtml).toContain('text-amber-800');
+    expect(tiassaleHistoryHtml).not.toContain('+0 FCFA');
+
+    // Cas limite 1 : excédent positif confirmé
+    const confirmedSurplusCa: AdministrativeAccount = {
+      ...tiassaleCa2024,
+      id: 'ca-cocody-surplus-2024',
+      institution_id: 'inst-com-cocody',
+      institution_name: 'Mairie de Cocody',
+      total_planned: 22_341_865_000,
+      total_realized: 16_775_223_443,
+      total_revenue_collected: 19_012_357_233,
+      surplus_or_deficit: 2_237_133_790,
+      arithmetic_difference: 2_237_133_790,
+      reconciliation_status: 'RECONCILED',
+      verification_status: 'VERIFIED',
+    };
+    expect(isClosingResultUnconfirmed(confirmedSurplusCa)).toBe(false);
+    ADMINISTRATIVE_ACCOUNTS_DATA.splice(0, ADMINISTRATIVE_ACCOUNTS_DATA.length, confirmedSurplusCa);
+    const surplusHtml = decodeHtml(
+      renderToStaticMarkup(<LocalBudgetHistoryView institution={cocody} onOpenDocRequest={() => {}} />)
+    );
+    expect(surplusHtml).toContain('+2 237 133 790 FCFA');
+    expect(surplusHtml).toContain('text-emerald-700');
+    expect(surplusHtml).not.toContain('Résultat de clôture à confirmer');
+
+    // Cas limite 2 : déficit négatif confirmé (aucun préfixe "+-")
+    const confirmedDeficitCa: AdministrativeAccount = {
+      ...confirmedSurplusCa,
+      id: 'ca-cocody-deficit-2024',
+      total_revenue_collected: 955_000_000,
+      total_realized: 1_000_000_000,
+      surplus_or_deficit: -45_000_000,
+      arithmetic_difference: -45_000_000,
+      reconciliation_status: 'RECONCILED',
+    };
+    expect(isClosingResultUnconfirmed(confirmedDeficitCa)).toBe(false);
+    ADMINISTRATIVE_ACCOUNTS_DATA.splice(0, ADMINISTRATIVE_ACCOUNTS_DATA.length, confirmedDeficitCa);
+    const deficitHtml = decodeHtml(
+      renderToStaticMarkup(<LocalBudgetHistoryView institution={cocody} onOpenDocRequest={() => {}} />)
+    );
+    expect(deficitHtml).toContain('-45 000 000 FCFA');
+    expect(deficitHtml).toContain('text-rose-700');
+    expect(deficitHtml).not.toContain('+-');
+    expect(deficitHtml).not.toContain('Résultat de clôture à confirmer');
+
+    // Cas limite 3 : zéro réellement équilibré (Recettes == Dépenses et RECONCILED) -> +0 FCFA
+    const balancedZeroCa: AdministrativeAccount = {
+      ...confirmedSurplusCa,
+      id: 'ca-cocody-balanced-zero-2024',
+      total_revenue_collected: 1_000_000_000,
+      total_realized: 1_000_000_000,
+      surplus_or_deficit: 0,
+      arithmetic_difference: 0,
+      reconciliation_status: 'RECONCILED',
+    };
+    expect(isClosingResultUnconfirmed(balancedZeroCa)).toBe(false);
+    ADMINISTRATIVE_ACCOUNTS_DATA.splice(0, ADMINISTRATIVE_ACCOUNTS_DATA.length, balancedZeroCa);
+    const balancedZeroHtml = decodeHtml(
+      renderToStaticMarkup(<LocalBudgetHistoryView institution={cocody} onOpenDocRequest={() => {}} />)
+    );
+    expect(balancedZeroHtml).toContain('+0 FCFA');
+    expect(balancedZeroHtml).toContain('text-emerald-700');
+    expect(balancedZeroHtml).not.toContain('Résultat de clôture à confirmer');
+
+    // Cas limite 4 : surplus_or_deficit absent (undefined) -> Résultat de clôture à confirmer
+    const undefinedSurplusCa: AdministrativeAccount = {
+      ...confirmedSurplusCa,
+      id: 'ca-cocody-undefined-surplus-2024',
+      surplus_or_deficit: undefined,
+      reconciliation_status: 'TO_VERIFY',
+    };
+    expect(isClosingResultUnconfirmed(undefinedSurplusCa)).toBe(true);
+    ADMINISTRATIVE_ACCOUNTS_DATA.splice(0, ADMINISTRATIVE_ACCOUNTS_DATA.length, undefinedSurplusCa);
+    const undefinedSurplusHtml = decodeHtml(
+      renderToStaticMarkup(<LocalBudgetHistoryView institution={cocody} onOpenDocRequest={() => {}} />)
+    );
+    expect(undefinedSurplusHtml).toContain('Solde de clôture :');
+    expect(undefinedSurplusHtml).toContain('Résultat de clôture à confirmer');
+    expect(undefinedSurplusHtml).toContain('text-amber-800');
+    expect(undefinedSurplusHtml).not.toContain('+0 FCFA');
+
+    // Cas limite 5 : surplus_or_deficit === 0 avec écart arithmétique non nul même sans SOURCE_ANOMALY
+    const zeroWithNonZeroDiffCa: AdministrativeAccount = {
+      ...confirmedSurplusCa,
+      id: 'ca-cocody-zero-mismatch-2024',
+      total_revenue_collected: 1_200_000_000,
+      total_realized: 1_050_000_000,
+      surplus_or_deficit: 0,
+      arithmetic_difference: 150_000_000,
+      reconciliation_status: 'TO_VERIFY',
+    };
+    expect(isClosingResultUnconfirmed(zeroWithNonZeroDiffCa)).toBe(true);
+    ADMINISTRATIVE_ACCOUNTS_DATA.splice(0, ADMINISTRATIVE_ACCOUNTS_DATA.length, zeroWithNonZeroDiffCa);
+    const mismatchHtml = decodeHtml(
+      renderToStaticMarkup(<LocalBudgetHistoryView institution={cocody} onOpenDocRequest={() => {}} />)
+    );
+    expect(mismatchHtml).toContain('Résultat de clôture à confirmer');
+    expect(mismatchHtml).toContain('text-amber-800');
+    expect(mismatchHtml).not.toContain('+0 FCFA');
+  });
+
+  it('R2 : buildPublicAdministrativeAccountJson résout le SHA-256 de Cocody CA 2024 depuis matchingDoc / dataStore.getDocuments() et respecte les options', () => {
+    const COCODY_SHA256 = '941c399bf290cee446a3c0c5226e0d7b32bb1784834b1d300d1fc6546e9627cf';
+    const cocodyDoc: PublicDocument = {
+      id: 'doc-dff4865a-c6a8-418e-8895-626258e409d0',
+      title: 'Compte Administratif 2024 — Commune de Cocody',
+      category: 'COMPTE_ADMINISTRATIF',
+      document_type: 'COMPTE_ADMINISTRATIF',
+      institution_id: 'inst-com-cocody',
+      institution_name: 'Mairie de Cocody',
+      institution_type: 'MAIRIE',
+      year: 2024,
+      fiscal_year: 2024,
+      description: 'Compte administratif officiel 2024',
+      file_url: '',
+      storage_path: 'ca/2024/commune-de-cocody/1776037272191_COMMUNE_DE_COCODY.pdf',
+      file_name: 'COMMUNE_DE_COCODY_2024.pdf',
+      file_format: 'PDF',
+      published_at: '2026-04-12',
+      downloads_count: 0,
+      is_official: true,
+      status: 'PUBLISHED',
+      verification_status: 'VERIFIED',
+      checksum_sha256: COCODY_SHA256,
+    };
+
+    const cocodyCaWithoutSha: AdministrativeAccount = {
+      id: 'ca-cocody-2024',
+      institution_id: 'inst-com-cocody',
+      institution_type: 'COMMUNE',
+      institution_name: 'Mairie de Cocody',
+      fiscal_year: 2024,
+      status: 'PUBLISHED',
+      operating_planned: 18_441_235_000,
+      operating_realized: 15_409_122_753,
+      investment_planned: 3_900_630_000,
+      investment_realized: 1_366_100_690,
+      total_planned: 22_341_865_000,
+      total_realized: 16_775_223_443,
+      total_revenue_collected: 19_012_357_233,
+      surplus_or_deficit: 2_237_133_790,
+      arithmetic_difference: 2_237_133_790,
+      reconciliation_status: 'RECONCILED',
+      source_document: 'COMMUNE DE COCODY — Compte administratif 2024',
+      source_document_id: 'doc-dff4865a-c6a8-418e-8895-626258e409d0',
+      source_document_sha256: undefined,
+      verification_status: 'VERIFIED',
+      operations: [],
+      created_at: '2025-07-22',
+      updated_at: '2025-07-22',
+    };
+
+    vi.spyOn(dataStore, 'getDocuments').mockReturnValue([cocodyDoc]);
+
+    // 1. Appel direct à 1 argument sans source_document_sha256 sur la ligne CA -> résolu via dataStore.getDocuments()
+    const parsedDirect = JSON.parse(buildPublicAdministrativeAccountJson(cocodyCaWithoutSha)) as Record<string, unknown>;
+    expect(parsedDirect.source_document_sha256).toBe(COCODY_SHA256);
+    expect(parsedDirect).not.toHaveProperty('source_document_id');
+
+    // 2. Correspondance explicite via source_document_id même si l'année et le titre diffèrent
+    const caLinkedByIdOnly: AdministrativeAccount = {
+      ...cocodyCaWithoutSha,
+      fiscal_year: 2023,
+      source_document: 'Intitulé différent sans correspondance textuelle',
+      source_document_id: 'doc-dff4865a-c6a8-418e-8895-626258e409d0',
+    };
+    const matchedById = findMatchingCADocument(
+      caLinkedByIdOnly,
+      { id: caLinkedByIdOnly.institution_id, name: caLinkedByIdOnly.institution_name, type: caLinkedByIdOnly.institution_type },
+      [cocodyDoc]
+    );
+    expect(matchedById?.id).toBe('doc-dff4865a-c6a8-418e-8895-626258e409d0');
+    const parsedById = JSON.parse(buildPublicAdministrativeAccountJson(caLinkedByIdOnly)) as Record<string, unknown>;
+    expect(parsedById.source_document_sha256).toBe(COCODY_SHA256);
+
+    // 3. Priorité des options explicites (2 arguments) : sourceDocumentSha256 > account > matchingDocument
+    const overrideSha = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+    const parsedWithShaOption = JSON.parse(
+      buildPublicAdministrativeAccountJson(cocodyCaWithoutSha, {
+        sourceDocumentSha256: overrideSha,
+        matchingDocument: cocodyDoc,
+      })
+    ) as Record<string, unknown>;
+    expect(parsedWithShaOption.source_document_sha256).toBe(overrideSha);
+
+    const parsedWithDocOption = JSON.parse(
+      buildPublicAdministrativeAccountJson(
+        { ...cocodyCaWithoutSha, source_document_id: undefined, fiscal_year: 2022 },
+        { matchingDocument: cocodyDoc }
+      )
+    ) as Record<string, unknown>;
+    expect(parsedWithDocOption.source_document_sha256).toBe(COCODY_SHA256);
+
+    // 4. Aucun document correspondant et aucun SHA-256 sur le CA -> null sans erreur
+    vi.spyOn(dataStore, 'getDocuments').mockReturnValue([]);
+    const parsedNoMatch = JSON.parse(
+      buildPublicAdministrativeAccountJson({ ...cocodyCaWithoutSha, source_document_id: undefined })
+    ) as Record<string, unknown>;
+    expect(parsedNoMatch.source_document_sha256).toBeNull();
+    expect(parsedNoMatch).not.toHaveProperty('source_document_id');
   });
 });
