@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": "L'Assemblée Nationale de Côte d'Ivoire",
+  "institution_id": "inst-assnat",
+  "fiscal_year": 2026,
+  "reference": {
+    "amount_fcfa": 38578972451,
+    "label": "CP votés — section 101 (LFI initiale)",
+    "precision": "EXACT",
+    "verification": "VERIFIED_AMOUNT",
+    "source": {
+      "document_title": "Loi de Finances n° 2025-987 du 19 décembre 2025 portant budget de l'État pour l'année 2026",
+      "document_reference": "Section 101",
+      "source_url": "https://www.dgbf.ci/wp-content/uploads/2025/12/Loi-de-Finances-2026.pdf",
+      "pdf_page": 45,
+      "sha256": "f06035b6af6f15f1777b3e843198df2763f72fe9b15a04de1a16c4553a507d76"
+    }
+  },
+  "supplements": [
+    {
+      "amount_fcfa": 38322939714,
+      "label": "Dotation gérée directement — Annexe 7 (périmètre distinct)",
+      "precision": "EXACT",
+      "verification": "VERIFIED_AMOUNT",
+      "source": {
+        "document_title": "Annexe 7 — Dotations des institutions 2026",
+        "document_reference": "Chapitre / destination 1111",
+        "source_url": "https://www.dgbf.ci/wp-content/uploads/2025/12/Annexe-7-Dotations-des-Institutions-2026.pdf",
+        "pdf_page": 9,
+        "sha256": "567810702fb7ed7cb83945a0af18ef23ee52bf617a305bac36243c08de4a1842"
+      }
+    }
+  ],
+  "section_code": "101",
+  "program_code": null,
+  "aggregation": "UNIQUE_SECTION",
+  "notice": "Crédits votés pour la section, distincts des dépenses exécutées. La concordance du total ne certifie pas une ventilation fonctionnement/investissement. Ne pas additionner la dotation directe Annexe 7 au montant LFI : les périmètres diffèrent.",
+  "functioning_fcfa": null,
+  "investment_fcfa": null,
+  "functioning_pct": null,
+  "investment_pct": null
+}

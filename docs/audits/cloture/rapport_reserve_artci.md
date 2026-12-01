@@ -1,9 +1,9 @@
 # Rapport de Clôture — Étape A : Réserve ARTCI et Contrôle ANARE-CI (`rapport_reserve_artci.md`)
 
 - **Date d’exécution :** 29 novembre 2026
-- **Dépôt :** `jeananvoh-cmyk/suivibudget-ci` ([workspace](file:///c:/Users/Couple%20ANVOH/Projects/suivibudget-ci))
+- **Dépôt :** `jeananvoh-cmyk/suivibudget-ci` ([suivibudget-ci](../../../README.md))
 - **Branche corrective isolée :** `fix/artci-official-links` — Commit **`0af5c34870ff4be99b04ca56f94991058f9679cd`** (PR **#91** ouverte sur `master` `b9737c1abc487a60ade16796548e018e9e904805`, **non fusionnée**) : https://github.com/jeananvoh-cmyk/suivibudget-ci/pull/91
-- **Intégrité PR #89 & PR #90 :** PR #89 (`c7c9f0b009063114cc67a92cb777553ee394a8ed`) et PR #90 (`7e4dc823820caf4344c7de4043d4c047f3f8a779`) **strictement intactes** (`0` fichier partagé avec PR #91).
+- **Intégrité PR #89 & PR #90 :** PR #89 (`cc30cf85b67504316f68b6e9bb770790ca8c9912`, parent `c7c9f0b009063114cc67a92cb777553ee394a8ed`) et PR #90 (`7e4dc823820caf4344c7de4043d4c047f3f8a779`) **strictement intactes** (`0` fichier partagé avec PR #91).
 
 ---
 
@@ -92,7 +92,7 @@ Exécutés sur le serveur local `http://127.0.0.1:4173/institutions/regulateurs`
 ![Modale ANARE-CI Mobile 390x844](./evidence_artci/07_anare_modal_mobile.png)
 ````
 
-Preuves enregistrées dans `cloture_artci_evidence` :
+Preuves enregistrées dans `./evidence_artci/` :
 - [01_artci_modal_desktop.png](./evidence_artci/01_artci_modal_desktop.png)
 - [02_artci_www_live.png](./evidence_artci/02_artci_www_live.png)
 - [02b_artci_facebook_officielle.png](./evidence_artci/02b_artci_facebook_officielle.png)
@@ -114,13 +114,13 @@ Conformément à l’Étape A (§ 6), un correctif isolé a été commité sur l
 | [regulatoryAuthoritiesData.ts](../../../src/data/regulatoryAuthoritiesData.ts#L173) | `aai-artci.facebook_url` | `"https://www.facebook.com/ARTCIOfficiel"` | **`"https://www.facebook.com/artcipageofficielle"`** | Remplace l’URL Facebook cassée par l’URL officielle référencée dans le HTML de `https://artci.ci/` et vérifiée en navigateur réel. |
 | [caidpDocumentsCatalog.ts](../../../src/data/caidpDocumentsCatalog.ts#L633) | `artci_audit_qualite_service_qos.officialPortalUrl` | `'https://www.artci.ci'` | **`'https://artci.ci'`** | Alignement canonique du portail CAIDP ARTCI. |
 | [caidpDocumentsCatalog.ts](../../../src/data/caidpDocumentsCatalog.ts#L646) | `artci_observatoire_marche_telecom_mobile_money.officialPortalUrl` | `'https://www.artci.ci'` | **`'https://artci.ci'`** | Alignement canonique du portail CAIDP ARTCI. |
-| [regulatorOfficialLinks.test.ts](../../../src/utils/__tests__/regulatorOfficialLinks.test.ts) | *(Nouveau test unitaire)* | — | **3 tests de non-régression** | Vérifie `https://artci.ci`, `https://www.facebook.com/artcipageofficielle`, l’absence de `ARTCIOfficiel`, la préservation du domaine officiel `anare.ci` et la nullité des budgets (`total_budget_fcfa === null`). |
+| [regulatorOfficialLinks.test.ts](https://github.com/jeananvoh-cmyk/suivibudget-ci/blob/0af5c34870ff4be99b04ca56f94991058f9679cd/src/utils/__tests__/regulatorOfficialLinks.test.ts) *(PR #91)* | *(Nouveau test unitaire)* | — | **3 tests de non-régression** | Vérifie `https://artci.ci`, `https://www.facebook.com/artcipageofficielle`, l’absence de `ARTCIOfficiel`, la préservation du domaine officiel `anare.ci` et la nullité des budgets (`total_budget_fcfa === null`). |
 
 **Résultats des tests sur `0af5c34` :**
 - Suites ciblées (`regulatorOfficialLinks`, `regulator2026ProvenanceGate`, `budgetBreakdownIntegrityGate`, `institutionReconciliationE2E`) : **4/4 fichiers, 77/77 tests PASS** (`9.43s`).
 - Suite complète `npm test` : **80/80 fichiers, 1 011/1 011 tests PASS** (`113.45s`).
 - `npm run build` (`1 772` modules) & `npm run build:review` (`39` modules) : **PASS**.
-- `git merge-tree --write-tree` avec PR #89 (`c7c9f0b`) et PR #90 (`7e4dc82`) : **code `0` (0 conflit)**.
+- `git merge-tree --write-tree` avec PR #89 (`cc30cf85`, arbre combiné 3-way `7205cb9dde3c6cb106095c4749f160c6484b52ce`) et PR #90 (`7e4dc82`) : **code `0` (0 conflit)** (voir [rapport_revue_independante_pr89_90_91.md](./rapport_revue_independante_pr89_90_91.md)).
 
 ---
 
