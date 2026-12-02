@@ -2,6 +2,7 @@ import { BudgetReferenceHeader } from './institutions/MinistryBudgetHeader';
 import React, { useState, useEffect, useRef } from 'react';
 import { Institution, BudgetProject, BudgetLineItem } from '../types';
 import { formatFCFA, formatAmountInWords, getProjectTier, getProjectTierBadge, formatInstitutionDisplayName } from '../utils/formatters';
+import { formatCategoryLabel } from '../data/categories';
 import { getProjectsForInstitution } from '../utils/institutionProjects';
 import { X, Globe, ExternalLink, MapPin, Phone, Mail, Building2, FileText, ArrowRight, ShieldCheck, User, CheckCircle2, Share2, Layers, Search, Filter, GraduationCap, Briefcase, FolderOpen, History } from 'lucide-react';
 import { OfficialDocRequestModal } from './OfficialDocRequestModal';
@@ -976,7 +977,7 @@ export const InstitutionDetailModal: React.FC<InstitutionDetailModalProps> = ({
                                 </span>
 
                                 <span className="px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider bg-brand-blue/10 text-brand-blue">
-                                  {proj.category}
+                                  {formatCategoryLabel(proj.category)}
                                 </span>
 
                                 <span className="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase bg-emerald-100 text-emerald-800">
@@ -1200,8 +1201,8 @@ export const InstitutionDetailModal: React.FC<InstitutionDetailModalProps> = ({
                       <div className="space-y-5">
 
               <BudgetReferenceHeader institution={institution} />
-              <h3 className="text-sm font-black text-slate-900">Explorer — lignes et programmes disponibles</h3>
-              <p className="text-xs text-slate-600">Les lignes détaillées conservent leur périmètre documentaire. Leur somme filtrée n’est pas un nouveau budget, ni une preuve d’exécution. Pour les collectivités, les concours de l’État sont distincts du budget propre.</p>
+              <h3 className="text-sm font-black text-slate-900">Détail des lignes budgétaires (2026)</h3>
+              <p className="text-xs text-slate-600">Crédits détaillés disponibles pour cette institution dans la Loi de finances 2026.</p>
 
               {/* Lignes Budgétaires Détaillées */}
               {isLoadingLines ? (
@@ -1314,10 +1315,10 @@ export const InstitutionDetailModal: React.FC<InstitutionDetailModalProps> = ({
                   <FileText className="w-8 h-8 text-slate-300 mx-auto" />
                   <div className="space-y-1">
                     <h5 className="text-xs font-black text-slate-800 uppercase tracking-wider">
-                      Détail budgétaire 2026 non documenté
+                      Détail des lignes non encore publié
                     </h5>
                     <p className="text-xs text-slate-500 max-w-md mx-auto">
-                      Les lignes de détail pour <strong>{institution.name}</strong> restent à documenter. Le montant de référence ci-dessus et les éventuelles dotations complémentaires gardent leurs périmètres respectifs.
+                      Le détail ligne par ligne du budget 2026 de <strong>{institution.name}</strong> n’est pas encore disponible. Vous pouvez le demander officiellement via la CAIDP.
                     </p>
                   </div>
                   <button

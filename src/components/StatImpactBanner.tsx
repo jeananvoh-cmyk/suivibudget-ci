@@ -57,7 +57,7 @@ export const StatImpactBanner: React.FC<StatImpactBannerProps> = ({ stats }) => 
           </div>
         </div>
 
-        {/* Card 2: Projets Physiques Répertoriés (Classification automatisée non certifiée) */}
+        {/* Card 2: Projets publics suivis */}
         <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between">
           <div className="mb-4">
             <span className="text-[11px] font-black text-slate-400 uppercase tracking-wider">Projets publics suivis</span>
@@ -67,17 +67,17 @@ export const StatImpactBanner: React.FC<StatImpactBannerProps> = ({ stats }) => 
               {physicalAllCount.toLocaleString('fr-FR')}
             </div>
             <p className="text-xs text-slate-600 font-semibold mt-1.5 leading-snug">
-              Écoles, santé, eau, routes… classés par secteur (classification automatisée)
+              Écoles, centres de santé, eau potable, routes et équipements
             </p>
             {state2026Count !== undefined && localCsv2026Count !== undefined && (
               <p className="text-[11px] text-slate-500 mt-1 leading-snug">
-                {(state2026Count + localCsv2026Count).toLocaleString('fr-FR')} de la Loi de finances 2026 ({state2026Count.toLocaleString('fr-FR')} État, {localCsv2026Count.toLocaleString('fr-FR')} communes et régions){bouakeCount > 0 ? `, ${bouakeCount} à Bouaké` : ''}{multiYearCount > 0 ? ` et ${multiYearCount} lancé en 2021` : ''}
+                {state2026Count.toLocaleString('fr-FR')} projets de l’État et {(localCsv2026Count + bouakeCount).toLocaleString('fr-FR')} projets locaux{multiYearCount > 0 ? ` (+${multiYearCount} chantier en cours)` : ''}
               </p>
             )}
           </div>
         </div>
 
-        {/* Card 3: Investissements LFI 2026 & Périmètre Extrait */}
+        {/* Card 3: Investissements de l'État 2026 */}
         <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between">
           <div className="mb-4">
             <span className="text-[11px] font-black text-slate-400 uppercase tracking-wider">Investissements de l’État 2026</span>
@@ -91,17 +91,15 @@ export const StatImpactBanner: React.FC<StatImpactBannerProps> = ({ stats }) => 
             </p>
             {state2026Amount !== undefined && localCsv2026Amount !== undefined && (
               <p className="text-[11px] text-slate-500 mt-1 leading-snug">
-                Projets suivis ici : {hasCompleteState2026Amounts ? `${formatCompactFCFA(state2026Amount ?? 0)} (État)` : `État non consolidé (${detailed?.investments.unknownAmountState2026ProjectsCount ?? 0} montant(s) inconnu(s))`} et {hasCompleteLocalCsv2026Amounts ? `${formatCompactFCFA(localCsv2026Amount ?? 0)} (communes et régions)` : `communes et régions non consolidé (${detailed?.investments.unknownAmountLocalCsv2026ProjectsCount ?? 0} montant(s) inconnu(s))`}.
-                {(bouakeCount > 0 || (multiYearCount > 0 && hasCompletePre2026Amounts && multiYearAmount != null && multiYearAmount > 0)) && ' Non comptés :'}
-                {bouakeCount > 0 && (hasCompleteBouake2026Amounts && bouakeAmount != null ? ` Bouaké (${formatCompactFCFA(bouakeAmount)})` : ` Bouaké (non consolidé : ${detailed?.investments.unknownAmountLocalPortalBouake2026ProjectsCount ?? 0} montant(s) inconnu(s))`)}
-                {hasCompletePre2026Amounts && multiYearCount > 0 && multiYearAmount != null && multiYearAmount > 0 && `${bouakeCount > 0 ? ' et' : ''} marché de 2021 (${formatCompactFCFA(multiYearAmount)})`}
-                {!hasCompletePre2026Amounts && multiYearCount > 0 && `, montants antérieurs non consolidés : ${detailed?.investments.unknownAmountPre2026ProjectsCount ?? 0} opération(s) sans montant connu`}
+                {hasCompleteState2026Amounts && hasCompleteLocalCsv2026Amounts
+                  ? `Dont ${formatCompactFCFA((state2026Amount ?? 0) + (localCsv2026Amount ?? 0))} de projets détaillés sur la plateforme`
+                  : 'Montants en cours de consolidation sur certains projets'}
               </p>
             )}
           </div>
         </div>
 
-        {/* Card 4: Contrôle Citoyen Dynamique (Objectif 2026 : 1 000 constats) */}
+        {/* Card 4: Contrôle Citoyen */}
         <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between">
           <div className="mb-4 flex items-center justify-between gap-2">
             <span className="text-[11px] font-black text-slate-400 uppercase tracking-wider">Contrôle Citoyen</span>
@@ -117,14 +115,16 @@ export const StatImpactBanner: React.FC<StatImpactBannerProps> = ({ stats }) => 
             </div>
             <p className="text-xs text-slate-600 font-semibold mt-1.5 leading-snug">
               {verifiedCount > 0
-                ? `${verifiedCount.toLocaleString('fr-FR')} observation${verifiedCount > 1 ? 's' : ''} citoyenne${verifiedCount > 1 ? 's' : ''} modérée${verifiedCount > 1 ? 's' : ''} et publiée${verifiedCount > 1 ? 's' : ''}`
+                ? `${verifiedCount.toLocaleString('fr-FR')} constat${verifiedCount > 1 ? 's' : ''} citoyen${verifiedCount > 1 ? 's' : ''} publié${verifiedCount > 1 ? 's' : ''}`
                 : pendingProofsCount > 0
-                  ? `${pendingProofsCount} observation(s) en attente de modération`
-                  : 'Collecte citoyenne ouverte — aucun constat publié'}
+                  ? `${pendingProofsCount} constat${pendingProofsCount > 1 ? 's' : ''} en cours de relecture`
+                  : 'Envoyez le premier constat photo près de chez vous'}
             </p>
-            <p className="text-[11px] text-slate-500 mt-1 leading-snug">
-              {verifiedCount} modéré{verifiedCount > 1 ? 's' : ''} (APPROVED), 0 vérification indépendante certifiée, {pendingProofsCount} en attente
-            </p>
+            {(verifiedCount > 0 || pendingProofsCount > 0) && (
+              <p className="text-[11px] text-slate-500 mt-1 leading-snug">
+                {verifiedCount} publié{verifiedCount > 1 ? 's' : ''} · {pendingProofsCount} en cours de relecture
+              </p>
+            )}
           </div>
         </div>
 

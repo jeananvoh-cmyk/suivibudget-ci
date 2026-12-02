@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { BudgetProject } from '../types';
 import { dataStore } from '../services/dataStore';
 import { formatFCFA, formatAmountInWords, formatDateFR } from '../utils/formatters';
+import { formatCategoryLabel } from '../data/categories';
 import {
   FileText,
   Printer,
@@ -429,7 +430,7 @@ export const BudgetReportsView: React.FC<{ projectsOverride?: BudgetProject[] }>
           <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 text-right flex-shrink-0">
             <div className="text-[10px] font-black text-slate-400 uppercase">Édition du Rapport</div>
             <div className="text-xs font-black text-slate-800">{formatDateFR(new Date().toISOString())}</div>
-            <div className="text-[10px] font-bold text-slate-600">Classification automatisée — à vérifier sur pièce</div>
+            <div className="text-[10px] font-bold text-slate-600">Données issues de la Loi de finances 2026</div>
           </div>
         </div>
 
@@ -443,10 +444,10 @@ export const BudgetReportsView: React.FC<{ projectsOverride?: BudgetProject[] }>
             <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-950 flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 text-amber-700 flex-shrink-0 mt-0.5" />
               <div>
-                <span className="font-black">Somme partielle — Total consolidé non disponible :</span>{' '}
+                <span className="font-black">Total partiel :</span>{' '}
                 <span>
-                  {stats.unknownAmountProjectsCount.toLocaleString('fr-FR')} opération(s) sur{' '}
-                  {stats.totalProjects.toLocaleString('fr-FR')} ne disposent pas d'un montant renseigné (`null`). Conformément à la charte d'intégrité, aucune valeur inconnue n'est remplacée par 0 FCFA et la somme ci-dessous porte uniquement sur les {stats.documentedProjectsCount.toLocaleString('fr-FR')} opération(s) documentée(s).
+                  {stats.unknownAmountProjectsCount.toLocaleString('fr-FR')} projet(s) sur{' '}
+                  {stats.totalProjects.toLocaleString('fr-FR')} n’ont pas de montant publié. Le total ci-dessous porte uniquement sur les {stats.documentedProjectsCount.toLocaleString('fr-FR')} projet(s) chiffré(s).
                 </span>
               </div>
             </div>
@@ -607,7 +608,7 @@ export const BudgetReportsView: React.FC<{ projectsOverride?: BudgetProject[] }>
                   <div key={cat.category} className="space-y-1">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="font-bold text-slate-800">
-                        {cat.category}{' '}
+                        {formatCategoryLabel(cat.category)}{' '}
                         <span className="text-slate-500 font-medium">
                           ({cat.documentedCount}/{cat.count} renseigné(s)
                           {cat.unknownCount > 0 ? `, ${cat.unknownCount} inconnu(s)` : ''}
@@ -733,10 +734,10 @@ export const BudgetReportsView: React.FC<{ projectsOverride?: BudgetProject[] }>
         {/* Document Footer */}
         <div className="pt-6 border-t-2 border-slate-900 text-center text-xs text-slate-500 space-y-1">
           <p className="font-bold text-slate-700">
-            Document généré automatiquement par SuiviBudget Côte d'Ivoire — Observatoire & Plateforme Citoyenne de Transparence Budgétaire.
+            Synthèse SuiviBudget Côte d’Ivoire — Budgets publics et projets 2026.
           </p>
           <p className="text-[11px]">
-            Extraction issue des catalogues budgétaires (LFI 2026, budgets primitifs et données ouvertes) — classification algorithmique à vérifier sur pièce.
+            Établie à partir de la Loi de finances 2026, des budgets communaux publiés et des constats citoyens.
           </p>
         </div>
 

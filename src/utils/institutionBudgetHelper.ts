@@ -60,7 +60,7 @@ const AUDITED_FINANCIAL_CLAIMS: readonly AuditedFinancialClaim[] = [{
   audit_id: 'LFI-2026-78016001400', document_id: 'DGBF-LFI-2026',
   institution_id: 'inst-com-attecoube', fiscal_year: 2026, budget_basis: 'LFI',
   credit_nature: 'VOTED_CP_FUNCTIONING_TRANSFER', pdf_page: 207,
-  audit_reference: 'docs/audits/local-2026/LFI_2026_PROGRAMME_2204040_2380_ACTIONS.csv',
+  audit_reference: 'Loi de finances 2026 — Programme 2204040 (action 78016001400)',
   kind: 'STATE_GRANT', grant_type: 'CONCOURS_ETAT', amount_fcfa: 300_000_000,
 }];
 
@@ -953,16 +953,16 @@ export const REGULATOR_2026_DOCUMENTED_SCOPES: Record<string, RegulatorDocumente
     ass_total_2026_fcfa: 11_287_646_212,
     lfi_partial_activity_code: null,
     lfi_partial_subsidy_2026_fcfa: null,
-    notice: 'Classée parmi les Structures Assimilées (ASS, code DGBF 32040003) dans l’Annexe 6 EPN 2026 (200 000 000 FCFA de subventions État + 11 087 646 212 FCFA d’autres ressources = 11 287 646 212 FCFA). Ces composantes sont conservées hors de la dotation principale sans élargir le produit aux EPN généraux ni assimiler une subvention isolée au budget global.',
+    notice: 'Budget global complet non publié. L’Annexe 6 (2026) indique 200 millions FCFA de subvention de l’État et 11,09 milliards FCFA d’autres ressources (11,29 milliards FCFA au total).',
     supplements: [
       {
         amount_fcfa: 200_000_000,
-        label: 'Subventions État 2026 — Annexe 6 ASS (code DGBF 32040003, composante non globale)',
+        label: 'Subvention de l’État 2026 (Annexe 6)',
         precision: 'EXACT',
         verification: 'SECONDARY_SOURCE',
         source: {
           document_title: ANNEXE_6_EPN_2026_DOCUMENT.title,
-          document_reference: 'État récapitulatif ASS • Code DGBF 32040003 (Subventions État)',
+          document_reference: 'Annexe 6 • Code DGBF 32040003 (Subventions État)',
           source_url: ANNEXE_6_EPN_2026_DOCUMENT.url,
           pdf_page: null,
           sha256: ANNEXE_6_EPN_2026_DOCUMENT.sha256,
@@ -970,12 +970,12 @@ export const REGULATOR_2026_DOCUMENTED_SCOPES: Record<string, RegulatorDocumente
       },
       {
         amount_fcfa: 11_087_646_212,
-        label: 'Autres ressources 2026 (ressources propres / excédents) — Annexe 6 ASS (code DGBF 32040003)',
+        label: 'Autres ressources 2026 (Annexe 6)',
         precision: 'EXACT',
         verification: 'SECONDARY_SOURCE',
         source: {
           document_title: ANNEXE_6_EPN_2026_DOCUMENT.title,
-          document_reference: 'État récapitulatif ASS • Code DGBF 32040003 (Autres ressources)',
+          document_reference: 'Annexe 6 • Code DGBF 32040003 (Autres ressources)',
           source_url: ANNEXE_6_EPN_2026_DOCUMENT.url,
           pdf_page: null,
           sha256: ANNEXE_6_EPN_2026_DOCUMENT.sha256,
@@ -983,12 +983,12 @@ export const REGULATOR_2026_DOCUMENTED_SCOPES: Record<string, RegulatorDocumente
       },
       {
         amount_fcfa: 11_287_646_212,
-        label: 'Total prévisionnel Structure Assimilée (ASS) — Annexe 6 DGBF (code 32040003, hors dotation principale)',
+        label: 'Total prévisionnel Annexe 6 (2026)',
         precision: 'EXACT',
         verification: 'SECONDARY_SOURCE',
         source: {
           document_title: ANNEXE_6_EPN_2026_DOCUMENT.title,
-          document_reference: 'État récapitulatif ASS • Code DGBF 32040003 (Total 2026)',
+          document_reference: 'Annexe 6 • Code DGBF 32040003 (Total 2026)',
           source_url: ANNEXE_6_EPN_2026_DOCUMENT.url,
           pdf_page: null,
           sha256: ANNEXE_6_EPN_2026_DOCUMENT.sha256,
@@ -1004,16 +1004,16 @@ export const REGULATOR_2026_DOCUMENTED_SCOPES: Record<string, RegulatorDocumente
     ass_total_2026_fcfa: 2_925_935_066,
     lfi_partial_activity_code: null,
     lfi_partial_subsidy_2026_fcfa: null,
-    notice: 'Classée parmi les Structures Assimilées (ASS, code DGBF 32040004) dans l’Annexe 6 EPN 2026 (1 454 056 138 FCFA de subventions État + 1 471 878 928 FCFA d’autres ressources = 2 925 935 066 FCFA). Composantes conservées hors de la dotation principale.',
+    notice: 'Budget global complet non publié. L’Annexe 6 (2026) indique 1,45 milliard FCFA de subvention de l’État et 1,47 milliard FCFA d’autres ressources (2,93 milliards FCFA au total).',
     supplements: [
       {
         amount_fcfa: 1_454_056_138,
-        label: 'Subventions État 2026 — Annexe 6 ASS (code DGBF 32040004, composante non globale)',
+        label: 'Subvention de l’État 2026 (Annexe 6)',
         precision: 'EXACT',
         verification: 'SECONDARY_SOURCE',
         source: {
           document_title: ANNEXE_6_EPN_2026_DOCUMENT.title,
-          document_reference: 'État récapitulatif ASS • Code DGBF 32040004 (Subventions État)',
+          document_reference: 'Annexe 6 • Code DGBF 32040004 (Subventions État)',
           source_url: ANNEXE_6_EPN_2026_DOCUMENT.url,
           pdf_page: null,
           sha256: ANNEXE_6_EPN_2026_DOCUMENT.sha256,
@@ -1021,12 +1021,12 @@ export const REGULATOR_2026_DOCUMENTED_SCOPES: Record<string, RegulatorDocumente
       },
       {
         amount_fcfa: 1_471_878_928,
-        label: 'Autres ressources 2026 (ressources propres / excédents) — Annexe 6 ASS (code DGBF 32040004)',
+        label: 'Autres ressources 2026 (Annexe 6)',
         precision: 'EXACT',
         verification: 'SECONDARY_SOURCE',
         source: {
           document_title: ANNEXE_6_EPN_2026_DOCUMENT.title,
-          document_reference: 'État récapitulatif ASS • Code DGBF 32040004 (Autres ressources)',
+          document_reference: 'Annexe 6 • Code DGBF 32040004 (Autres ressources)',
           source_url: ANNEXE_6_EPN_2026_DOCUMENT.url,
           pdf_page: null,
           sha256: ANNEXE_6_EPN_2026_DOCUMENT.sha256,
@@ -1034,12 +1034,12 @@ export const REGULATOR_2026_DOCUMENTED_SCOPES: Record<string, RegulatorDocumente
       },
       {
         amount_fcfa: 2_925_935_066,
-        label: 'Total prévisionnel Structure Assimilée (ASS) — Annexe 6 DGBF (code 32040004, hors dotation principale)',
+        label: 'Total prévisionnel Annexe 6 (2026)',
         precision: 'EXACT',
         verification: 'SECONDARY_SOURCE',
         source: {
           document_title: ANNEXE_6_EPN_2026_DOCUMENT.title,
-          document_reference: 'État récapitulatif ASS • Code DGBF 32040004 (Total 2026)',
+          document_reference: 'Annexe 6 • Code DGBF 32040004 (Total 2026)',
           source_url: ANNEXE_6_EPN_2026_DOCUMENT.url,
           pdf_page: null,
           sha256: ANNEXE_6_EPN_2026_DOCUMENT.sha256,
@@ -1055,16 +1055,16 @@ export const REGULATOR_2026_DOCUMENTED_SCOPES: Record<string, RegulatorDocumente
     ass_total_2026_fcfa: 1_933_737_123,
     lfi_partial_activity_code: null,
     lfi_partial_subsidy_2026_fcfa: null,
-    notice: 'Classée parmi les Structures Assimilées (ASS, code DGBF 32040005) dans l’Annexe 6 EPN 2026 (1 927 737 123 FCFA de subventions État + 6 000 000 FCFA d’autres ressources = 1 933 737 123 FCFA). Composantes conservées hors de la dotation principale.',
+    notice: 'Budget global complet non publié. L’Annexe 6 (2026) indique 1,93 milliard FCFA de subvention de l’État et 6 millions FCFA d’autres ressources (1,93 milliard FCFA au total).',
     supplements: [
       {
         amount_fcfa: 1_927_737_123,
-        label: 'Subventions État 2026 — Annexe 6 ASS (code DGBF 32040005, composante non globale)',
+        label: 'Subvention de l’État 2026 (Annexe 6)',
         precision: 'EXACT',
         verification: 'SECONDARY_SOURCE',
         source: {
           document_title: ANNEXE_6_EPN_2026_DOCUMENT.title,
-          document_reference: 'État récapitulatif ASS • Code DGBF 32040005 (Subventions État)',
+          document_reference: 'Annexe 6 • Code DGBF 32040005 (Subventions État)',
           source_url: ANNEXE_6_EPN_2026_DOCUMENT.url,
           pdf_page: null,
           sha256: ANNEXE_6_EPN_2026_DOCUMENT.sha256,
@@ -1072,12 +1072,12 @@ export const REGULATOR_2026_DOCUMENTED_SCOPES: Record<string, RegulatorDocumente
       },
       {
         amount_fcfa: 6_000_000,
-        label: 'Autres ressources 2026 — Annexe 6 ASS (code DGBF 32040005)',
+        label: 'Autres ressources 2026 (Annexe 6)',
         precision: 'EXACT',
         verification: 'SECONDARY_SOURCE',
         source: {
           document_title: ANNEXE_6_EPN_2026_DOCUMENT.title,
-          document_reference: 'État récapitulatif ASS • Code DGBF 32040005 (Autres ressources)',
+          document_reference: 'Annexe 6 • Code DGBF 32040005 (Autres ressources)',
           source_url: ANNEXE_6_EPN_2026_DOCUMENT.url,
           pdf_page: null,
           sha256: ANNEXE_6_EPN_2026_DOCUMENT.sha256,
@@ -1085,12 +1085,12 @@ export const REGULATOR_2026_DOCUMENTED_SCOPES: Record<string, RegulatorDocumente
       },
       {
         amount_fcfa: 1_933_737_123,
-        label: 'Total prévisionnel Structure Assimilée (ASS) — Annexe 6 DGBF (code 32040005, hors dotation principale)',
+        label: 'Total prévisionnel Annexe 6 (2026)',
         precision: 'EXACT',
         verification: 'SECONDARY_SOURCE',
         source: {
           document_title: ANNEXE_6_EPN_2026_DOCUMENT.title,
-          document_reference: 'État récapitulatif ASS • Code DGBF 32040005 (Total 2026)',
+          document_reference: 'Annexe 6 • Code DGBF 32040005 (Total 2026)',
           source_url: ANNEXE_6_EPN_2026_DOCUMENT.url,
           pdf_page: null,
           sha256: ANNEXE_6_EPN_2026_DOCUMENT.sha256,
@@ -1106,16 +1106,16 @@ export const REGULATOR_2026_DOCUMENTED_SCOPES: Record<string, RegulatorDocumente
     ass_total_2026_fcfa: 938_179_346,
     lfi_partial_activity_code: null,
     lfi_partial_subsidy_2026_fcfa: 419_179_346,
-    notice: 'Classée parmi les Structures Assimilées (ASS, code DGBF 32040018) dans l’Annexe 6 EPN 2026 (938 179 346 FCFA de subventions État, 0 FCFA d’autres ressources attesté ; dont 419 179 346 FCFA de ligne LFI de subvention de personnel non additionnelle). Composantes conservées hors de la dotation principale.',
+    notice: 'Budget global complet non publié. L’Annexe 6 (2026) indique 938,18 millions FCFA de subvention de l’État (dont 419,18 millions FCFA pour le personnel).',
     supplements: [
       {
         amount_fcfa: 938_179_346,
-        label: 'Subventions État / Total prévisionnel ASS — Annexe 6 DGBF (code 32040018, autres ressources = 0 attesté)',
+        label: 'Subvention de l’État 2026 (Annexe 6)',
         precision: 'EXACT',
         verification: 'SECONDARY_SOURCE',
         source: {
           document_title: ANNEXE_6_EPN_2026_DOCUMENT.title,
-          document_reference: 'État récapitulatif ASS • Code DGBF 32040018 (Total ASS 2026)',
+          document_reference: 'Annexe 6 • Code DGBF 32040018 (Total 2026)',
           source_url: ANNEXE_6_EPN_2026_DOCUMENT.url,
           pdf_page: null,
           sha256: ANNEXE_6_EPN_2026_DOCUMENT.sha256,
@@ -1123,12 +1123,12 @@ export const REGULATOR_2026_DOCUMENTED_SCOPES: Record<string, RegulatorDocumente
       },
       {
         amount_fcfa: 419_179_346,
-        label: 'Ligne LFI 2026 de subvention de personnel (composante partielle non additionnelle)',
+        label: 'Part personnel dans la Loi de finances 2026 (déjà incluse)',
         precision: 'EXACT',
         verification: 'SECONDARY_SOURCE',
         source: {
           document_title: LFI_2026_DOCUMENT.title,
-          document_reference: 'LFI 2026 • Subvention de personnel CAIDP (composante partielle)',
+          document_reference: 'LFI 2026 • Subvention de personnel CAIDP',
           source_url: LFI_2026_DOCUMENT.url,
           pdf_page: null,
           sha256: LFI_2026_DOCUMENT.sha256,
@@ -1144,16 +1144,16 @@ export const REGULATOR_2026_DOCUMENTED_SCOPES: Record<string, RegulatorDocumente
     ass_total_2026_fcfa: null,
     lfi_partial_activity_code: '78074000605',
     lfi_partial_subsidy_2026_fcfa: 996_632_520,
-    notice: 'Budget global non documenté. Seule une ligne partielle de subvention d’équilibre personnel (996 632 520 FCFA, code activité LFI 78074000605) est identifiée ; une subvention isolée ne représente pas le budget global.',
+    notice: 'Budget global complet non publié. Seule une subvention de personnel de 996,63 millions FCFA figure dans la Loi de finances 2026.',
     supplements: [
       {
         amount_fcfa: 996_632_520,
-        label: 'Subvention d’équilibre personnel uniquement — LFI 2026 (activité 78074000605, composante partielle non globale)',
+        label: 'Subvention de personnel (Loi de finances 2026 — montant partiel)',
         precision: 'EXACT',
         verification: 'SECONDARY_SOURCE',
         source: {
           document_title: LFI_2026_DOCUMENT.title,
-          document_reference: 'LFI 2026 • Code activité 78074000605 (Subventions équilibre personnel seulement)',
+          document_reference: 'LFI 2026 • Activité 78074000605 (Subvention personnel)',
           source_url: LFI_2026_DOCUMENT.url,
           pdf_page: null,
           sha256: LFI_2026_DOCUMENT.sha256,
@@ -1169,7 +1169,7 @@ export const REGULATOR_2026_DOCUMENTED_SCOPES: Record<string, RegulatorDocumente
     ass_total_2026_fcfa: null,
     lfi_partial_activity_code: null,
     lfi_partial_subsidy_2026_fcfa: null,
-    notice: 'Budget global non documenté sur source primaire (budget approuvé / rapport financier officiel requis). Une subvention de l’État ou une recette affectée ne représente pas à elle seule le budget global.',
+    notice: 'Le budget 2026 de cette autorité n’est pas encore publié.',
     supplements: [],
   },
   'aai-anare': {
@@ -1180,7 +1180,7 @@ export const REGULATOR_2026_DOCUMENTED_SCOPES: Record<string, RegulatorDocumente
     ass_total_2026_fcfa: null,
     lfi_partial_activity_code: null,
     lfi_partial_subsidy_2026_fcfa: null,
-    notice: 'Budget global non documenté sur source primaire (budget approuvé / rapport financier officiel requis). Une subvention de l’État ou une recette affectée ne représente pas à elle seule le budget global.',
+    notice: 'Le budget 2026 de cette autorité n’est pas encore publié.',
     supplements: [],
   },
 };
@@ -1197,17 +1197,17 @@ export function resolveInstitutionBudgetPresentation(institution: Partial<Instit
     institution_id: id, fiscal_year: 2026,
     reference: {
       amount_fcfa: null,
-      label: local ? 'Budget primitif propre (BP)' : institution.type === 'AUTORITE_REGULATION' ? 'Budget global de l’autorité' : 'Crédits de paiement (CP) votés — LFI',
+      label: local ? 'Budget municipal (BP)' : institution.type === 'AUTORITE_REGULATION' ? 'Budget global de l’autorité' : 'Budget voté (Loi de finances)',
       precision: 'UNKNOWN', verification: 'UNKNOWN', source: null,
     },
     supplements: [], section_code: null, program_code: null, aggregation: 'SEPARATE_SCOPE',
     notice: local
-      ? 'Les aides de l’État ne remplacent pas le budget voté par la collectivité. Ce sont des prévisions ; les dépenses réelles figurent au compte administratif.'
+      ? 'Budget prévisionnel. Les dépenses réelles apparaîtront dans le compte administratif.'
       : regulatorScope
         ? regulatorScope.notice
         : institution.type === 'AUTORITE_REGULATION'
-          ? 'Budget global non documenté. Une subvention de l’État ou une recette affectée ne représente pas à elle seule le budget global.'
-          : 'Montant de référence non documenté pour ce périmètre. Inconnu ne signifie pas zéro.',
+          ? 'Le budget 2026 de cette autorité n’est pas encore publié.'
+          : 'Budget non encore publié pour cette entité.',
     functioning_fcfa: null, investment_fcfa: null, functioning_pct: null, investment_pct: null,
   };
   if (regulatorScope && regulatorScope.supplements.length > 0) {
@@ -1221,7 +1221,7 @@ export function resolveInstitutionBudgetPresentation(institution: Partial<Instit
     result.aggregation = program ? 'INCLUDED_IN_PARENT' : ministry?.section_shared_with_other_portfolio ? 'SHARED_SECTION' : 'UNIQUE_SECTION';
     result.reference = {
       amount_fcfa: ministry?.voted_section_cp_2026_fcfa ?? national!.lfi_amount_fcfa,
-      label: program ? `CP votés — programme ${program}, inclus dans la section ${section}` : `CP votés — section ${section} (LFI initiale)`,
+      label: program ? `Budget voté (programme ${program}, inclus dans la section ${section})` : `Budget voté (Loi de finances · section ${section})`,
       precision: 'EXACT', verification: 'VERIFIED_AMOUNT',
       source: {
         document_title: LFI_2026_DOCUMENT.title, document_reference: ministry ? `Article ${ministry.legal_article}, section ${section}` : `Section ${section}${program ? `, programme ${program}` : ''}`,
@@ -1230,10 +1230,10 @@ export function resolveInstitutionBudgetPresentation(institution: Partial<Instit
       },
     };
     result.notice = program
-      ? `Programme interne de la Présidence, déjà inclus dans les 193 633 705 615 FCFA de la section 103. Ne pas additionner au total de la section.`
+      ? `Déjà inclus dans les 193,63 milliards FCFA de la Présidence (section 103).`
       : ministry
-        ? `${ministry.section_shared_with_other_portfolio ? 'Section partagée : compter une seule fois. ' : ''}Le vote porte sur la section historique de la LFI ; l’affectation au portefeuille remanié n’est pas établie. L’Annexe 4 décrit les programmes et actions, sans prouver un transfert de crédits.`
-        : 'Crédits votés pour la section, distincts des dépenses exécutées. La concordance du total ne certifie pas une ventilation fonctionnement/investissement.';
+        ? `${ministry.section_shared_with_other_portfolio ? 'Section partagée avec le ministère de l’Agriculture (comptée une seule fois). ' : ''}Budget voté dans la Loi de finances 2026 avant le remaniement de janvier 2026.`
+        : 'Budget voté dans la Loi de finances 2026 (prévision, distincte des dépenses exécutées).';
   }
   if (primitive) {
     const arithmetic = calculateSafePercentages(primitive.functioning_voted_fcfa, primitive.investment_voted_fcfa, primitive.total_voted_fcfa);
@@ -1247,12 +1247,12 @@ export function resolveInstitutionBudgetPresentation(institution: Partial<Instit
     const hasUnitInconsistency = /(incohéren|unité)/i.test(noteText);
     const precisionWarning = primitive.precision === 'APPROXIMATE'
       ? hasUnitInconsistency
-        ? 'Montant approximatif rapporté par la presse : l’article comporte une incohérence d’unité dans le corps du texte. Ventilation masquée jusqu’à consultation d’une délibération officielle.'
-        : 'Montant approximatif rapporté par la presse (ordre de grandeur non certifié par délibération officielle).'
+        ? 'Montant estimé d’après la presse. Le détail exact sera publié dès réception du budget officiel de la mairie.'
+        : 'Montant estimé d’après la presse. Le budget officiel est attendu.'
       : undefined;
     result.reference = {
       amount_fcfa: primitive.total_voted_fcfa,
-      label: isPrimaryDoc ? 'Budget primitif propre (BP) — délibération officielle' : verification === 'SECONDARY_SOURCE' ? 'Budget primitif propre (BP) rapporté' : 'Budget primitif déclaré — preuve à vérifier',
+      label: isPrimaryDoc ? 'Budget primitif voté' : verification === 'SECONDARY_SOURCE' ? 'Budget primitif annoncé' : 'Budget primitif déclaré',
       precision: primitive.precision ?? 'UNKNOWN',
       verification,
       source: {
@@ -1266,9 +1266,9 @@ export function resolveInstitutionBudgetPresentation(institution: Partial<Instit
       ...(primitive.corroborating_sources?.length ? { corroborating_sources: primitive.corroborating_sources } : {}),
     };
     result.notice = isPrimaryDoc
-      ? 'Budget primitif voté documenté par une source primaire vérifiée. Budget primitif et budget modificatif sont des prévisions ; le compte administratif décrit l’exécution.'
-      : verification === 'TO_VERIFY' ? 'Preuve déclarée non auditée : le document et la ligne budgétaire doivent être contrôlés avant certification. Le budget primitif est une prévision ; le compte administratif décrit l’exécution.'
-      : 'Prévision annoncée en ligne : la part entre impôts locaux et aide de l’État reste à confirmer ; les dépenses réelles figurent au compte administratif.';
+      ? 'Budget primitif officiel (prévision). Les dépenses réelles apparaissent dans le compte administratif.'
+      : verification === 'TO_VERIFY' ? 'Budget déclaré en attente de vérification sur document officiel.'
+      : 'Budget prévisionnel annoncé en ligne. Les dépenses réelles figurent dans le compte administratif.';
     if (isBalancedExact) {
       result.functioning_fcfa = primitive.functioning_voted_fcfa;
       result.investment_fcfa = primitive.investment_voted_fcfa;
@@ -1289,15 +1289,15 @@ export function resolveInstitutionBudgetPresentation(institution: Partial<Instit
   const direct = national ? NATIONAL_DIRECT_ALLOCATIONS_2026[id] : undefined;
   if (direct) {
     result.supplements.push({
-      amount_fcfa: direct.amount_fcfa, label: 'Dotation gérée directement — Annexe 7 (périmètre distinct)', precision: 'EXACT', verification: 'VERIFIED_AMOUNT',
+      amount_fcfa: direct.amount_fcfa, label: 'Dotation gérée directement (Annexe 7 · déjà incluse)', precision: 'EXACT', verification: 'VERIFIED_AMOUNT',
       source: {
         document_title: 'Annexe 7 — Dotations des institutions 2026', document_reference: `Chapitre / destination ${direct.chapter}`,
         source_url: 'https://www.dgbf.ci/wp-content/uploads/2025/12/Annexe-7-Dotations-des-Institutions-2026.pdf', pdf_page: direct.pdf_page,
         sha256: '567810702fb7ed7cb83945a0af18ef23ee52bf617a305bac36243c08de4a1842',
       },
     });
-    result.notice += ' Ne pas additionner la dotation directe Annexe 7 au montant LFI : les périmètres diffèrent.';
-    if (id === 'inst-cesec') result.notice += ' Écart arithmétique : 107 562 492 FCFA, égal à la ligne « Abonnements ». L’explication administrative précise reste non établie ; cette égalité ne démontre aucune irrégularité.';
+    result.notice += ' La dotation directe de l’Annexe 7 est un périmètre distinct et ne s’ajoute pas au total ci-dessus.';
+    if (id === 'inst-cesec') result.notice += ' Un écart de 107 562 492 FCFA apparaît entre le total LFI et l’Annexe 7 (équivalent à la ligne « Abonnements »), sans irrégularité établie.';
   }
   const recorded = institution.total_budget_fcfa;
   if (recorded != null && Number.isSafeInteger(recorded) && recorded >= 0 && (local || institution.type === 'AUTORITE_REGULATION' || recorded !== result.reference.amount_fcfa)) {

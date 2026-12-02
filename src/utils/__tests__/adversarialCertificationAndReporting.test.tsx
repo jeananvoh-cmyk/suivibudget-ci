@@ -83,7 +83,7 @@ describe('Tests Adversariaux P0/P1 — Certification du Passeport de Redevabilit
     );
     expect(html).toContain('125');
     expect(html).toContain('Donnée Déclarative');
-    expect(html).toContain('Information déclarative non corroborée');
+    expect(html).toContain('Information déclarée (à confirmer)');
     expect(html).not.toContain('Voté au Budget (source vérifiée)');
     expect(html).not.toContain('Programmation Budgétaire Officielle');
   });
@@ -327,7 +327,7 @@ describe('Tests Adversariaux P0/P1 — Certification du Passeport de Redevabilit
     expect(stats.nationalAmount).toBeNull(); // Aucun projet national documenté -> null (jamais 0 !)
 
     const reportHtml = renderToStaticMarkup(<BudgetReportsView projectsOverride={projectsWithNull} />);
-    expect(reportHtml).toContain('Somme partielle — Total consolidé non disponible');
+    expect(reportHtml).toContain('Total partiel :');
     expect(reportHtml).toContain('Somme des Montants Renseignés (Partielle)');
     expect(reportHtml).toContain('1 avec montant renseigné, 2 sans montant connu');
     expect(reportHtml).toContain('Montant non documenté (1 inconnu(s))');

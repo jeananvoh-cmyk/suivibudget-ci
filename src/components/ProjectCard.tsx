@@ -1,7 +1,7 @@
 import React from 'react';
 import { BudgetProject } from '../types';
 import { formatFCFA, formatAmountInWords, getProjectEntityInfo, getProjectTier, getProjectTierBadge } from '../utils/formatters';
-import { getCategoryBadgeClass } from '../data/categories';
+import { getCategoryBadgeClass, formatCategoryLabel } from '../data/categories';
 import { MapPin, ArrowRight, Camera, Share2, Landmark, CheckCircle2 } from 'lucide-react';
 import { dataStore } from '../services/dataStore';
 import { classifyProjectProvenance } from '../utils/projectPassport';
@@ -25,14 +25,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   const provenanceClass = classifyProjectProvenance(project);
   const budgetLabel =
     provenanceClass === 'OFFICIAL_PRIMARY_SOURCE'
-      ? 'Budget Alloué'
+      ? 'Budget voté'
       : provenanceClass === 'OFFICIAL_SECONDARY_SOURCE'
-        ? 'Montant rapporté (presse)'
+        ? 'Budget annoncé (presse)'
         : provenanceClass === 'AUTOMATED_EXTRACTION'
-          ? 'Montant extrait (catalogue)'
+          ? 'Budget prévu (2026)'
           : provenanceClass === 'DECLARED_ADMIN'
-            ? 'Montant prévu déclaré'
-            : 'Montant répertorié';
+            ? 'Budget déclaré'
+            : 'Budget prévu';
   const hasFiniteBudget = typeof project.budget_amount_fcfa === 'number' && Number.isFinite(project.budget_amount_fcfa);
   const approvedContributionsCount = dataStore
     .getProofsForProject(project.id)
@@ -71,7 +71,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
             {project.category && (
               <span className={`px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-wider border backdrop-blur-md shadow-xs ${getCategoryBadgeClass(project.category)}`}>
-                {project.category}
+                {formatCategoryLabel(project.category)}
               </span>
             )}
           </div>
@@ -106,7 +106,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
               {project.category && (
                 <span className={`px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-wider border ${getCategoryBadgeClass(project.category)}`}>
-                  {project.category}
+                  {formatCategoryLabel(project.category)}
                 </span>
               )}
             </div>
@@ -158,8 +158,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 ({formatAmountInWords(project.budget_amount_fcfa)} FCFA)
               </div>
             )}
-            <div className="text-[9px] text-slate-400 font-medium">
-              Budget voté ≠ réalisation physique (P7)
+            <div className="text-[10px] text-slate-500 font-medium">
+              Prévision budgétaire
             </div>
           </div>
         </div>

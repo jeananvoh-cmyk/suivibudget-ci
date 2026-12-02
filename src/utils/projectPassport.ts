@@ -788,8 +788,8 @@ function findCandidate(project: BudgetProject, accounts: AdministrativeAccount[]
         conflictingFields,
         temporalJustification: yearDiff !== 0
           ? (isMultiYearDoc
-            ? `Décalage temporel (${projectYear} vs CA ${opYear}) documenté par mention de report/pluriannualité au compte administratif officiel.`
-            : `Écart de ${Number.isFinite(yearDiff) ? yearDiff : 'N/A'} exercice(s) : une ressemblance d'intitulé ne prouve pas l'identité de l'opération (Principe 2).`)
+            ? `Décalage entre les années (${projectYear} et ${opYear}) expliqué par un report pluriannuel indiqué dans le compte administratif.`
+            : `Années différentes (${Number.isFinite(yearDiff) ? yearDiff : 'N/A'} an(s) d'écart) : correspondance à vérifier avant confirmation.`)
           : undefined,
         score,
         stableKey: `${ca.id}:${op.id}`,

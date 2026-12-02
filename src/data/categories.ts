@@ -97,6 +97,46 @@ export function getCategoryBadgeClass(categoryName: string): string {
   return 'bg-slate-100 text-slate-800 border-slate-200 font-bold';
 }
 
+const RAW_CATEGORY_LABELS: Record<string, string> = {
+  EAU_POTABLE: 'Eau potable',
+  INFRASTRUCTURE: 'Infrastructures',
+  INFRASTRUCTURES: 'Infrastructures',
+  SANTE: 'Santé',
+  EDUCATION: 'Éducation',
+  ENERGIE: 'Énergie',
+  ADMINISTRATION: 'Administration',
+  AGRICULTURE: 'Agriculture',
+  LOGEMENT: 'Logement & Urbanisme',
+  COMMERCE: 'Commerce',
+  SECURITE: 'Sécurité',
+  CULTURE: 'Culture & Sport',
+  ENVIRONNEMENT: 'Environnement',
+  SALUBRITE: 'Salubrité',
+  VOIRIE: 'Voirie',
+  TRANSPORTS: 'Transports',
+  NUMERIQUE: 'Numérique',
+  ECONOMIE: 'Économie',
+  AUTRE: 'Autres projets',
+};
+
+export function formatCategoryLabel(categoryName?: string | null): string {
+  if (!categoryName) return '';
+  const trimmed = categoryName.trim();
+  const normalizedKey = trimmed
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toUpperCase()
+    .replace(/\s+/g, '_');
+  if (RAW_CATEGORY_LABELS[normalizedKey]) {
+    return RAW_CATEGORY_LABELS[normalizedKey];
+  }
+  if (trimmed.includes('_')) {
+    const clean = trimmed.replace(/_/g, ' ').toLowerCase();
+    return clean.charAt(0).toUpperCase() + clean.slice(1);
+  }
+  return trimmed;
+}
+
 export function detectCategoryFromExpense(subNature: string, details: string): string {
   const text = `${subNature} ${details}`.toLowerCase();
   

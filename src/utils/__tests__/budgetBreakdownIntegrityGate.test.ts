@@ -465,7 +465,8 @@ describe('Point A & Corrections PR #58 — Intégrité des ventilations, provena
     const airp = resolveInstitutionBudgetPresentation(byId['aai-airp']);
     expect(airp.reference.amount_fcfa).toBeNull();
     expect(airp.supplements.map(s => s.amount_fcfa)).toEqual([996_632_520]);
-    expect(airp.supplements[0].label).toContain('78074000605');
+    expect(airp.supplements[0].label).toContain('Subvention de personnel');
+    expect(airp.supplements[0].source?.document_reference).toContain('78074000605');
 
     // ARTCI et ANARE-CI : aucun montant global ni supplément sans source primaire
     expect(resolveInstitutionBudgetPresentation(byId['aai-artci']).supplements).toEqual([]);

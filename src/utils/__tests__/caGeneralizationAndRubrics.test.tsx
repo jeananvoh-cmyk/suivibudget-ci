@@ -420,7 +420,7 @@ describe('PR #63 — Généralisation des Comptes Administratifs et Fiches Citoy
         const htmlHomonym = renderToStaticMarkup(
           <AdministrativeAccountView institution={mairieSanPedro} onOpenDocRequest={() => {}} />
         );
-        expect(htmlHomonym).toContain('Compte Administratif non disponible dans le référentiel public');
+        expect(htmlHomonym).toContain('ne sont pas encore publiées');
         expect(htmlHomonym).not.toContain('Consulter le document');
       } finally {
         dataStore.getDocuments = originalGetDocs;
@@ -962,7 +962,7 @@ describe('PR #63 — Généralisation des Comptes Administratifs et Fiches Citoy
         <AdministrativeAccountView institution={unknownInst} onOpenDocRequest={() => {}} />
       );
 
-      expect(html).toContain('Compte Administratif non disponible');
+      expect(html).toContain('ne sont pas encore publiées');
       expect(html).toContain('Faire une demande de Compte Administratif (Loi CAIDP)');
       expect(html).toContain('Qu&#x27;est-ce qu&#x27;un compte administratif ?');
     });

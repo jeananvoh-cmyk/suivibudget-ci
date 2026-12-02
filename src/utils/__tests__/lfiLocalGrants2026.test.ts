@@ -79,7 +79,7 @@ describe('Dotations de l’État (LFI 2026) & visibilité BP en ligne des collec
     const abengourou = ALL_COMMUNES_DATA.find((c) => c.id === 'inst-com-abengourou')!;
     const compactAbengourou = renderToStaticMarkup(createElement(BudgetReferenceHeader, { institution: abengourou, compact: true }));
     expect(compactAbengourou).toContain('3 781 160 000');
-    expect(compactAbengourou).toContain('Source en ligne vérifiable');
+    expect(compactAbengourou).toContain('Chiffre presse (budget officiel attendu)');
     expect(compactAbengourou).toContain(OFFICIAL_PRIMITIVE_BUDGETS['inst-com-abengourou'].source_url);
     expect(compactAbengourou).toContain('Dotation de l’État (Loi de finances 2026)');
     expect(compactAbengourou).not.toContain('Dotation de l’État (LFI 2026)');
@@ -90,14 +90,14 @@ describe('Dotations de l’État (LFI 2026) & visibilité BP en ligne des collec
     const doropo = ALL_COMMUNES_DATA.find((c) => c.id === 'inst-com-doropo')!;
     const compactDoropo = renderToStaticMarkup(createElement(BudgetReferenceHeader, { institution: doropo, compact: true }));
     expect(compactDoropo).toContain('Non documenté');
-    expect(compactDoropo).toContain('Aucune source en ligne disponible pour ce budget prévisionnel');
+    expect(compactDoropo).toContain('Budget municipal non encore publié');
     expect(compactDoropo).not.toContain('Non documenté (aucune source en ligne)');
-    expect(compactDoropo).toContain('En attendant le budget voté');
-    expect(compactDoropo).toContain('Les aides de l’État ne remplacent pas le budget voté par la collectivité.');
+    expect(compactDoropo).toContain('Concours de l’État');
     expect(compactDoropo).toContain('644 104 527');
 
     const fullDoropo = renderToStaticMarkup(createElement(BudgetReferenceHeader, { institution: doropo, compact: false }));
     expect(fullDoropo).not.toContain('Montant historique enregistré — nature et source à confirmer');
+    expect(fullDoropo).toContain('distincte du budget primitif');
     expect(fullDoropo).toContain(LFI_2026_DOCUMENT.sha256);
 
     // Export CSV pour Doropo expose bien la dotation LFI sourcée
@@ -114,14 +114,14 @@ describe('Dotations de l’État (LFI 2026) & visibilité BP en ligne des collec
     // 4. Commune d'Abidjan sans ligne nominative LFI 2204040 mais avec BP secondaire (Cocody)
     const cocody = ALL_COMMUNES_DATA.find((c) => c.id === 'inst-com-cocody')!;
     const compactCocody = renderToStaticMarkup(createElement(BudgetReferenceHeader, { institution: cocody, compact: true }));
-    expect(compactCocody).toContain('Source en ligne vérifiable');
-    expect(compactCocody).toContain('aucune ligne nominative identifiée dans le bloc des concours aux collectivités');
+    expect(compactCocody).toContain('Chiffre presse (budget officiel attendu)');
+    expect(compactCocody).toContain('aucune ligne dédiée dans la Loi de finances');
     expect(compactCocody).toContain(`${LFI_2026_DOCUMENT.url}#page=207`);
 
     // 5. Conseil Régional sans BP en ligne + dotation LFI sourcée (Iffou)
     const iffou = ALL_REGIONS_DATA.find((r) => r.id === 'inst-reg-conseil-regional-de-l-iffou')!;
     const compactIffou = renderToStaticMarkup(createElement(BudgetReferenceHeader, { institution: iffou, compact: true }));
-    expect(compactIffou).toContain('Aucune source en ligne disponible pour ce budget prévisionnel');
+    expect(compactIffou).toContain('Budget municipal non encore publié');
     expect(compactIffou).toContain('2 515 468 416');
 
     // 6. Portrait sans nom d'élu affiche Collectivité et jamais de fausses initiales de mairie
@@ -142,9 +142,10 @@ describe('Dotations de l’État (LFI 2026) & visibilité BP en ligne des collec
     expect(compactAgboville).toContain('https://www.aip.ci/electionpresidentielle2025/article.php?id=379819');
     expect(compactAgboville).toContain('montant arrondi : 2,894 milliards FCFA');
     expect(compactAgboville).toContain('Dotation de l’État (Loi de finances 2026)');
-    expect(compactAgboville).toContain('Ne pas additionner ci-dessus');
-    expect(compactAgboville).toContain('Prévision annoncée en ligne : la part entre impôts locaux et aide de l’État reste à confirmer');
+    expect(compactAgboville).toContain('Montant distinct du BP');
     expect(compactAgboville).not.toContain('BP/BS/BM');
+    const fullAgboville = renderToStaticMarkup(createElement(BudgetReferenceHeader, { institution: agboville, compact: false }));
+    expect(fullAgboville).toContain('Budget prévisionnel annoncé en ligne');
   });
 
   it('n’attribue jamais une fausse dotation LFI si un montant arbitraire est injecté', () => {

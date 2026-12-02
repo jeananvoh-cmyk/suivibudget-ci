@@ -237,10 +237,9 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({ onNavigateToCaidp 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
       {downloadError && <p role="alert" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{downloadError}</p>}
-      <p className="text-xs text-slate-600">Le compteur mesure les fichiers délivrés par notre serveur, sans certifier leur réception complète. Les consultations et liens externes ne sont pas comptés.</p>
       
       {/* ========================================================================= */}
-      {/* 1. REPUBLICAN HERO BANNER                                                 */}
+      {/* 1. HERO BANNER                                                            */}
       {/* ========================================================================= */}
       <div className="bg-gradient-to-r from-slate-900 via-brand-blue to-slate-900 text-white rounded-3xl p-5 sm:p-7 shadow-lg relative overflow-hidden">
         <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-white/5 skew-x-12 pointer-events-none"></div>
@@ -248,13 +247,13 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({ onNavigateToCaidp 
           <div>
             <div className="inline-flex items-center px-3 py-1 rounded-full bg-brand-orange text-white text-xs font-black uppercase tracking-wider mb-2 shadow-2xs">
               <Scale className="w-3.5 h-3.5 mr-1.5" />
-              <span>Transparence & Accès aux Documents (CAIDP)</span>
+              <span>Documents officiels (Loi CAIDP)</span>
             </div>
             <h1 className="text-xl sm:text-3xl font-black tracking-tight text-white">
-              Bibliothèque Publique & Documents Administratifs
+              Bibliothèque des Documents Budgétaires
             </h1>
             <p className="text-xs sm:text-sm text-slate-200 mt-1.5 max-w-2xl leading-relaxed">
-            Consultez les sources publiques et leur état de contrôle. Une empreinte identifie le fichier acquis ; elle ne certifie ni son contenu ni l’ensemble de son extraction.
+              Téléchargez les lois de finances, budgets et comptes administratifs officiels utilisés sur SuiviBudget.
             </p>
           </div>
 
@@ -330,8 +329,8 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({ onNavigateToCaidp 
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              aria-label="Rechercher un document officiel par titre, institution ou empreinte SHA-256"
-              placeholder="Rechercher par titre, institution, empreinte SHA-256 (ex: Loi de Finances, DPPD-PAP, DGBF)..."
+              aria-label="Rechercher un document officiel par titre, institution ou année"
+              placeholder="Rechercher un document, une commune ou une année (ex. Loi de finances 2026, Cocody)..."
               className="w-full pl-10 pr-16 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-all"
             />
             {searchQuery && (
@@ -407,7 +406,7 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({ onNavigateToCaidp 
           </div>
           <h3 className="text-base font-bold text-slate-800">Aucun document ne correspond à vos critères de recherche</h3>
           <p className="text-xs text-slate-500 max-w-lg mx-auto leading-relaxed">
-            Principe d'intégrité républicain (Principe 9) : l'absence temporaire d'un document sur cette plateforme ne signifie pas qu'il n'existe pas dans les archives publiques de l'État.
+            Un document absent ici peut tout de même exister auprès de l’administration concernée. Vous pouvez le demander gratuitement via la CAIDP.
           </p>
           <div className="flex items-center justify-center gap-3 pt-2">
             <button
@@ -499,46 +498,53 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({ onNavigateToCaidp 
                     )}
                   </div>
 
-                  <p className="text-xs text-slate-600">
-                    {doc.verification_status === 'VERIFIED' ? 'Document vérifié' : 'Document enregistré'}
-                    {', '}{doc.http_status === 200 ? 'Fichier accessible' : doc.http_status === 404 ? 'Lien indisponible (HTTP 404)' : (!doc.file_url && !doc.storage_path ? 'Document non numérisé' : 'Consultation')}
-                    {doc.accessed_at && ` (${doc.accessed_at})`}
-                    {doc.availability === 'AVAILABLE_FROM_PRIOR_OFFICIAL_ACQUISITION' && ', Archive officielle acquise'}
-                  </p>
                   {doc.pagination_note && (
                     <div className="bg-amber-50/80 border border-amber-200/80 rounded-xl p-2 text-[11px] text-amber-900 leading-snug">
-                      <span className="font-bold">Pagination contrôlée :</span> {doc.pagination_note}
+                      <span className="font-bold">Note sur le fichier :</span> {doc.pagination_note}
                     </div>
                   )}
                   {hasSha256 && (
-                    <div className="pt-1">
-                      <div className="bg-slate-50 border border-slate-200 rounded-xl p-2 flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-1.5 min-w-0">
-                          <Hash className="w-3 h-3 text-slate-400 flex-shrink-0" />
-                          <span className="text-[10px] font-mono text-slate-600 truncate" title={doc.checksum_sha256!}>
-                            SHA-256 : {doc.checksum_sha256!.slice(0, 10)}...{doc.checksum_sha256!.slice(-8)}
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => handleCopySha256(doc.id, doc.checksum_sha256!)}
-                          className="flex-shrink-0 p-1 text-slate-400 hover:text-slate-800 rounded-md hover:bg-slate-200/70 transition-colors cursor-pointer"
-                          aria-label="Copier l’empreinte SHA-256"
-                          title="Copier l'empreinte SHA-256 complète pour vérification"
-                        >
-                          {isCopied ? (
-                            <Check className="w-3.5 h-3.5 text-emerald-600" />
-                          ) : (
-                            <Copy className="w-3.5 h-3.5" />
-                          )}
-                        </button>
-                      </div>
-                      {isCopied && (
-                        <p className="text-[9px] font-bold text-emerald-600 mt-0.5 ml-1 animate-fade-in">
-                          Empreinte copiée dans le presse-papier !
+                    <details className="pt-1">
+                      <summary className="cursor-pointer text-[11px] font-semibold text-slate-500 hover:text-slate-800">
+                        Détails techniques et empreinte du fichier
+                      </summary>
+                      <div className="mt-1.5 bg-slate-50 border border-slate-200 rounded-xl p-2 space-y-1.5">
+                        <p className="text-[10px] text-slate-600">
+                          {doc.http_status === 200
+                            ? 'Lien officiel accessible'
+                            : doc.http_status === 404
+                              ? 'Lien officiel momentanément indisponible'
+                              : (!doc.file_url && !doc.storage_path ? 'Document non numérisé' : 'Disponible en consultation')}
+                          {doc.accessed_at ? ` · vérifié le ${doc.accessed_at}` : ''}
                         </p>
-                      )}
-                    </div>
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <Hash className="w-3 h-3 text-slate-400 flex-shrink-0" />
+                            <span className="text-[10px] font-mono text-slate-600 truncate" title={doc.checksum_sha256!}>
+                              SHA-256 : {doc.checksum_sha256!.slice(0, 10)}...{doc.checksum_sha256!.slice(-8)}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => handleCopySha256(doc.id, doc.checksum_sha256!)}
+                            className="flex-shrink-0 p-1 text-slate-400 hover:text-slate-800 rounded-md hover:bg-slate-200/70 transition-colors cursor-pointer"
+                            aria-label="Copier l’empreinte SHA-256"
+                            title="Copier l'empreinte SHA-256 complète"
+                          >
+                            {isCopied ? (
+                              <Check className="w-3.5 h-3.5 text-emerald-600" />
+                            ) : (
+                              <Copy className="w-3.5 h-3.5" />
+                            )}
+                          </button>
+                        </div>
+                        {isCopied && (
+                          <p className="text-[9px] font-bold text-emerald-600">
+                            Empreinte copiée dans le presse-papier !
+                          </p>
+                        )}
+                      </div>
+                    </details>
                   )}
 
                   {/* Tags */}
@@ -565,8 +571,8 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({ onNavigateToCaidp 
                     </span>
                     <div className="text-[10px] text-slate-400 mt-0.5">
                       {doc.storage_path || doc.is_multipart
-                        ? counterAvailable && Number.isSafeInteger(doc.downloads_count) ? `${doc.downloads_count} fichier(s) délivré(s) par le serveur` : 'Comptage indisponible'
-                        : 'Lien externe (téléchargement non mesuré)'}
+                        ? counterAvailable && Number.isSafeInteger(doc.downloads_count) ? `${doc.downloads_count} téléchargement${doc.downloads_count > 1 ? 's' : ''}` : 'Disponible'
+                        : 'Site officiel (source externe)'}
                     </div>
                   </div>
 

@@ -4,6 +4,7 @@ import { validateImageBinary, validateVideoBinary, compressAndSanitizeImage, san
 import { dataStore } from '../services/dataStore';
 import { supabase, isSupabaseConfigured } from '../services/supabase';
 import { formatFCFA, formatAmountInWords } from '../utils/formatters';
+import { formatCategoryLabel } from '../data/categories';
 import { matchesSmartSearch } from '../utils/searchHelpers';
 import { 
   X, 
@@ -643,7 +644,7 @@ export const SendProofModal: React.FC<SendProofModalProps> = ({
                     <div className="p-4 bg-blue-50/70 border border-blue-200/80 rounded-2xl space-y-2">
                       <div className="flex items-center justify-between gap-2">
                         <span className="px-2.5 py-0.5 rounded-md bg-brand-blue text-white text-[10px] font-black uppercase tracking-wider">
-                          {selectedProject.category}
+                          {formatCategoryLabel(selectedProject.category)}
                         </span>
                         <span className="text-xs font-black text-slate-900">
                           {formatFCFA(selectedProject.budget_amount_fcfa)}
@@ -717,7 +718,7 @@ export const SendProofModal: React.FC<SendProofModalProps> = ({
                                 <div className="text-[11px] text-slate-500 flex items-center gap-2 flex-wrap">
                                   <span className="font-semibold text-slate-700">{p.commune_name || p.region_name}</span>
                                   <span className="text-slate-300">|</span>
-                                  <span>{p.category}</span>
+                                  <span>{formatCategoryLabel(p.category)}</span>
                                   <span className="text-slate-300">|</span>
                                   <span className="font-bold text-brand-blue">{formatFCFA(p.budget_amount_fcfa)}</span>
                                 </div>

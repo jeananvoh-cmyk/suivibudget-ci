@@ -38,7 +38,7 @@ describe('Header & LocalBudgetHistoryView — Compteur 14 et libellés selon le 
     const assnatHtml = renderToStaticMarkup(
       <LocalBudgetHistoryView institution={assnat} onOpenDocRequest={vi.fn()} />
     );
-    expect(assnatHtml).toContain('Aucun compte administratif antérieur archivé dans le référentiel pour cette institution.');
+    expect(assnatHtml).toContain('Aucun compte administratif publié pour le moment pour cette institution.');
     expect(assnatHtml).toContain('Aucune version antérieure de budget primitif enregistrée pour cette institution.');
     expect(assnatHtml).not.toContain('pour cette collectivité');
 
@@ -46,7 +46,7 @@ describe('Header & LocalBudgetHistoryView — Compteur 14 et libellés selon le 
     const artciHtml = renderToStaticMarkup(
       <LocalBudgetHistoryView institution={artci} onOpenDocRequest={vi.fn()} />
     );
-    expect(artciHtml).toContain('Aucun compte administratif antérieur archivé dans le référentiel pour cette autorité de régulation.');
+    expect(artciHtml).toContain('Aucun compte administratif publié pour le moment pour cette autorité de régulation.');
     expect(artciHtml).toContain('Aucune version antérieure de budget primitif enregistrée pour cette autorité de régulation.');
     expect(artciHtml).not.toContain('pour cette collectivité');
 
@@ -63,7 +63,7 @@ describe('Header & LocalBudgetHistoryView — Compteur 14 et libellés selon le 
     const communeHtml = renderToStaticMarkup(
       <LocalBudgetHistoryView institution={communeWithoutHistory} onOpenDocRequest={vi.fn()} />
     );
-    expect(communeHtml).toContain('Aucun compte administratif antérieur archivé dans le référentiel pour cette collectivité.');
+    expect(communeHtml).toContain('Aucun compte administratif publié pour le moment pour cette collectivité.');
     expect(communeHtml).toContain('Aucune version antérieure de budget primitif enregistrée pour cette collectivité.');
   });
 });

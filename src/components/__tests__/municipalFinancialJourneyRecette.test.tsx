@@ -290,13 +290,13 @@ describe('Recette transversale Lots 1–6 — Parcours financiers communaux (PR 
     const bingervilleCaHtml = decodeHtml(
       renderToStaticMarkup(<AdministrativeAccountView institution={getCommune('inst-com-bingerville')} onOpenDocRequest={() => {}} />)
     );
-    expect(bingervilleCaHtml).toMatch(/non disponible dans le référentiel public/i);
+    expect(bingervilleCaHtml).toMatch(/ne sont pas encore publiées/i);
     expect(bingervilleCaHtml).not.toContain('2 536 937 245');
 
     const aboboCaHtml = decodeHtml(
       renderToStaticMarkup(<AdministrativeAccountView institution={getCommune('inst-com-abobo')} onOpenDocRequest={() => {}} />)
     );
-    expect(aboboCaHtml).toMatch(/non disponible dans le référentiel public/i);
+    expect(aboboCaHtml).toMatch(/ne sont pas encore publiées/i);
     expect(aboboCaHtml).not.toContain('5 908 280 159');
 
     // 3. LOT 6 — Tous les exports publics exempts des 5 chaînes internes interdites

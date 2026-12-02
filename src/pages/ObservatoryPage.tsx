@@ -169,10 +169,10 @@ export const ObservatoryPage: React.FC<ObservatoryPageProps> = ({
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight font-sans">
-              Observatoire Citoyen des Investissements & Opérations Publics
+              Suivi de Terrain des Projets Publics
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
-              Suivi photographique de terrain, veille contractuelle et observations citoyennes indépendantes sur <strong>{publicIndicators.investments.physical2026Count.toLocaleString('fr-FR')} projets et opérations physiques 2026 répertoriés selon une classification automatisée</strong> ({`État : ${hasCompleteState2026Amounts ? formatCompactFCFA(publicIndicators.investments.statePhysical2026AmountFcfa) : 'montant non consolidé'} ; collectivités LFI : ${hasCompleteLocalCsv2026Amounts ? formatCompactFCFA(publicIndicators.investments.localCsvPhysical2026AmountFcfa) : 'montant non consolidé'}`}, hors {publicIndicators.investments.localPortalBouakePhysical2026Count} projets portail Bouaké {hasCompleteBouake2026Amounts ? `de ${formatCompactFCFA(publicIndicators.investments.localPortalBouakePhysical2026AmountFcfa)}` : '(montant non consolidé)'} et {publicIndicators.investments.multiYearPre2026Count} marché pluriannuel 2021 {hasCompletePre2026Amounts ? `de ${formatCompactFCFA(publicIndicators.investments.multiYearPre2026AmountFcfa)}` : '(montant non consolidé)'}).
+              Photos et constats de terrain partagés par les citoyens sur les <strong>{publicIndicators.investments.physical2026Count.toLocaleString('fr-FR')} projets publics suivis en 2026</strong> à travers le pays.
             </p>
           </div>
 
@@ -232,7 +232,7 @@ export const ObservatoryPage: React.FC<ObservatoryPageProps> = ({
                     Budget Voté vs Avancement Constaté sur le Terrain
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Synthèse des observations citoyennes modérées par la communauté et les sentinelles régionales (sans certification d'audit ou d'ingénierie)
+                    Constats citoyens relus avant publication (témoignages de terrain, distincts d’un contrôle officiel)
                   </p>
                 </div>
 
@@ -283,8 +283,8 @@ export const ObservatoryPage: React.FC<ObservatoryPageProps> = ({
               {/* 6-State Citizen Proof Metrics Breakdown */}
               <div className="pt-3 border-t border-slate-100">
                 <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center justify-between">
-                  <span>Traçabilité & Statuts du Contrôle Citoyen</span>
-                  <span className="text-[10px] text-slate-400 font-medium">Modération éditoriale staff (P7: non certifié audit/ingénierie)</span>
+                  <span>Suivi des constats citoyens</span>
+                  <span className="text-[10px] text-slate-400 font-medium">Relecture éditoriale avant publication</span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-center">
                   <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
@@ -366,7 +366,7 @@ export const ObservatoryPage: React.FC<ObservatoryPageProps> = ({
                       {/* Top Left Badge: Certified Proof */}
                       <div className="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-xs text-white px-2.5 py-1 rounded-lg text-xs font-medium flex items-center gap-1.5 border border-white/10">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                        <span>Observation terrain documentée (modération staff)</span>
+                        <span>Constat de terrain vérifié</span>
                       </div>
 
                       {/* Top Right Badge: Location */}
@@ -899,7 +899,7 @@ export const ObservatoryPage: React.FC<ObservatoryPageProps> = ({
                     Veille Citoyenne de Proximité : Opérations Communales & Régionales
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Constats photographiques des sentinelles citoyennes dans les collectivités territoriales (Poro, Gbêkê, etc.).
+                    Constats photographiques des citoyens dans les communes et régions de Côte d’Ivoire.
                   </p>
                 </div>
 
@@ -917,13 +917,13 @@ export const ObservatoryPage: React.FC<ObservatoryPageProps> = ({
                     </div>
                     <div className="space-y-1 text-xs">
                       <div className="font-black text-slate-900 text-sm sm:text-base flex flex-wrap items-center gap-2">
-                        <span>Fiches Démonstratives en attente de constats locaux</span>
+                        <span>Exemples de constats</span>
                         <span className="text-[10px] bg-brand-blue text-white px-2.5 py-0.5 rounded-full font-black uppercase tracking-wider shadow-xs">
-                          Exemples Illustratifs
+                          Exemples
                         </span>
                       </div>
                       <p className="text-slate-600 leading-relaxed text-xs sm:text-sm">
-                        Les fiches ci-dessous sont des <strong>modèles démonstratifs temporaires</strong> destinés à illustrer la forme d'un signalement citoyen (statut, photos, constats) pour guider les sentinelles locales. Dès qu'un habitant transmet une photo réelle d'un chantier communal via le bouton <em>« Déposer un Constat Terrain »</em>, ces fiches de démonstration s'effacent automatiquement au profit des vrais signalements vérifiés.
+                        Voici à quoi ressemble un constat citoyen (statut, photos et commentaires). Dès qu’un habitant partage une photo réelle d’un projet via <em>« Déposer un Constat Terrain »</em>, ces exemples laissent place aux constats publiés.
                       </p>
                     </div>
                   </div>
@@ -1008,7 +1008,7 @@ export const ObservatoryPage: React.FC<ObservatoryPageProps> = ({
                       Aucun constat local ne correspond à cette recherche
                     </h3>
                     <p className="text-xs text-slate-500 leading-relaxed">
-                      Soyez la première sentinelle citoyenne à documenter un chantier communal dans cette zone.
+                      Soyez le premier citoyen à partager une photo ou un constat sur un projet dans cette zone.
                     </p>
                   </div>
 
