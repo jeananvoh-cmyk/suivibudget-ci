@@ -633,8 +633,8 @@ describe('Public Indicators Reconciliation & Traceability', () => {
     expect(stats.otherEntitiesCount).toBe(0);
     expect(stats.duplicateSourceUrlsCount).toBe(0);
     expect(stats.bySourceType.SECONDARY_MEDIA).toBe(46);
-    expect(stats.byVerificationStatus.REPORTED).toBe(35);
-    expect(stats.byVerificationStatus.APPROXIMATE).toBe(8);
+    expect(stats.byVerificationStatus.REPORTED).toBe(34);
+    expect(stats.byVerificationStatus.APPROXIMATE).toBe(9);
     expect(stats.byVerificationStatus.LOWER_BOUND).toBe(3);
 
     // 1:1 parity across the 46 OFFICIAL_PRIMITIVE_BUDGETS entries + explicit Tiassalé 2026 APPROXIMATE entry (= 47 in LOCAL_BUDGETS_REFERENTIAL)

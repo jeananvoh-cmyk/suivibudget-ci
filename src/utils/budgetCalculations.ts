@@ -3,8 +3,9 @@
 // Formules dynamiques avec gardes-fous civiques et tolérance zéro aux divisions par zéro
 // =========================================================================
 
-import { ExecutionRateResult } from '../types/administrativeAccount';
+import type { AdministrativeAccount, ExecutionRateResult } from '../types/administrativeAccount';
 import type { AmountPrecision } from '../types/localBudget';
+import { amountPrecision } from './formatters';
 
 /**
  * Calcule dynamiquement le taux d'exécution financière
@@ -122,5 +123,67 @@ export function getExecutionStatusLabel(status: ExecutionRateResult['status']): 
     default:
       return 'Exécution conforme';
   }
+}
+
+export type ClosingResultAccountInput = Pick<
+  AdministrativeAccount,
+  | 'surplus_or_deficit'
+  | 'reconciliation_status'
+  | 'total_revenue_collected'
+  | 'operating_revenue_realized'
+  | 'investment_revenue_realized'
+  | 'total_realized'
+  | 'arithmetic_difference'
+  | 'import_provenance'
+>;
+
+/**
+ * Résout la différence arithmétique (Recettes recouvrées - Dépenses exécutées)
+ * uniquement lorsque les deux termes sont disponibles et de précision connue.
+ */
+export function resolveArithmeticDifference(
+  account: Pick<
+    AdministrativeAccount,
+    | 'total_revenue_collected'
+    | 'operating_revenue_realized'
+    | 'investment_revenue_realized'
+    | 'total_realized'
+    | 'arithmetic_difference'
+    | 'import_provenance'
+  >
+): number | null {
+  const totalRevenueResolved =
+    account.total_revenue_collected ??
+    (account.operating_revenue_realized != null || account.investment_revenue_realized != null
+      ? (account.operating_revenue_realized || 0) + (account.investment_revenue_realized || 0)
+      : null);
+
+  const isArithmeticCalculable =
+    totalRevenueResolved != null &&
+    account.total_realized != null &&
+    amountPrecision(account, 'total_realized') !== 'UNKNOWN';
+
+  if (!isArithmeticCalculable) return null;
+
+  const computedArithmeticDiff = totalRevenueResolved - account.total_realized!;
+  return account.arithmetic_difference != null &&
+    !(account.arithmetic_difference === 0 && computedArithmeticDiff !== 0)
+    ? account.arithmetic_difference
+    : computedArithmeticDiff;
+}
+
+/**
+ * Détermine si le solde de clôture d'un Compte Administratif doit être affiché
+ * comme non confirmé ("Résultat de clôture à confirmer") afin de ne jamais
+ * afficher un faux "+0 FCFA" en cas d'anomalie de source ou d'écart arithmétique.
+ */
+export function isClosingResultUnconfirmed(account: ClosingResultAccountInput): boolean {
+  const arithmeticDiffResolved = resolveArithmeticDifference(account);
+  return (
+    account.surplus_or_deficit == null ||
+    account.reconciliation_status === 'SOURCE_ANOMALY' ||
+    amountPrecision(account, 'surplus_or_deficit') === 'UNKNOWN' ||
+    (account.surplus_or_deficit === 0 && arithmeticDiffResolved != null && arithmeticDiffResolved !== 0)
+  );
 }
 

@@ -133,7 +133,7 @@ export const OFFICIAL_PRIMITIVE_BUDGETS: Record<string, PrimitiveBudgetInfo> = {
     editor_source: "AIP",
     verification_status: "REPORTED",
     verification_note: "Montants total, investissement et fonctionnement rapportés sur presse secondaire (cohérence arithmétique vérifiée) ; délibération primaire PDF non encore vérifiée.",
-    session_notes: "Initialement 4 144 152 000 FCFA ; revu à 4 046 222 000 FCFA par la commission d'approbation.",
+    session_notes: "Budget primitif 2026 revu à 4 046 222 000 FCFA après révision du budget initial par la commission d'approbation de tutelle (voir la version historique v1 pour le détail du montant initial).",
   },
 
   // Bondoukou (Commune)
@@ -210,7 +210,7 @@ export const OFFICIAL_PRIMITIVE_BUDGETS: Record<string, PrimitiveBudgetInfo> = {
 
   // Cocody (Commune)
   'inst-com-cocody': {
-    total_voted_fcfa: 19764660000,
+    total_voted_fcfa: 19700000000,
     investment_voted_fcfa: null,
     functioning_voted_fcfa: null,
     voted_date: "25 février 2026",
@@ -219,11 +219,11 @@ export const OFFICIAL_PRIMITIVE_BUDGETS: Record<string, PrimitiveBudgetInfo> = {
     source_type: "SECONDARY_MEDIA",
     source_title: "Abidjan.net / Le Nouveau Réveil — Budget primitif 2026 (Mairie de Cocody)",
     source_url: "https://news.abidjan.net/articles/746842/1ere-session-du-conseil-municipal-de-cocody-un-budget-primitif-de-197-milliards-pour-booster-les-travaux-innovants",
-    precision: "EXACT",
+    precision: "APPROXIMATE",
     editor_source: "Abidjan.net / Le Nouveau Réveil",
-    verification_status: "REPORTED",
-    verification_note: "Montant total exact rapporté sur presse secondaire ; ventilation complète absente ou non réconciliée (maintenue à null en attente de délibération primaire PDF).",
-    session_notes: "L'article donne 19 764 660 avec une unité typographiquement incohérente ('milliards') mais le titre et le contexte établissent un budget de 19,7 milliards FCFA. La ventilation publiée comporte également des omissions d'unités ; elle n'est donc pas injectée comme montant exact.",
+    verification_status: "APPROXIMATE",
+    verification_note: "Montant approximatif rapporté par la presse (environ 19,7 milliards FCFA) : le corps de l'article comporte une incohérence d'unité (« 19 764 660 milliards »). Ventilation masquée en attente d'une délibération primaire.",
+    session_notes: "Montant approximatif rapporté par la presse (environ 19,7 milliards FCFA) : le corps de l'article comporte une incohérence d'unité (« 19 764 660 milliards »). La ventilation fonctionnement/investissement n'est pas publiée faute de délibération primaire vérifiée.",
   },
 
   // Danané (Commune)

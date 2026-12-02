@@ -1,6 +1,7 @@
 import { supabase, isSupabaseConfigured } from './supabase';
 import { AdministrativeAccount, CAInvestmentOperation, ProcurementMatch } from '../types';
 import type { LocalBudget } from '../types/localBudget';
+import { getValidatedPublicBudgetNote } from '../data/localBudgetsReferential';
 import { amountPrecision } from '../utils/formatters';
 import { hydrateAdministrativeAccountFromRow, sortProcurementMatches } from '../utils/budgetDocumentDryRun';
 
@@ -15,6 +16,10 @@ export async function fetchPublishedLocalBudgets(): Promise<LocalBudget[]> {
     const totalAmount = row.total_amount != null ? Number(row.total_amount) : null;
     const operatingAmount = row.operating_amount != null ? Number(row.operating_amount) : null;
     const investmentAmount = row.investment_amount != null ? Number(row.investment_amount) : null;
+    const rawInternalNote = typeof row.notes === 'string' && row.notes.trim().length > 0 ? row.notes : undefined;
+    const validatedPublicNote = getValidatedPublicBudgetNote(
+      typeof row.public_note === 'string' ? { public_note: row.public_note } : undefined
+    );
     return {
       ...row,
       total_amount: totalAmount,
@@ -36,6 +41,8 @@ export async function fetchPublishedLocalBudgets(): Promise<LocalBudget[]> {
         amountPrecision(row, 'investment_amount') === 'EXACT'
           ? (investmentAmount / totalAmount) * 100
           : null,
+      public_note: validatedPublicNote ?? undefined,
+      internal_note: rawInternalNote,
       sources: [],
       primary_source_label: row.import_provenance?.source?.name || row.document_name,
       primary_source_url: row.import_provenance?.source?.url || row.document_url,

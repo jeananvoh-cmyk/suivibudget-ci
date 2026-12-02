@@ -2,6 +2,7 @@ import React from 'react';
 import { Institution } from '../types';
 import { 
   getLocalBudgetsForInstitution, 
+  getValidatedPublicBudgetNote,
   exportLocalBudgetsToCsv, 
   exportLocalBudgetsToJson 
 } from '../data/localBudgetsReferential';
@@ -19,7 +20,7 @@ import {
   FileText,
   Clock
 } from 'lucide-react';
-import { calculateExecutionRate } from '../utils/budgetCalculations';
+import { calculateExecutionRate, isClosingResultUnconfirmed } from '../utils/budgetCalculations';
 import { formatBudgetTypeLabel } from '../utils/budgetCycleEngine';
 
 interface LocalBudgetHistoryViewProps {
@@ -115,6 +116,7 @@ export const LocalBudgetHistoryView: React.FC<LocalBudgetHistoryViewProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {accounts.map(ca => {
               const totalRate = calculateExecutionRate(ca.total_realized, ca.total_planned, amountPrecision(ca, 'total_realized'), amountPrecision(ca, 'total_planned'));
+              const closingResultUnconfirmed = isClosingResultUnconfirmed(ca);
               return (
                 <div key={ca.id} className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-2xs space-y-3">
                   <div className="flex items-center justify-between">
@@ -145,12 +147,16 @@ export const LocalBudgetHistoryView: React.FC<LocalBudgetHistoryViewProps> = ({
                       <span>Investissement réalisé :</span>
                       <strong className="text-slate-900">{formatRecordAmount(ca, 'investment_realized')}</strong>
                     </div>
-                    {ca.surplus_or_deficit != null && (
-                      <div className="flex justify-between pt-1 border-t border-slate-200">
+                    {(ca.surplus_or_deficit != null || closingResultUnconfirmed) && (
+                      <div className="flex flex-wrap justify-between gap-2 pt-1 border-t border-slate-200">
                         <span>Solde de clôture :</span>
-                        <strong className={ca.surplus_or_deficit >= 0 ? "text-emerald-700" : "text-rose-700"}>
-                          {ca.surplus_or_deficit >= 0 ? '+' : ''}{formatRecordAmount(ca, 'surplus_or_deficit')}
-                        </strong>
+                        {closingResultUnconfirmed ? (
+                          <strong className="text-amber-800">Résultat de clôture à confirmer</strong>
+                        ) : (
+                          <strong className={ca.surplus_or_deficit! >= 0 ? "text-emerald-700" : "text-rose-700"}>
+                            {ca.surplus_or_deficit! >= 0 ? '+' : ''}{formatRecordAmount(ca, 'surplus_or_deficit')}
+                          </strong>
+                        )}
                       </div>
                     )}
                   </div>
@@ -222,6 +228,16 @@ export const LocalBudgetHistoryView: React.FC<LocalBudgetHistoryViewProps> = ({
                     <strong className="text-emerald-950">{formatRecordAmount(b, 'investment_amount')}{isExactAmount(b, 'investment_amount') && isExactAmount(b, 'total_amount') && b.investment_percentage != null ? ` (${b.investment_percentage.toFixed(1)} %)` : ''}</strong>
                   </div>
                 </div>
+
+                {(() => {
+                  const publicNote = getValidatedPublicBudgetNote(b);
+                  if (!publicNote) return null;
+                  return (
+                    <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-medium text-amber-950 leading-snug" role="note">
+                      {publicNote}
+                    </p>
+                  );
+                })()}
 
                 {/* Historique des révisions de tutelle */}
                 {b.revision_history && b.revision_history.length > 0 && (

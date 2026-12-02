@@ -34,6 +34,8 @@ import {
 } from '../types/localBudget';
 import {
   LOCAL_BUDGETS_REFERENTIAL,
+  getValidatedPublicBudgetNote,
+  mergePublishedLocalBudgets,
   setPublishedLocalBudgets,
   getLocalBudgetsForInstitution,
   getCurrentLocalBudget,
@@ -481,7 +483,7 @@ class DataStore {
           source_title: descriptiveTitle,
           source_url: current.primary_source_url || baselinePrimitive?.source_url,
           precision: current.amount_precision,
-          session_notes: current.session_notes || current.notes,
+          session_notes: getValidatedPublicBudgetNote(current) || baselinePrimitive?.session_notes || undefined,
           projects_count: current.projects_count,
           ...(baselinePrimitive?.corroborating_sources?.length ? { corroborating_sources: baselinePrimitive.corroborating_sources } : {}),
         } : (baselinePrimitive || inst.primitive_budget)
@@ -639,10 +641,11 @@ class DataStore {
   }
 
   public async refreshPublishedBudgets(): Promise<void> {
-    const remote=await fetchPublishedLocalBudgets();
+    const remote = await fetchPublishedLocalBudgets();
     setPublishedLocalBudgets(remote);
-    this.localBudgets=[...LOCAL_BUDGETS_REFERENTIAL.filter(local=>!remote.some(row=>row.institution_id===local.institution_id && row.fiscal_year===local.fiscal_year && row.budget_type===local.budget_type && row.version_number===local.version_number)),...remote];
-    this.enrichInstitutionsWithBudgets();this.notify();
+    this.localBudgets = mergePublishedLocalBudgets(remote);
+    this.enrichInstitutionsWithBudgets();
+    this.notify();
   }
 
   public validateLocalBudgets(): BudgetCoherenceIssue[] {

@@ -8,6 +8,9 @@ describe('Public amount precision', () => {
     expect(formatQualifiedFCFA(null,'UNKNOWN')).toBe('Montant à confirmer');
     expect(formatQualifiedFCFA(0,'UNKNOWN')).toBe('Montant à confirmer');
     expect(formatQualifiedFCFA(1000,'APPROXIMATE')).toBe('Environ 1 000 FCFA');
+    expect(formatQualifiedFCFA(19_700_000_000,'APPROXIMATE')).toBe('Environ 19,7 Milliards FCFA');
+    expect(formatQualifiedFCFA(1_760_000_000,'APPROXIMATE')).toBe('Environ 1,8 Milliard FCFA');
+    expect(formatQualifiedFCFA(2_000_000_000,'APPROXIMATE')).toBe('Environ 2 Milliards FCFA');
     expect(formatQualifiedFCFA(1000,'LOWER_BOUND')).toBe('Plus de 1 000 FCFA');
     expect(formatQualifiedFCFA(undefined,'EXACT')).toBe('Montant à confirmer');
   });

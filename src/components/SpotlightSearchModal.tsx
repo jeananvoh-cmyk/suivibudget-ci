@@ -6,7 +6,7 @@ import { GOVERNMENT_OFFICIALS, OfficialLeader } from '../data/governmentData';
 import { NATIONAL_INSTITUTIONS_DATA } from '../data/nationalBudgetData';
 import { OFFICIAL_PRIMITIVE_BUDGETS } from '../data/officialPrimitiveBudgets';
 import { LFI_LOCAL_GRANTS_2026 } from '../data/lfiLocalGrants2026';
-import { formatFCFA, formatAmountInWords, formatInstitutionDisplayName } from '../utils/formatters';
+import { formatFCFA, formatQualifiedFCFA, formatAmountInWords, formatInstitutionDisplayName } from '../utils/formatters';
 
 interface SpotlightSearchModalProps {
   isOpen: boolean;
@@ -229,7 +229,7 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
                             const bp = OFFICIAL_PRIMITIVE_BUDGETS[m.id];
                             const lfi = LFI_LOCAL_GRANTS_2026[m.id];
                             const budgetSummary = bp
-                              ? `BP rapporté : ${formatFCFA(bp.total_voted_fcfa)}`
+                              ? `BP rapporté : ${formatQualifiedFCFA(bp.total_voted_fcfa, bp.precision)}`
                               : 'BP : aucune source en ligne';
                             const lfiSummary = lfi?.status === 'VERIFIED_LFI' && lfi.total_cp_fcfa != null
                               ? `, Dotation Loi de finances 2026 : ${formatFCFA(lfi.total_cp_fcfa)}`
@@ -275,7 +275,7 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
                             const bp = OFFICIAL_PRIMITIVE_BUDGETS[r.id];
                             const lfi = LFI_LOCAL_GRANTS_2026[r.id];
                             const bpLabel = bp
-                              ? `BP rapporté : ${formatFCFA(bp.total_voted_fcfa)}`
+                              ? `BP rapporté : ${formatQualifiedFCFA(bp.total_voted_fcfa, bp.precision)}`
                               : 'BP : aucune source en ligne';
                             const lfiLabel = lfi?.status === 'VERIFIED_LFI' && lfi.total_cp_fcfa != null
                               ? `, Dotation Loi de finances 2026 : ${formatFCFA(lfi.total_cp_fcfa)}`

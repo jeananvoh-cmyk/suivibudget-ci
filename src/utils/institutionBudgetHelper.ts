@@ -2,6 +2,7 @@ import { Institution, PrimitiveBudgetInfo, BreakdownDocumentaryEvidence, StateGr
 import { DOCUMENT_CONTROLS } from '../data/officialPublicDocumentsCatalog';
 import { formatFCFA, formatAmountInWords } from './formatters';
 import { OFFICIAL_PRIMITIVE_BUDGETS } from '../data/officialPrimitiveBudgets';
+import { isInternalTechnicalNote } from '../data/localBudgetsReferential';
 import { NATIONAL_DIRECT_ALLOCATIONS_2026 } from '../data/nationalBudgetData';
 import { LFI_LOCAL_GRANTS_2026 } from '../data/lfiLocalGrants2026';
 import legalCP from '../../docs/references/2026/ministry-reconciliation/LFI_ARTICLES_14_15_LEGAL_VOTED_CP_35.json';
@@ -892,6 +893,7 @@ export interface BudgetPresentationAmount {
   precision: 'EXACT' | 'APPROXIMATE' | 'LOWER_BOUND' | 'UPPER_BOUND' | 'UNKNOWN';
   verification: 'VERIFIED_AMOUNT' | 'SECONDARY_SOURCE' | 'TO_VERIFY' | 'UNKNOWN';
   source: DocumentaryProvenance | null;
+  precision_warning?: string;
   corroborating_sources?: ReadonlyArray<{ title: string; url: string; note?: string }>;
 }
 
@@ -1238,6 +1240,16 @@ export function resolveInstitutionBudgetPresentation(institution: Partial<Instit
     const isBalancedExact = primitive.precision === 'EXACT' && Boolean(primitive.source_url) && arithmetic.isBalanced && arithmetic.status === 'RECONCILED';
     const verification = primitiveVerification(primitive, id, 2026);
     const isPrimaryDoc = verification === 'VERIFIED_AMOUNT';
+    const safeSessionNotes = primitive.session_notes && !isInternalTechnicalNote(primitive.session_notes)
+      ? primitive.session_notes
+      : undefined;
+    const noteText = `${safeSessionNotes ?? ''} ${primitive.verification_note ?? ''}`;
+    const hasUnitInconsistency = /(incohéren|unité)/i.test(noteText);
+    const precisionWarning = primitive.precision === 'APPROXIMATE'
+      ? hasUnitInconsistency
+        ? 'Montant approximatif rapporté par la presse : l’article comporte une incohérence d’unité dans le corps du texte. Ventilation masquée jusqu’à consultation d’une délibération officielle.'
+        : 'Montant approximatif rapporté par la presse (ordre de grandeur non certifié par délibération officielle).'
+      : undefined;
     result.reference = {
       amount_fcfa: primitive.total_voted_fcfa,
       label: isPrimaryDoc ? 'Budget primitif propre (BP) — délibération officielle' : verification === 'SECONDARY_SOURCE' ? 'Budget primitif propre (BP) rapporté' : 'Budget primitif déclaré — preuve à vérifier',
@@ -1245,11 +1257,12 @@ export function resolveInstitutionBudgetPresentation(institution: Partial<Instit
       verification,
       source: {
         document_title: primitive.source_title || primitive.source,
-        document_reference: primitive.document_reference ?? primitive.session_notes ?? 'Publication relative au BP 2026',
+        document_reference: primitive.document_reference ?? safeSessionNotes ?? 'Publication relative au BP 2026',
         source_url: primitive.source_url ?? null,
         pdf_page: isPrimaryDoc ? primitive.pdf_page! : null,
         sha256: isPrimaryDoc ? primitive.sha256! : null,
       },
+      ...(precisionWarning ? { precision_warning: precisionWarning } : {}),
       ...(primitive.corroborating_sources?.length ? { corroborating_sources: primitive.corroborating_sources } : {}),
     };
     result.notice = isPrimaryDoc
