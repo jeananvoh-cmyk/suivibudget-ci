@@ -190,17 +190,20 @@ describe('Public Indicators Reconciliation & Traceability', () => {
     expect(snapshot.sectorBreakdown2026.consolidatedTotalAmountFcfa).toBeNull();
 
     const indicatorsSpy = vi.spyOn(dataStore, 'getPublicIndicators').mockReturnValue(snapshot);
-    const heroHtml = renderToStaticMarkup(
-      <HeroSection
-        searchQuery=""
-        setSearchQuery={() => {}}
-        onExploreClick={() => {}}
-      />
-    );
-    expect(heroHtml).toContain('Non consolidé');
-    expect(heroHtml).toContain('1 opération(s) sans montant connu');
-    expect(heroHtml).not.toContain('0 FCFA');
-    indicatorsSpy.mockRestore();
+    try {
+      const heroHtml = renderToStaticMarkup(
+        <HeroSection
+          searchQuery=""
+          setSearchQuery={() => {}}
+          onExploreClick={() => {}}
+        />
+      );
+      expect(heroHtml).toContain('Non consolidé');
+      expect(heroHtml).toContain('1 projet(s) 2026 sans montant publié');
+      expect(heroHtml).not.toContain('0 FCFA');
+    } finally {
+      indicatorsSpy.mockRestore();
+    }
   });
 
   it('keeps a complete source subtotal visible when another 2026 source scope has unknown amounts', () => {
@@ -479,7 +482,8 @@ describe('Public Indicators Reconciliation & Traceability', () => {
           onNavigateTab={() => {}}
         />
       );
-      expect(heroHtml).toContain('classification automatisée');
+      expect(heroHtml).not.toContain('classification automatisée');
+      expect(heroHtml).toContain('Projets classés par secteur');
       expect(heroHtml).toContain('1 062,7 Milliards FCFA');
       expect(heroHtml).toContain('122,5 Milliards FCFA');
       expect(heroHtml).toContain('4 195,7 Mds FCFA');
@@ -489,7 +493,8 @@ describe('Public Indicators Reconciliation & Traceability', () => {
       expect(bannerHtml).toContain('201 communes + 31 conseils régionaux');
       expect(bannerHtml).toContain('47 ont annoncé leur budget 2026 en ligne');
       expect(bannerHtml).toContain('4 195,7 Mds FCFA');
-      expect(bannerHtml).toContain('classification automatisée');
+      expect(bannerHtml).not.toContain('classification automatisée');
+      expect(bannerHtml).toContain('Projets publics suivis');
       expect(bannerHtml).toContain('Objectif 2026 :');
       expect(bannerHtml).not.toContain('0 Constat');
 
@@ -497,7 +502,8 @@ describe('Public Indicators Reconciliation & Traceability', () => {
         <Footer activeTab="home" onNavigateTab={() => {}} />
       );
       expect(footerHtml).toContain('17 350,2 Mrds');
-      expect(footerHtml).toContain('Auto. CSV');
+      expect(footerHtml).toContain('projets publics (CSV)');
+      expect(footerHtml).not.toContain('Auto. CSV');
       expect(heroHtml).not.toContain('•');
       expect(bannerHtml).not.toContain('•');
       expect(footerHtml).not.toContain('•');
@@ -518,10 +524,10 @@ describe('Public Indicators Reconciliation & Traceability', () => {
           onNavigateTab={() => {}}
         />
       );
-      expect(homeHtml).toContain('classification automatisée');
+      expect(homeHtml).not.toContain('classification automatisée');
       expect(homeHtml).toContain('Administration &amp; Équipements Publics');
       expect(homeHtml).toContain('Énergie, Sécurité, Culture &amp; Environnement');
-      expect(homeHtml).toContain(`${(3274).toLocaleString('fr-FR')} issus de la Loi de finances 2026`);
+      expect(homeHtml).toContain(`${(3274).toLocaleString('fr-FR')} projets issus de la Loi de finances 2026`);
       expect(homeHtml).not.toContain('•');
 
       const breakdown2026 = computeSectorBreakdown(dataStore.getProjects(), { fiscalYear: 2026 });
@@ -545,7 +551,7 @@ describe('Public Indicators Reconciliation & Traceability', () => {
   );
 
   it(
-    'renders aligned indicators and automated-classification disclaimers on ObservatoryPage and AnnuaireIndexPage',
+    'renders aligned indicators without internal jargon on ObservatoryPage and AnnuaireIndexPage',
     () => {
       const obsHtml = renderToStaticMarkup(
         <ObservatoryPage
@@ -553,7 +559,7 @@ describe('Public Indicators Reconciliation & Traceability', () => {
           onSelectProjectById={() => {}}
         />
       );
-      expect(obsHtml).toContain('classification automatisée');
+      expect(obsHtml).not.toContain('classification automatisée');
       expect(obsHtml).toContain('1 enquête stratégique');
       expect(obsHtml).toContain('0 / ');
 
@@ -567,10 +573,10 @@ describe('Public Indicators Reconciliation & Traceability', () => {
           regulatorsCount={7}
         />
       );
-      expect(annuaireHtml).toContain('4 195,7 Milliards FCFA');
-      expect(annuaireHtml).toContain('224,7 Milliards FCFA');
+      expect(annuaireHtml).toContain('4 195,7 milliards FCFA');
+      expect(annuaireHtml).toContain('224,7 milliards FCFA');
       expect(annuaireHtml).toContain('1 062,7 Milliards FCFA');
-      expect(annuaireHtml).toContain('non consolidé publiquement');
+      expect(annuaireHtml).toContain('122,5 Milliards FCFA');
     },
     45000
   );
@@ -613,8 +619,8 @@ describe('Public Indicators Reconciliation & Traceability', () => {
     const indexHtml = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
     const llmsTxt = readFileSync(join(process.cwd(), 'public/llms.txt'), 'utf8');
     expect(indexHtml).toContain('3 279');
-    expect(indexHtml).toContain('4 195,7 Mds FCFA');
-    expect(indexHtml).toContain('classification automatisée');
+    expect(indexHtml).toContain('17 350,2 milliards FCFA');
+    expect(indexHtml).not.toContain('classification automatisée');
     expect(llmsTxt).toContain('3 279');
     expect(llmsTxt).toContain('17 350,2 Milliards FCFA');
     expect(llmsTxt).toContain('4 195,7 Milliards FCFA');

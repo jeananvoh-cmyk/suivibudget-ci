@@ -458,7 +458,7 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
           </div>
           <div className="flex items-center gap-1">
             <CornerDownLeft className="w-3 h-3" />
-            <span>SuiviBudget CI Moteur Unifié</span>
+            <span>Recherche SuiviBudget CI</span>
           </div>
         </div>
 

@@ -201,7 +201,7 @@ export const CommuneComparatorModal: React.FC<CommuneComparatorModalProps> = ({
                   ) : (
                     <>
                       <div className="text-sm font-semibold text-slate-600">
-                        Non documenté — Aucune ligne LFI nominative identifiée dans le bloc des concours aux collectivités (pp. 200–207). Cela ne signifie pas zéro ressource publique.
+                        Non documenté — Aucune ligne dédiée dans la Loi de finances 2026 (cela ne signifie pas zéro ressource publique).
                       </div>
                       {presentationA.lfi_grant?.source?.source_url && Number.isInteger(Number(presentationA.lfi_grant.source.pdf_page)) && (
                         <a
@@ -241,7 +241,7 @@ export const CommuneComparatorModal: React.FC<CommuneComparatorModalProps> = ({
 
               {/* Opérations liées */}
               <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs text-slate-500 font-medium">{projectsA} opérations répertoriées (auto.)</span>
+                <span className="text-xs text-slate-500 font-medium">{projectsA} projets recensés</span>
                 <button
                   onClick={() => {
                     onClose();
@@ -294,7 +294,7 @@ export const CommuneComparatorModal: React.FC<CommuneComparatorModalProps> = ({
                   ) : (
                     <>
                       <div className="text-sm font-semibold text-slate-600">
-                        Non documenté — Aucune ligne LFI nominative identifiée dans le bloc des concours aux collectivités (pp. 200–207). Cela ne signifie pas zéro ressource publique.
+                        Non documenté — Aucune ligne dédiée dans la Loi de finances 2026 (cela ne signifie pas zéro ressource publique).
                       </div>
                       {presentationB.lfi_grant?.source?.source_url && Number.isInteger(Number(presentationB.lfi_grant.source.pdf_page)) && (
                         <a
@@ -334,7 +334,7 @@ export const CommuneComparatorModal: React.FC<CommuneComparatorModalProps> = ({
 
               {/* Opérations liées */}
               <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs text-slate-500 font-medium">{projectsB} opérations répertoriées (auto.)</span>
+                <span className="text-xs text-slate-500 font-medium">{projectsB} projets recensés</span>
                 <button
                   onClick={() => {
                     onClose();

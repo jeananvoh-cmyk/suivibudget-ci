@@ -185,7 +185,7 @@ export const LocalBudgetHistoryView: React.FC<LocalBudgetHistoryViewProps> = ({
         ) : (
           <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-500 flex items-center gap-2">
             <Info className="w-4 h-4 text-slate-400 flex-shrink-0" />
-            <span>Aucun compte administratif antérieur archivé dans le référentiel {getEntityScopeLabel(institution.type)}.</span>
+            <span>Aucun compte administratif publié pour le moment {getEntityScopeLabel(institution.type)}.</span>
           </div>
         )}
       </div>

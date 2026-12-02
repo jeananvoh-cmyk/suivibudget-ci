@@ -10,12 +10,12 @@ const PropsNote = ({ institutionId }: { institutionId: string }) => {
     <section className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4 space-y-1.5"
       aria-label="Fondement légal des crédits votés en 2026">
       <h4 className="text-xs font-black uppercase tracking-wider text-slate-900">
-        Base légale des crédits votés — LFI 2026, article {record.legal_article}
+        Budget voté dans la Loi de finances 2026 (article {record.legal_article})
       </h4>
       <p className="text-xs text-slate-700">
         {isShared
-          ? 'Ce portefeuille délégué partage la section 229 votée au profit de l’Agriculture : aucun deuxième crédit autonome n’est établi.'
-          : `CP initial voté pour la section budgétaire ${record.section_code} :`}
+          ? 'Ce ministère délégué partage la section 229 avec le ministère de l’Agriculture (budget compté une seule fois).'
+          : `Crédits votés pour la section ${record.section_code} :`}
       </p>
       {!isShared && (
         <>
@@ -25,13 +25,10 @@ const PropsNote = ({ institutionId }: { institutionId: string }) => {
       )}
       <a href={`${legalCP.source_pdf_url}#page=${record.official_lfi_pdf_page}`}
         target="_blank" rel="noopener noreferrer" className="underline text-xs text-brand-blue">
-        Loi de finances 2026 — article {record.legal_article}, PDF p. {record.official_lfi_pdf_page}
+        Loi de finances 2026 (article {record.legal_article}, p. {record.official_lfi_pdf_page})
       </a>
       <p className="text-[11px] text-slate-600">
-        Le vote légal concerne la section dans le périmètre initial de la LFI.
-        Il ne prouve pas automatiquement le transfert ou le partage de ce crédit
-        entre les portefeuilles du Gouvernement remanié en janvier 2026.
-        Ne pas additionner à un total qui comprend déjà les mêmes crédits.
+        Ce montant correspond au budget voté en décembre 2025, avant le remaniement gouvernemental de janvier 2026.
       </p>
     </section>
   );

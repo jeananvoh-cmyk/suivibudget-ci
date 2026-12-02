@@ -209,23 +209,23 @@ export const ProjectAccountabilityPassport: React.FC<ProjectAccountabilityPasspo
     switch (effective) {
       case 'OFFICIAL_PRIMARY_SOURCE':
       case 'OFFICIAL_SOURCE':
-        return 'Source officielle primaire vérifiée';
+        return 'Document officiel vérifié';
       case 'OFFICIAL_SECONDARY_SOURCE':
-        return 'Source secondaire (presse / portail — à corroborer par pièce primaire)';
+        return 'Source presse (document officiel attendu)';
       case 'AUTOMATED_EXTRACTION':
-        return 'Extraction automatisée du catalogue (correspondance documentaire à vérifier)';
+        return 'Issu de la Loi de finances 2026';
       case 'SUIVIBUDGET_CALCULATION':
-        return 'Calcul / rapprochement SuiviBudget';
+        return 'Calcul SuiviBudget';
       case 'CITIZEN_OBSERVATION':
-        return 'Observation citoyenne';
+        return 'Constat citoyen';
       case 'INSTITUTION_RESPONSE':
-        return 'Réponse institutionnelle (ne vaut pas certification financière)';
+        return 'Réponse de l’institution';
       case 'DECLARED_ADMIN':
       case 'UNVERIFIED_INPUT':
-        return 'Information déclarative non corroborée';
+        return 'Information déclarée (à confirmer)';
       case 'UNKNOWN':
       default:
-        return 'Provenance documentaire non reliée';
+        return 'Source non encore renseignée';
     }
   };
 
@@ -244,13 +244,13 @@ export const ProjectAccountabilityPassport: React.FC<ProjectAccountabilityPasspo
           <div className="rounded-xl bg-slate-50 p-3"><dt className="text-xs font-bold text-slate-500">Situation financière</dt><dd>{showFact(passport.facts.financial_status)}</dd><dd className="text-sm">{showFact(passport.facts.executed_amount)}</dd></div>
           <div className="rounded-xl bg-sky-50 p-3"><dt className="text-xs font-bold text-slate-500">Réalisation physique</dt><dd>{showFact(passport.facts.physical_status)}</dd></div>
         </dl>
-        <p className="text-xs text-slate-600">Un marché attribué ou une dépense ne prouve pas l’achèvement du chantier. L’absence de donnée ne prouve pas l’absence de réalisation.</p>
+        <p className="text-xs text-slate-600">Un budget voté ou un marché attribué ne prouve pas que les travaux sont terminés. L’absence de photo ne signifie pas que le projet n’avance pas.</p>
         <p className="text-sm"><strong>Preuve terrain :</strong> {showFact(passport.facts.citizen_evidence_status)}</p>
-        <p className="text-sm"><strong>Réponse institutionnelle :</strong> {showFact(passport.facts.institution_response_status)}. Elle ne constitue pas une validation indépendante.</p>
+        <p className="text-sm"><strong>Réponse de l’institution :</strong> {showFact(passport.facts.institution_response_status)}.</p>
       </div>
 
       <details className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
-        <summary className="cursor-pointer font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600">Explorer le rapprochement — confiance {showFact(passport.facts.matching_confidence).toLowerCase()}</summary>
+        <summary className="cursor-pointer font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600">Comment ce projet a été relié aux documents ({showFact(passport.facts.matching_confidence).toLowerCase()})</summary>
         <div className="mt-4 space-y-3 text-sm break-words">
           <p>{passport.matchResult?.matchingReason}</p>
           <p><strong>Méthode :</strong> {showFact(passport.facts.matching_method)}</p>
@@ -514,12 +514,12 @@ export const ProjectAccountabilityPassport: React.FC<ProjectAccountabilityPasspo
       <footer className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1.5">
         <div className="font-bold text-slate-800 flex items-center gap-1.5">
           <Scale className="w-4 h-4 text-emerald-600" />
-          <span>Charte de Déontologie & Rapprochement SuiviBudget</span>
+          <span>Comment nous vérifions les informations</span>
         </div>
         <p className="leading-relaxed">
-          Le Passeport de Redevabilité rapproche les documents officiels publiés (Lois de Finances, avis DGMP, Comptes Administratifs) et les observations de riverains vérifiées.
+          Cette fiche rassemble les documents officiels disponibles (Loi de finances, marchés publics, comptes administratifs) et les constats citoyens publiés.
           <strong className="text-slate-800 ml-1">
-            Une dépense budgétaire inscrite ne constitue jamais la preuve de son achèvement physique sur le terrain.
+            Un budget voté est une prévision, distincte de l’avancement réel sur le terrain.
           </strong>
         </p>
       </footer>

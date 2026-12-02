@@ -33,9 +33,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <div className="bg-white border-b border-slate-200/80 pt-12 pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto text-center">
         
-        {/* Institutional Eyebrow Tag (Clean without blue dot) */}
+        {/* Institutional Eyebrow Tag */}
         <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold tracking-wide mb-6 border border-slate-200 shadow-2xs">
-          <span>Observatoire Citoyen & Plateforme de Transparence Budgétaire en Côte d'Ivoire</span>
+          <span>Budgets publics & projets en Côte d’Ivoire</span>
         </div>
 
         {/* Big Heading (Fluid & impactful continuation) */}
@@ -68,22 +68,33 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
 
-        {/* Note de transparence — niveau 3 */}
-        <p className="mt-3 text-xs sm:text-sm text-slate-500 max-w-2xl mx-auto leading-relaxed">
-          Montants votés dans la Loi de finances 2026, qui prévoit {LFI_2026_OFFICIAL_MACRO.investmentsMilliardsLabel} d’investissements de l’État. Projets classés automatiquement par secteur (classification automatisée, non certifiée).
-          {(investments.localPortalBouakePhysical2026Count > 0 || investments.multiYearPre2026Count > 0) && (
-            <>
-              {' '}Ne sont pas comptés dans ces deux montants :
-              {investments.localPortalBouakePhysical2026Count > 0 && ` ${investments.localPortalBouakePhysical2026Count} projets de Bouaké (${hasCompleteBouake2026Amounts ? formatCompactFCFA(investments.localPortalBouakePhysical2026AmountFcfa) : 'montant non consolidé'})`}
-              {investments.localPortalBouakePhysical2026Count > 0 && investments.multiYearPre2026Count > 0 && ' et'}
-              {investments.multiYearPre2026Count > 0 && ` ${investments.multiYearPre2026Count} marché lancé en 2021 (${hasCompletePre2026Amounts ? formatCompactFCFA(investments.multiYearPre2026AmountFcfa) : 'montant non consolidé'})`}
-              .
-            </>
+        {/* Note courte — niveau 1 + détail dépliable niveau 3 */}
+        <div className="mt-3 text-xs sm:text-sm text-slate-500 max-w-2xl mx-auto leading-relaxed">
+          <p>
+            Montants issus de la Loi de finances 2026 ({LFI_2026_OFFICIAL_MACRO.investmentsMilliardsLabel} d’investissements votés par l’État).
+          </p>
+          {(investments.localPortalBouakePhysical2026Count > 0 || investments.multiYearPre2026Count > 0 || investments.unknownAmount2026ProjectsCount > 0) && (
+            <details className="mt-1.5 inline-block text-xs text-slate-500">
+              <summary className="cursor-pointer font-semibold text-slate-600 hover:text-brand-blue">
+                Voir le détail du périmètre
+              </summary>
+              <p className="mt-1.5 text-left rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
+                Projets classés par secteur à partir des documents budgétaires.
+                {(investments.localPortalBouakePhysical2026Count > 0 || investments.multiYearPre2026Count > 0) && (
+                  <>
+                    {' '}Hors ces deux montants :
+                    {investments.localPortalBouakePhysical2026Count > 0 && ` ${investments.localPortalBouakePhysical2026Count} projets municipaux de Bouaké (${hasCompleteBouake2026Amounts ? formatCompactFCFA(investments.localPortalBouakePhysical2026AmountFcfa) : 'montant non consolidé'})`}
+                    {investments.localPortalBouakePhysical2026Count > 0 && investments.multiYearPre2026Count > 0 && ' et'}
+                    {investments.multiYearPre2026Count > 0 && ` ${investments.multiYearPre2026Count} chantier pluriannuel lancé en 2021 (${hasCompletePre2026Amounts ? formatCompactFCFA(investments.multiYearPre2026AmountFcfa) : 'montant non consolidé'})`}
+                    .
+                  </>
+                )}
+                {investments.unknownAmount2026ProjectsCount > 0 && ` ${investments.unknownAmount2026ProjectsCount} projet(s) 2026 sans montant publié.`}
+                {!hasCompletePre2026Amounts && investments.multiYearPre2026Count > 0 && ` ${investments.unknownAmountPre2026ProjectsCount} projet(s) antérieur(s) sans montant publié.`}
+              </p>
+            </details>
           )}
-          {investments.unknownAmount2026ProjectsCount > 0 && ` Montants 2026 non consolidés : ${investments.unknownAmount2026ProjectsCount} opération(s) sans montant connu.`}
-          {!hasCompletePre2026Amounts && investments.multiYearPre2026Count > 0 && ` Montants antérieurs non consolidés : ${investments.unknownAmountPre2026ProjectsCount} opération(s) sans montant connu.`}
-          {' '}Participez au contrôle citoyen avec vos constats de terrain.
-        </p>
+        </div>
 
         {/* Dual Audience Quick Action Links */}
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">

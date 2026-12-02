@@ -6,6 +6,7 @@ import { StatImpactBanner } from '../components/StatImpactBanner';
 import { ProjectCard } from '../components/ProjectCard';
 import { dataStore, isTangiblePhysicalProject } from '../services/dataStore';
 import { LFI_2026_OFFICIAL_MACRO, computeSectorBreakdown, PublicSectorId } from '../utils/publicIndicators';
+import { formatCategoryLabel } from '../data/categories';
 import { formatFCFA, formatCompactFCFA, formatAmountInWords } from '../utils/formatters';
 import {
   ArrowRight,
@@ -232,7 +233,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             4 Outils au Service de la Transparence Publique
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 mt-2 font-medium">
-            Des technologies citoyennes ouvertes pour auditer, participer et renforcer la confiance républicaine.
+            Des outils simples pour comprendre les budgets publics et suivre les projets près de chez vous.
           </p>
         </div>
 
@@ -273,7 +274,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Budget Ouvert 2026
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                Retrouvez les {publicIndicators.investments.physical2026Count.toLocaleString('fr-FR')} projets publics suivis en 2026 ({lfi2026Count.toLocaleString('fr-FR')} issus de la Loi de finances 2026 : {hasCompleteState2026Amounts ? formatCompactFCFA(publicIndicators.investments.statePhysical2026AmountFcfa) : 'montant non consolidé'} pour l’État et {hasCompleteLocalCsv2026Amounts ? formatCompactFCFA(publicIndicators.investments.localCsvPhysical2026AmountFcfa) : 'montant non consolidé'} pour les communes et régions{publicIndicators.investments.localPortalBouakePhysical2026Count > 0 ? `, plus ${publicIndicators.investments.localPortalBouakePhysical2026Count} projets municipaux de Bouaké pour ${hasCompleteBouake2026Amounts ? formatCompactFCFA(publicIndicators.investments.localPortalBouakePhysical2026AmountFcfa) : 'montant non consolidé'}` : ''}). Classement par secteur automatique (classification automatisée).
+                Consultez les {publicIndicators.investments.physical2026Count.toLocaleString('fr-FR')} projets publics prévus en 2026 : montant, commune, ministère et source officielle.
               </p>
             </div>
             <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-brand-blue">
@@ -338,8 +339,19 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Où vont les investissements publics en 2026 ?
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">
-                Répartition par secteur des {sectorBreakdown2026.totalProjects.toLocaleString('fr-FR')} projets publics suivis en 2026 : {lfi2026Count.toLocaleString('fr-FR')} issus de la Loi de finances 2026 ({hasCompleteLfi2026Amounts ? formatCompactFCFA(lfi2026AmountFcfa) : 'montant non consolidé'}, sous-ensemble des {LFI_2026_OFFICIAL_MACRO.investmentsMilliardsLabel} d’investissements votés){publicIndicators.investments.localPortalBouakePhysical2026Count > 0 ? ` et ${publicIndicators.investments.localPortalBouakePhysical2026Count} projets municipaux de Bouaké (${hasCompleteBouake2026Amounts ? formatCompactFCFA(publicIndicators.investments.localPortalBouakePhysical2026AmountFcfa) : 'montant non consolidé'}, hors Loi de finances)` : ''}, soit {hasCompleteSectorTotals ? `${formatCompactFCFA(sectorBreakdown2026.consolidatedTotalAmountFcfa!)} au total` : `total non consolidé (${sectorBreakdown2026.unknownAmountProjectsCount} opération(s) sans montant connu)`}{sectorBreakdown2026.excludedOtherYearsCount > 0 ? `, hors ${sectorBreakdown2026.excludedOtherYearsCount} chantier lancé en 2021 (${hasCompletePre2026Amounts ? formatCompactFCFA(sectorBreakdown2026.excludedOtherYearsAmountFcfa) : 'montant non consolidé'})` : ''}. Classement par secteur automatique (classification automatisée). {sectorBreakdown2026.isPartialSum ? 'Les montants et pourcentages incomplets ne sont pas affichés.' : sectorBreakdown2026.methodologyNotice}
+                Répartition par secteur des {sectorBreakdown2026.totalProjects.toLocaleString('fr-FR')} projets publics prévus en 2026
+                {hasCompleteSectorTotals
+                  ? ` (${formatCompactFCFA(sectorBreakdown2026.consolidatedTotalAmountFcfa!)} recensés).`
+                  : ` (${sectorBreakdown2026.unknownAmountProjectsCount} projet(s) sans montant publié).`}
               </p>
+              <details className="mt-1 text-xs text-slate-500">
+                <summary className="cursor-pointer font-semibold text-slate-600 hover:text-brand-blue">
+                  Voir le détail des montants comptés
+                </summary>
+                <p className="mt-1 text-xs text-slate-600">
+                  {lfi2026Count.toLocaleString('fr-FR')} projets issus de la Loi de finances 2026 ({hasCompleteLfi2026Amounts ? formatCompactFCFA(lfi2026AmountFcfa) : 'montant non consolidé'}, sur {LFI_2026_OFFICIAL_MACRO.investmentsMilliardsLabel} d’investissements votés){publicIndicators.investments.localPortalBouakePhysical2026Count > 0 ? ` et ${publicIndicators.investments.localPortalBouakePhysical2026Count} projets municipaux de Bouaké (${hasCompleteBouake2026Amounts ? formatCompactFCFA(publicIndicators.investments.localPortalBouakePhysical2026AmountFcfa) : 'montant non consolidé'})` : ''}{sectorBreakdown2026.excludedOtherYearsCount > 0 ? `, hors ${sectorBreakdown2026.excludedOtherYearsCount} chantier pluriannuel lancé en 2021 (${hasCompletePre2026Amounts ? formatCompactFCFA(sectorBreakdown2026.excludedOtherYearsAmountFcfa) : 'montant non consolidé'})` : ''}.
+                </p>
+              </details>
             </div>
             <button
               onClick={() => onNavigateTab('projects')}
@@ -472,7 +484,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="px-3 py-1 bg-brand-blue text-white font-black text-xs uppercase tracking-wider rounded-lg shadow-2xs">
-                      {heroFeatured.category}
+                      {formatCategoryLabel(heroFeatured.category)}
                     </span>
                     <span className="px-2.5 py-1 bg-amber-50 text-amber-900 border border-amber-200 font-black text-xs uppercase tracking-wider rounded-lg">
                       Projet Majeur d'État
@@ -537,7 +549,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {/* Header Tag + Ministry */}
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span className="font-black text-[11px] uppercase tracking-wider text-brand-blue bg-blue-50 px-2 py-0.5 rounded">
-                    {article.category}
+                    {formatCategoryLabel(article.category)}
                   </span>
                   <span className="text-xs text-slate-500 font-medium truncate max-w-[200px]" title={article.ministry_name || article.commune_name}>
                     {article.ministry_name || article.commune_name}
@@ -708,7 +720,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
                 <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-purple-100 text-purple-800">
-                  {readingArticle.category}
+                  {formatCategoryLabel(readingArticle.category)}
                 </span>
                 <span className="text-xs text-slate-400">{readingArticle.published_at}</span>
               </div>
