@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "name": "MINISTÈRE DES MINES, DU PÉTROLE ET DE L'ÉNERGIE",
+  "institution_id": "gov-008",
+  "fiscal_year": 2026,
+  "reference": {
+    "amount_fcfa": 706060209015,
+    "label": "CP votés — section 348 (LFI initiale)",
+    "precision": "EXACT",
+    "verification": "VERIFIED_AMOUNT",
+    "source": {
+      "document_title": "Loi de Finances n° 2025-987 du 19 décembre 2025 portant budget de l'État pour l'année 2026",
+      "document_reference": "Article 15, section 348",
+      "source_url": "https://www.dgbf.ci/wp-content/uploads/2025/12/Loi-de-Finances-2026.pdf",
+      "pdf_page": 18,
+      "sha256": "f06035b6af6f15f1777b3e843198df2763f72fe9b15a04de1a16c4553a507d76"
+    }
+  },
+  "supplements": [],
+  "section_code": "348",
+  "program_code": null,
+  "aggregation": "UNIQUE_SECTION",
+  "notice": "Le vote porte sur la section historique de la LFI ; l’affectation au portefeuille remanié n’est pas établie. L’Annexe 4 décrit les programmes et actions, sans prouver un transfert de crédits.",
+  "functioning_fcfa": null,
+  "investment_fcfa": null,
+  "functioning_pct": null,
+  "investment_pct": null
+}

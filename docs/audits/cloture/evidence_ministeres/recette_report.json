@@ -1,0 +1,136 @@
+{
+  "timestamp": "2026-11-29T21:03:02.387Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "localHttpErrors": [],
+  "externalHttpErrors": [],
+  "r2_counts_and_checks": {
+    "initialCount": 35,
+    "womenCount": 6,
+    "menCount": 29,
+    "searchMinesCount": 1,
+    "uniqueH3": 35,
+    "totalH3": 35,
+    "desktopOverflow": {
+      "scrollWidth": 1366,
+      "clientWidth": 1366
+    },
+    "gov007": {
+      "cardHasHistorical": false,
+      "modalHasHistorical": true,
+      "hasZeroFcfa": false
+    },
+    "gov024": {
+      "cardHasHistorical": false,
+      "modalHasHistorical": true,
+      "hasZeroFcfa": false
+    },
+    "gov035": {
+      "cardHasHistorical": false,
+      "modalHasHistorical": false,
+      "hasZeroFcfa": false
+    },
+    "gov009": {
+      "cardHasHistorical": false,
+      "modalHasHistorical": false,
+      "hasZeroFcfa": false
+    },
+    "gov002": {
+      "cardHasHistorical": false,
+      "modalHasHistorical": false,
+      "hasZeroFcfa": false
+    },
+    "gov001": {
+      "cardHasHistorical": false,
+      "modalHasHistorical": false,
+      "hasZeroFcfa": false
+    }
+  },
+  "r3_counts_and_checks": {
+    "totalInstCount": 14,
+    "hasPresidenceHero": true,
+    "instOtherCount": 13,
+    "headerBadgeText": "Institutions de la République 13",
+    "desktopOverflow": {
+      "scrollWidth": 1366,
+      "clientWidth": 1366
+    },
+    "filterCounts": {
+      "parlementCount": 2,
+      "constCount": 1,
+      "controleCount": 4
+    },
+    "assnatRows": 8
+  },
+  "r4_counts_and_checks": {
+    "regInitialCount": 7,
+    "desktopOverflow": {
+      "scrollWidth": 1366,
+      "clientWidth": 1366
+    },
+    "filterCounts": {
+      "mediaTelecomCount": 2,
+      "energyHealthCount": 3,
+      "searchArtciCount": 1,
+      "searchAnareCount": 1
+    }
+  },
+  "r5_spotlight": {
+    "queries": {
+      "Mines": {
+        "hasNoResultsMsg": false,
+        "snippet": "ESC\nGOUVERNEMENT & MINISTÈRES (1)\nM. MAMADOU SANGAFOWA COULIBALY\nMinistre des Mines, du Pétrole et de l'Énergie\nCHANTIERS & PROJETS BUDGÉTAIRES (5)\nProjet de construction de la centrale solaire de Boundiali Phase 2\nMinistère des Mines, du Pétrole et de l'Energie :\n18 694 774 500 FCFA\n(18,69 Milliards)\nProjet Dorsale Abidjan 400 KV Liaison PK 24 - Bingerville\nMinistère des Mines, du Pétrole et de l'Energie :\n34 990 845 661 FCFA\n(34,99 Milliards)\nProjet Dorsale 400 KV EST Liaison Anyama-Ferké et Extension des postes sources\nMinistère des Mines, du Pétrole et de l'Energie :\n60 558 899 899 FCFA\n(60,56 Milliards)\nProgramme d'Electrification Pour Tous (PEPT)\nMinistère des Mines, du Pétrole et de l"
+      },
+      "CESEC": {
+        "hasNoResultsMsg": false,
+        "snippet": "ESC\nGRANDES INSTITUTIONS (1)\nLe Conseil Économique, Social, Environnemental et Culturel (CESEC)\nRI : M. ASSA Kouamé Alvor, Avenue Jean-Paul II, Boulevard Clozel, Abidjan Plateau\n↑↓\nNaviguer\n↵\nOuvrir\nSuiviBudget CI Moteur Unifié"
+      },
+      "Aka Aouélé": {
+        "hasNoResultsMsg": false,
+        "snippet": "ESC\nCONSEILS RÉGIONAUX & DISTRICTS (1)\nConseil Régional du Sud Comoé\nChef-lieu : Sud-Comoé (Chef-lieu) — BP : aucune source en ligne, Dotation Loi de finances 2026 : 2 844 164 461 FCFA\nCHANTIERS & PROJETS BUDGÉTAIRES (2)\nRéhabilitation des bâtiments C, D, F et G et deux bâtiments administratifs dans 02 collèges de la région (Grand-Bassam et Krindjabo) et Extension du bâtiment administratif du lycée moderne AKA Aouélé d'Aboisso\nConseil Régional du Sud Comoé :\n20 000 000 FCFA\n(20 Millions)\nConstruction d'un bâtiment évolutif de 4 salles de classes + deux (02) bureaux et une toilette au collège moderne AKA AOUELE DE MAFERE\nConseil Régional du Sud Comoé :\n25 000 000 FCFA\n(25 Millions)\n↑↓\nNavigue"
+      },
+      "ARTCI": {
+        "hasNoResultsMsg": true,
+        "snippet": "ESC\nAucun résultat trouvé pour « ARTCI »\n\nVérifiez l'orthographe ou essayez un mot-clé plus général (ex: \"Abidjan\", \"Éducation\", \"Mairie\").\n\n↑↓\nNaviguer\n↵\nOuvrir\nSuiviBudget CI Moteur Unifié"
+      },
+      "ANARE-CI": {
+        "hasNoResultsMsg": true,
+        "snippet": "ESC\nAucun résultat trouvé pour « ANARE-CI »\n\nVérifiez l'orthographe ou essayez un mot-clé plus général (ex: \"Abidjan\", \"Éducation\", \"Mairie\").\n\n↑↓\nNaviguer\n↵\nOuvrir\nSuiviBudget CI Moteur Unifié"
+      }
+    },
+    "navigationOnMinistryClick": {
+      "url": "http://localhost:4179/institutions/regulateurs",
+      "visibleH1": "Autorités & Organes de Régulation",
+      "activeSubNav": "Régulateurs\n7"
+    },
+    "navigationOnInstitutionClick": {
+      "url": "http://localhost:4179/institutions/regulateurs",
+      "visibleH1": "Autorités & Organes de Régulation",
+      "activeSubNav": "Régulateurs\n7"
+    }
+  },
+  "r5_mobile": {
+    "ministeres": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false
+    },
+    "grandes_institutions": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false
+    },
+    "regulateurs": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false
+    },
+    "mmpeModal": {
+      "docScrollWidth": 390,
+      "docClientWidth": 390,
+      "modalScrollWidth": 372,
+      "modalClientWidth": 372,
+      "modalOverflow": false
+    }
+  }
+}

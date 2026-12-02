@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Autorité de Régulation des Télécommunications/TIC de Côte d'Ivoire (ARTCI)",
+  "institution_id": "aai-artci",
+  "fiscal_year": 2026,
+  "reference": {
+    "amount_fcfa": null,
+    "label": "Budget global de l’autorité",
+    "precision": "UNKNOWN",
+    "verification": "UNKNOWN",
+    "source": null
+  },
+  "supplements": [],
+  "section_code": null,
+  "program_code": null,
+  "aggregation": "SEPARATE_SCOPE",
+  "notice": "Budget global non documenté sur source primaire (budget approuvé / rapport financier officiel requis). Une subvention de l’État ou une recette affectée ne représente pas à elle seule le budget global.",
+  "functioning_fcfa": null,
+  "investment_fcfa": null,
+  "functioning_pct": null,
+  "investment_pct": null
+}
