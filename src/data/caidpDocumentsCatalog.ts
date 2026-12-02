@@ -630,7 +630,7 @@ export const ALL_LEGAL_DOCUMENTS: LegalDocItem[] = [
     isPriorityForCivic: true,
     applicableTypes: ['AUTORITE_REGULATION'],
     specificEntityKey: 'ARTCI',
-    officialPortalUrl: 'https://www.artci.ci',
+    officialPortalUrl: 'https://artci.ci',
   },
   {
     id: 'artci_observatoire_marche_telecom_mobile_money',
@@ -643,7 +643,7 @@ export const ALL_LEGAL_DOCUMENTS: LegalDocItem[] = [
     isPriorityForCivic: false,
     applicableTypes: ['AUTORITE_REGULATION'],
     specificEntityKey: 'ARTCI',
-    officialPortalUrl: 'https://www.artci.ci',
+    officialPortalUrl: 'https://artci.ci',
   },
   {
     id: 'haca_rapport_pluralisme_medias',
