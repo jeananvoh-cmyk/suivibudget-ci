@@ -18,11 +18,15 @@ interface InstitutionsPageProps {
   setSearchQuery?: (q: string) => void;
   onNavigateToProjects: (filter: string) => void;
   initialView?: AnnuaireView;
+  onSectionChange?: (view: AnnuaireView) => void;
 }
 
 export const InstitutionsPage: React.FC<InstitutionsPageProps> = ({
+  searchQuery,
+  setSearchQuery,
   onNavigateToProjects,
   initialView,
+  onSectionChange,
 }) => {
   // Read initial view from path or query params
   const getInitialViewFromUrl = (): AnnuaireView => {
@@ -69,6 +73,8 @@ export const InstitutionsPage: React.FC<InstitutionsPageProps> = ({
 
   const handleNavigateToSection = (view: AnnuaireView) => {
     setCurrentView(view);
+    setSearchQuery?.('');
+    onSectionChange?.(view);
     let targetPath = '/institutions';
     if (view === 'MINISTRIES') targetPath = '/institutions/ministeres';
     else if (view === 'INSTITUTIONS') targetPath = '/institutions/grandes-institutions';
@@ -148,6 +154,7 @@ export const InstitutionsPage: React.FC<InstitutionsPageProps> = ({
             institutions={institutions}
             allProjects={allProjects}
             onNavigateToProjects={onNavigateToProjects}
+            initialSearchQuery={searchQuery}
           />
         )}
 
@@ -158,6 +165,7 @@ export const InstitutionsPage: React.FC<InstitutionsPageProps> = ({
             institutions={institutions}
             allProjects={allProjects}
             onNavigateToProjects={onNavigateToProjects}
+            initialSearchQuery={searchQuery}
           />
         )}
 
@@ -168,6 +176,7 @@ export const InstitutionsPage: React.FC<InstitutionsPageProps> = ({
             institutions={institutions}
             allProjects={allProjects}
             onNavigateToProjects={onNavigateToProjects}
+            initialSearchQuery={searchQuery}
           />
         )}
 
@@ -178,6 +187,7 @@ export const InstitutionsPage: React.FC<InstitutionsPageProps> = ({
             institutions={institutions}
             allProjects={allProjects}
             onNavigateToProjects={onNavigateToProjects}
+            initialSearchQuery={searchQuery}
           />
         )}
 
@@ -188,6 +198,7 @@ export const InstitutionsPage: React.FC<InstitutionsPageProps> = ({
             institutions={institutions}
             allProjects={allProjects}
             onNavigateToProjects={onNavigateToProjects}
+            initialSearchQuery={searchQuery}
           />
         )}
 

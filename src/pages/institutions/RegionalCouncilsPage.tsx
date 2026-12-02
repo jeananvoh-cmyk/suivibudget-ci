@@ -18,6 +18,7 @@ interface RegionalCouncilsPageProps {
   institutions: Institution[];
   allProjects: BudgetProject[];
   onNavigateToProjects: (regionName: string) => void;
+  initialSearchQuery?: string;
 }
 
 export const RegionalCouncilsPage: React.FC<RegionalCouncilsPageProps> = ({
@@ -25,11 +26,19 @@ export const RegionalCouncilsPage: React.FC<RegionalCouncilsPageProps> = ({
   institutions,
   allProjects,
   onNavigateToProjects,
+  initialSearchQuery,
 }) => {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialSearchQuery || '');
   const [selectedDistrictFilter, setSelectedDistrictFilter] = useState('ALL');
   const [selectedGender, setSelectedGender] = useState<'ALL' | 'M' | 'F'>('ALL');
   const [page, setPage] = useState(1);
+
+  React.useEffect(() => {
+    if (initialSearchQuery !== undefined) {
+      setSearchQuery(initialSearchQuery);
+      setPage(1);
+    }
+  }, [initialSearchQuery]);
   const [revealedParties, setRevealedParties] = useState<Record<string, boolean>>({});
   const [revealAllParties, setRevealAllParties] = useState<boolean>(false);
 

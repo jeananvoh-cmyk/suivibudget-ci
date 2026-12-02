@@ -56,6 +56,7 @@ interface MinistriesPageProps {
   onNavigateToProjects: (ministryQuery: string) => void;
   allProjects?: BudgetProject[];
   institutions?: Institution[];
+  initialSearchQuery?: string;
 }
 
 export const MinistriesPage: React.FC<MinistriesPageProps> = ({
@@ -63,11 +64,18 @@ export const MinistriesPage: React.FC<MinistriesPageProps> = ({
   onNavigateToProjects,
   allProjects = [],
   institutions = [],
+  initialSearchQuery,
 }) => {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialSearchQuery || '');
   const [selectedGender, setSelectedGender] = useState<'ALL' | 'M' | 'F'>('ALL');
   const [selectedInstForDetail, setSelectedInstForDetail] = useState<Institution | null>(null);
   const [selectedInstForDoc, setSelectedInstForDoc] = useState<Institution | null>(null);
+
+  React.useEffect(() => {
+    if (initialSearchQuery !== undefined) {
+      setSearchQuery(initialSearchQuery);
+    }
+  }, [initialSearchQuery]);
 
   const [storeTick, setStoreTick] = useState(0);
   React.useEffect(() => {

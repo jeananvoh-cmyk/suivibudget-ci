@@ -20,6 +20,7 @@ interface MunicipalitiesPageProps {
   institutions: Institution[];
   allProjects: BudgetProject[];
   onNavigateToProjects: (communeName: string) => void;
+  initialSearchQuery?: string;
 }
 
 export const MunicipalitiesPage: React.FC<MunicipalitiesPageProps> = ({
@@ -27,14 +28,22 @@ export const MunicipalitiesPage: React.FC<MunicipalitiesPageProps> = ({
   institutions,
   allProjects,
   onNavigateToProjects,
+  initialSearchQuery,
 }) => {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialSearchQuery || '');
   const [selectedDistrictFilter, setSelectedDistrictFilter] = useState('ALL');
   const [selectedRegionFilter, setSelectedRegionFilter] = useState('ALL');
   const [selectedLetterFilter, setSelectedLetterFilter] = useState('ALL');
   const [selectedGender, setSelectedGender] = useState<'ALL' | 'M' | 'F'>('ALL');
   const [sortBy, setSortBy] = useState<'NAME_ASC' | 'NAME_DESC' | 'BUDGET_DESC' | 'BUDGET_ASC'>('NAME_ASC');
   const [page, setPage] = useState(1);
+
+  React.useEffect(() => {
+    if (initialSearchQuery !== undefined) {
+      setSearchQuery(initialSearchQuery);
+      setPage(1);
+    }
+  }, [initialSearchQuery]);
   const [revealedParties, setRevealedParties] = useState<Record<string, boolean>>({});
   const [revealAllParties, setRevealAllParties] = useState<boolean>(false);
 
