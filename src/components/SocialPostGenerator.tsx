@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { BudgetProject } from '../types';
 import { dataStore } from '../services/dataStore';
 import { formatFCFA, formatAmountInWords, getProjectEntityInfo } from '../utils/formatters';
+import { formatCategoryLabel } from '../data/categories';
 import { 
   Copy, 
   Check, 
@@ -123,7 +124,7 @@ export const SocialPostGenerator: React.FC<SocialPostGeneratorProps> = ({
           <div className="relative z-10 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <span className="px-3 py-1 rounded-full bg-brand-orange text-white text-[10px] font-black uppercase tracking-wider shadow-2xs">
-                {selectedProject.category}
+                {formatCategoryLabel(selectedProject.category)}
               </span>
               <span className="text-xs font-bold text-slate-300 flex items-center gap-1">
                 <span> Vie Publique CI</span>

@@ -278,13 +278,12 @@ describe('Budget de référence commun aux cartes, fiches et exports', () => {
     expect(view.reference.amount_fcfa! - view.supplements[0].amount_fcfa!).toBe(107562492);
     expect(view.supplements[0].source?.pdf_page).toBe(13);
     expect(view.notice).toContain('Abonnements');
-    expect(view.notice).toContain('explication administrative précise reste non établie');
-    expect(view.notice).toContain('aucune irrégularité');
+    expect(view.notice).toContain('sans irrégularité établie');
     const markup = renderToStaticMarkup(createElement(BudgetReferenceHeader, { institution }));
     expect(markup).toContain('8 069 692 846');
     expect(markup).toContain('7 962 130 354');
     expect(markup).toContain('107 562 492');
-    expect(markup).toContain('Vérifier');
+    expect(markup).toContain('Voir la source et la méthode');
     expect(markup).toContain('Exporter cette fiche (JSON)');
   });
 
@@ -293,7 +292,7 @@ describe('Budget de référence commun aux cartes, fiches et exports', () => {
     expect(view.section_code).toBe('103');
     expect(view.program_code).toBe(id === 'inst-habg' ? '13004' : '13003');
     expect(view.aggregation).toBe('INCLUDED_IN_PARENT');
-    expect(view.notice).toContain('déjà inclus');
+    expect(view.notice).toMatch(/déjà inclus/i);
   });
 
   it('présente 35 portefeuilles avec 34 sections, sans redistribuer les crédits', () => {
@@ -301,7 +300,7 @@ describe('Budget de référence commun aux cartes, fiches et exports', () => {
     expect(new Set(views.map(view => view.section_code)).size).toBe(34);
     for (const [index, view] of views.entries()) {
       expect(view.reference.amount_fcfa).toBe(legalCP.rows[index].voted_section_cp_2026_fcfa);
-      expect(view.notice).toContain('portefeuille remanié');
+      expect(view.notice).toContain('remaniement de janvier 2026');
       expect(view.supplements[0]).toMatchObject({ amount_fcfa: 1, verification: 'TO_VERIFY', source: null });
     }
     expect(views.find(view => view.institution_id === 'gov-035')?.aggregation).toBe('SHARED_SECTION');

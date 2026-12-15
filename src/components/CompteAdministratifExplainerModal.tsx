@@ -53,7 +53,7 @@ export const CompteAdministratifExplainerModal: React.FC<CompteAdministratifExpl
             <div>
               <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30 mb-0.5">
                 <BookOpen className="w-3 h-3" />
-                <span>Guide Républicain & Pédagogique</span>
+                <span>Guide pratique</span>
               </div>
               <h2 className="text-base sm:text-lg font-black tracking-tight">
                 Comprendre le Compte Administratif (CA)
@@ -203,7 +203,7 @@ export const CompteAdministratifExplainerModal: React.FC<CompteAdministratifExpl
                 </span>
                 <div className="space-y-1">
                   <p className="text-slate-700">
-                    <strong>Règle républicaine d'équité :</strong> « Non retrouvé » ne signifie <strong>pas</strong> que le marché n'existe pas.
+                    <strong>À savoir :</strong> « Non retrouvé » ne signifie <strong>pas</strong> que le marché n'existe pas.
                   </p>
                   <p className="text-[11px] text-slate-500 italic">
                     Les travaux réalisés en régie directe communale, par bons de commande sous les seuils légaux d'appel d'offres DGMP ou par entente directe autorisée ne font pas obligatoirement l'objet d'un avis d'attribution au Bulletin Officiel.

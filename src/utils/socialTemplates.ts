@@ -64,7 +64,7 @@ Dans le cadre du suivi citoyen et de la redevabilité locale :
 • Statut d'Exécution : ${status.label} (${project.progress_percentage}%)
 • Source des Données : Dotation des Collectivités Locales - Loi de Finances 2026
 
-La plateforme SuiviBudget Côte d'Ivoire permet aux citoyens et observateurs de confronter les données officielles aux réalités du terrain grâce à un observatoire participatif géolocalisé.
+La plateforme SuiviBudget Côte d'Ivoire permet aux citoyens de consulter simplement les budgets publics et de suivre l'avancement des projets près de chez eux.
 
 Découvrez la fiche détaillée : https://suivibudget.ci/projets/${project.id}
 

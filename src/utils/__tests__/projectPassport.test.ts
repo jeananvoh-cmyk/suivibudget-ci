@@ -236,7 +236,7 @@ describe('Project Accountability Passport (Passeport de Redevabilité)', () => {
     expect(matchResult.confidence).not.toBe('STRONG');
     expect(matchResult.confidence).toBe('WEAK');
     expect(matchResult.conflictingFields).toContain('fiscal_year');
-    expect(matchResult.temporalJustification).toContain('Écart');
+    expect(matchResult.temporalJustification).toMatch(/écart/i);
 
     // Dans le passeport, le lien affirmatif officiel n'est pas établi
     const passport = generateProjectPassport(mockTiassaleProjectIncompatibleYear);
@@ -399,7 +399,7 @@ describe('Project Accountability Passport (Passeport de Redevabilité)', () => {
     const result = findMatchingCaOperationResult(mockTiassaleProject2024, [makeAccount([wrongYear], 2023)]);
     expect(result.confidence).toBe('TO_VERIFY');
     expect(result.conflictingFields).toContain('fiscal_year');
-    expect(result.temporalJustification).toContain('Écart');
+    expect(result.temporalJustification).toMatch(/écart/i);
   });
 
   it('Phase 2B : un montant proche ne compense jamais un objet et une localisation incompatibles', () => {

@@ -610,7 +610,7 @@ export const AdministrativeAccountView: React.FC<AdministrativeAccountViewProps>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5 text-slate-500" />
-                      <span>Copier le hash</span>
+                      <span>Copier l’empreinte</span>
                     </>
                   )}
                 </button>
@@ -667,17 +667,17 @@ export const AdministrativeAccountView: React.FC<AdministrativeAccountViewProps>
             <div className="space-y-1.5 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300">
-                  Compte Administratif en attente de publication
+                  Compte administratif non référencé ici
                 </span>
                 <span className="text-xs font-bold text-slate-500">
                   Exercice 2024 / 2025
                 </span>
               </div>
               <h3 className="text-lg sm:text-xl font-black text-slate-900">
-                Compte Administratif non disponible dans le référentiel public pour {institution.name}
+                Aucun compte administratif officiel n’est référencé ici pour {institution.name}
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
-                Le Compte Administratif (CA) retrace <strong>l'exécution financière réelle et définitive</strong> de l'exercice clos (recettes recouvrées et dépenses ordonnancées). Il est arrêté par le Maire ou le Président et voté par le Conseil avant d'être transmis à la tutelle (Direction Générale de la Décentralisation et du Développement Local — DGDDL).
+                Le compte administratif montre <strong>l’argent réellement encaissé et dépensé</strong> à la fin de l’année. Nous affichons les dépenses réelles lorsqu’un document officiel est disponible et vérifié. Son absence de cette fiche ne signifie pas qu’il n’existe pas.
               </p>
             </div>
           </div>
@@ -685,13 +685,13 @@ export const AdministrativeAccountView: React.FC<AdministrativeAccountViewProps>
           <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2 text-xs">
             <div className="flex items-center gap-2 font-black text-slate-800 uppercase tracking-wider text-[11px]">
               <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-              <span>Engagement Républicain de Vérifiabilité & Open Data</span>
+              <span>Notre règle de publication</span>
             </div>
             <p className="text-slate-600 leading-relaxed font-medium">
-              Conformément à notre charte de déontologie, <strong>aucun taux d'exécution approximatif ou non certifié n'est publié sans pièce justificative officielle</strong> (délibération du Conseil + visa du Trésor Public).
+              Nous ne publions les dépenses réelles qu’à partir du <strong>compte administratif officiel</strong> voté par le conseil.
             </p>
             <p className="text-slate-500 text-[11px]">
-              Vous pouvez exercer votre droit citoyen d'accès à l'information publique (Loi n°2013-867 relative à la CAIDP) pour demander communication de la délibération du Compte Administratif.
+              Grâce à la loi d’accès à l’information publique (Loi CAIDP), tout citoyen peut demander ce document gratuitement.
             </p>
           </div>
 

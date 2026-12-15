@@ -204,10 +204,10 @@ describe('BLOC A — Intégration Documentaire & Budgétaire Publique (Lots 6, 7
   });
 
   describe('3. Rendu du Composant DocumentsPage', () => {
-    it('rend la page avec son en-tête républicain, les métriques et les cartes officielles', () => {
+    it('rend la page avec son en-tête, les métriques et les cartes officielles', () => {
       const html = renderToStaticMarkup(<DocumentsPage />);
-      expect(html).toContain('Bibliothèque Publique &amp; Documents Administratifs');
-      expect(html).toContain('Transparence &amp; Accès aux Documents (CAIDP)');
+      expect(html).toContain('Bibliothèque des Documents Budgétaires');
+      expect(html).toContain('Documents officiels (Loi CAIDP)');
       expect(html).toContain('Loi de finances n° 2025-987');
       expect(html).toContain('Annexe 4 : Documents de Programmation Pluriannuelle');
       expect(html).toContain('Open Data (JSON)');
@@ -220,8 +220,8 @@ describe('BLOC A — Intégration Documentaire & Budgétaire Publique (Lots 6, 7
       expect(html).toContain('Source :');
       expect(html).toContain('Document officiel vérifié');
       expect(html).toContain('Document officiel publié');
-      expect(html).toContain('Document enregistré');
-      expect(html).toContain('Lien indisponible (HTTP 404)');
+      expect(html).toContain('Lien officiel accessible');
+      expect(html).toContain('Lien officiel momentanément indisponible');
       expect(html).toContain('SHA-256 : f06035b6af...3a507d76');
       expect(html).toContain('SHA-256 : 0f8c7a91b5...ed0ffe10');
     });

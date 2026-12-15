@@ -63,7 +63,7 @@ describe('CommuneComparatorModal — Fiabilité LFI 2026 et communes sans ligne 
 
     // Cocody : état documentaire LFI non documenté + badge autonomie fiscale complémentaire
     expect(html).toContain(
-      'Non documenté — Aucune ligne LFI nominative identifiée dans le bloc des concours aux collectivités (pp. 200–207). Cela ne signifie pas zéro ressource publique.'
+      'Non documenté — Aucune ligne dédiée dans la Loi de finances 2026 (cela ne signifie pas zéro ressource publique).'
     );
     expect(html).toContain("Autonomie fiscale (quote-part d'impôts DGI)");
 
@@ -86,7 +86,7 @@ describe('CommuneComparatorModal — Fiabilité LFI 2026 et communes sans ligne 
       'href="https://www.dgbf.ci/wp-content/uploads/2025/12/Loi-de-Finances-2026.pdf#page=207"'
     );
     expect(html).toContain(
-      'Non documenté — Aucune ligne LFI nominative identifiée dans le bloc des concours aux collectivités (pp. 200–207). Cela ne signifie pas zéro ressource publique.'
+      'Non documenté — Aucune ligne dédiée dans la Loi de finances 2026 (cela ne signifie pas zéro ressource publique).'
     );
     expect(html).toContain("Autonomie fiscale (quote-part d'impôts DGI)");
     expect(html).toContain('Écart entre crédits LFI documentés :');
@@ -102,7 +102,7 @@ describe('CommuneComparatorModal — Fiabilité LFI 2026 et communes sans ligne 
     expect(html.match(/Crédits de l'État documentés \(LFI 2026\)/g)).toHaveLength(2);
     expect(
       html.match(
-        /Non documenté — Aucune ligne LFI nominative identifiée dans le bloc des concours aux collectivités \(pp\. 200–207\)\. Cela ne signifie pas zéro ressource publique\./g
+        /Non documenté — Aucune ligne dédiée dans la Loi de finances 2026 \(cela ne signifie pas zéro ressource publique\)\./g
       )
     ).toHaveLength(2);
     expect(html.match(/Autonomie fiscale \(quote-part d'impôts DGI\)/g)).toHaveLength(2);

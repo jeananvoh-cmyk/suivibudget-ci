@@ -2,7 +2,7 @@ import { matchesSmartSearch, normalizeSearchText } from '../utils/searchHelpers'
 import React, { useState, useRef, useEffect } from 'react';
 import { BudgetProject } from '../types';
 import { ProjectCard } from '../components/ProjectCard';
-import { getCategoryBadgeClass } from '../data/categories';
+import { getCategoryBadgeClass, formatCategoryLabel } from '../data/categories';
 import { dataStore } from '../services/dataStore';
 import { PUBLIC_SECTOR_DEFINITIONS, PublicSectorId, normalizeSectorCategory } from '../utils/publicIndicators';
 import { formatCompactFCFA, formatFCFA, formatAmountInWords, getProjectEntityInfo } from '../utils/formatters';
@@ -251,10 +251,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
               <span>Investissements Publics 2026</span>
             </div>
             <h1 className="text-xl sm:text-3xl font-black tracking-tight text-white">
-              Observatoire des Lignes Budgétaires & Opérations d'Investissement en Côte d'Ivoire
+              Projets & Investissements Publics en Côte d’Ivoire (2026)
             </h1>
             <p className="text-xs sm:text-sm text-slate-200 mt-1.5 max-w-2xl leading-relaxed">
-              Explorez les <strong>{localProjectsTotal.length.toLocaleString('fr-FR')} opérations locales recensées</strong> et <strong>{nationalProjectsTotal.length.toLocaleString('fr-FR')} opérations d'État (classification automatisée — à vérifier sur pièce)</strong>, et contribuez avec vos constats sur le terrain.
+              Explorez les <strong>{localProjectsTotal.length.toLocaleString('fr-FR')} projets locaux</strong> et <strong>{nationalProjectsTotal.length.toLocaleString('fr-FR')} grands projets de l’État</strong>, puis partagez vos constats de terrain.
             </p>
           </div>
 
@@ -716,7 +716,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                       {/* Col 3: Secteur */}
                       <td className="py-3 px-3 whitespace-nowrap">
                         <span className={`inline-block px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider border ${getCategoryBadgeClass(p.category)}`}>
-                          {p.category}
+                          {formatCategoryLabel(p.category)}
                         </span>
                       </td>
 

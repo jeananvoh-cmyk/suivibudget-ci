@@ -30,12 +30,10 @@ export const MinistrySectionEvidencePanel: React.FC<Props> = ({ institutionId })
       <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-3"
         aria-label="Programmes officiels de la loi de finances 2026">
         <h4 className="text-sm font-black text-slate-900">
-          Programmes budgétaires de la section {article15.section_code} — LFI 2026
+          Programmes budgétaires (section {article15.section_code} · Loi de finances 2026)
         </h4>
         <p className="text-xs text-slate-700">
-          Programmes et crédits de paiement votés, extraits de l'article 15 de la loi de finances
-          initiale. Ils composent le total de la section ; ne pas les additionner une seconde fois
-          ni les assimiler aux crédits propres du portefeuille remanié.
+          Détail des programmes qui composent le budget voté de cette section (article 15 de la Loi de finances 2026).
         </p>
         <p className="font-black text-lg text-slate-900">{formatFCFA(article15.section_cp_2026_fcfa)}</p>
         <p className="text-xs text-slate-600">{formatAmountInWords(article15.section_cp_2026_fcfa)}</p>
@@ -55,11 +53,10 @@ export const MinistrySectionEvidencePanel: React.FC<Props> = ({ institutionId })
         </div>
         <a href={`${LFI_URL}#page=${article15.lfi_pdf_page}`} target="_blank" rel="noopener noreferrer"
           className="text-xs underline text-brand-blue">
-          Vérifier les {article15.programmes.length} programmes dans la LFI 2026 — PDF p. {article15.lfi_pdf_page}
+          Consulter les {article15.programmes.length} programmes dans la Loi de finances 2026 (p. {article15.lfi_pdf_page})
         </a>
         <p className="text-[11px] text-slate-600" role="note">
-          Les numéros « Programme 1 », « Programme 2 », etc. sont ceux de l'article 15,
-          pas des codes de programmes DGBF. Ventilation par actions non revendiquée.
+          Détail par action non publié dans ce tableau.
         </p>
       </section>
     );
@@ -73,17 +70,16 @@ export const MinistrySectionEvidencePanel: React.FC<Props> = ({ institutionId })
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-3" aria-label="Preuves budgétaires officielles de section">
       <div className="space-y-1">
-        <h4 className="text-sm font-black text-slate-900">Crédits officiels de la section {section.section_code} — LFI 2026</h4>
+        <h4 className="text-sm font-black text-slate-900">Détail de la section {section.section_code} (Loi de finances 2026)</h4>
         <p className="text-xs text-slate-600">
-          Crédits de paiement (CP) votés pour la section budgétaire, et non dotation autonome
-          certifiée du portefeuille gouvernemental actuel.
-          {sectionShared ? ' Cette section est partagée entre plusieurs fiches : ne jamais la comptabiliser plusieurs fois.' : ''}
+          Crédits votés pour cette section budgétaire.
+          {sectionShared ? ' Cette section est partagée entre deux ministères et n’est comptée qu’une seule fois.' : ''}
         </p>
         <p className="font-bold text-lg text-slate-900">{formatFCFA(section.section_cp_2026_fcfa)}</p>
         <p className="text-xs text-slate-600">{formatAmountInWords(section.section_cp_2026_fcfa)}</p>
         <a href={`${LFI_URL}#page=${section.lfi_2026_pdf_page}`} target="_blank" rel="noopener noreferrer"
           className="text-xs underline text-brand-blue">
-          Source : Loi de finances 2026, page PDF {section.lfi_2026_pdf_page}
+          Source : Loi de finances 2026 (p. {section.lfi_2026_pdf_page})
         </a>
       </div>
       <div className="space-y-2 border-t border-slate-200 pt-3">
@@ -105,14 +101,14 @@ export const MinistrySectionEvidencePanel: React.FC<Props> = ({ institutionId })
               <div className="flex flex-wrap justify-between gap-2 text-[11px]">
                 <span className="text-slate-600">
                   {actions?.actions_count
-                    ? `${actions.actions_count} action(s) réconciliée(s) — total CP exact`
+                    ? `${actions.actions_count} action(s) détaillée(s)`
                     : supplement
-                      ? `${supplement.actions.length} action(s) réconciliée(s) depuis la LFI — somme CP exacte`
-                      : 'Détail des actions non établi'}
+                      ? `${supplement.actions.length} action(s) détaillée(s)`
+                      : 'Détail des actions non publié'}
                 </span>
                 <a href={`${ANNEX4_URL}#page=${program.annex4_pdf_page}`} target="_blank"
                   rel="noopener noreferrer" className="underline text-brand-blue">
-                  Annexe 4 — PDF p. {program.annex4_pdf_page}
+                  Annexe 4 (p. {program.annex4_pdf_page})
                 </a>
               </div>
               {supplement && (
@@ -135,9 +131,7 @@ export const MinistrySectionEvidencePanel: React.FC<Props> = ({ institutionId })
         })}
       </div>
       <p className="text-[11px] text-slate-600" role="note">
-        Vérification documentaire des sommes et sources, sans preuve d'exécution ni attribution
-        administrative définitive du budget au portefeuille. Les crédits de la section et ceux
-        de ses programmes décrivent le même budget : ne pas les additionner.
+        Ces programmes détaillent le budget voté ci-dessus (ils ne s’y ajoutent pas).
       </p>
     </section>
   );

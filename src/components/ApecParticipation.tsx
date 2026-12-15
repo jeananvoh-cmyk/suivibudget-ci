@@ -69,13 +69,13 @@ export function ApecParticipation({ institutionId, fiscalYear }: { institutionId
 
   return <section aria-label="Participation APEC" className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
     <h3 className="text-lg font-bold">Besoins citoyens et suivi APEC</h3>
-    <p className="text-sm text-slate-600">La participation observée ne représente pas l’ensemble de la population. Une contribution citoyenne, même vérifiée, n’est pas une donnée officielle. Exprimer un besoin ne signifie pas qu’il est inscrit au budget. Une priorité ne constitue pas une décision de financement.</p>
-    <p className="text-sm text-slate-600">Les dépôts originaux restent privés : accessibles à leur auteur et aux gestionnaires habilités. Seuls des résumés relus, sans identité privée, peuvent être publiés explicitement. Chaque dépôt conserve un identifiant et un historique.</p>
+    <p className="text-sm text-slate-600">Les propositions publiées ici reflètent les avis des habitants participants et servent au suivi local. Elles sont distinctes des décisions budgétaires officielles.</p>
+    <p className="text-sm text-slate-600">Les dépôts restent privés ; seuls des résumés anonymisés et relus sont publiés, chacun avec son numéro de suivi.</p>
     {loadError ? <button className={buttonClass} onClick={()=>setRevision(v=>v+1)}>Réessayer le chargement APEC</button> : !data ? <p role="status">Chargement du suivi…</p> : <>
-      {!data.cycles.length && <p>Aucun cycle documenté pour cette collectivité et cet exercice. Cela ne prouve pas l’absence de participation locale.</p>}
+      {!data.cycles.length && <p>Aucune consultation publique recensée pour cette commune et cette année pour le moment.</p>}
       <div className="space-y-3" aria-label="Résumés APEC publics">
         <h4 className="font-bold">Besoins publiés après relecture</h4>
-        {!data.publicNeeds.length && <p className="text-sm text-slate-600">Aucun résumé publié pour cet exercice. Cela ne signifie pas qu’aucun besoin n’a été exprimé.</p>}
+        {!data.publicNeeds.length && <p className="text-sm text-slate-600">Aucun besoin publié pour cette année pour le moment.</p>}
         {data.publicNeeds.map(n=><article key={n.need_id} className="space-y-2 rounded-xl border border-slate-200 p-3 break-words">
           <h5 className="font-semibold">{n.title}</h5><p className="whitespace-pre-wrap text-sm">{n.summary}</p>
           <p className="text-xs text-slate-600">Contribution citoyenne — Résumé relu le {new Date(n.reviewed_at).toLocaleDateString('fr-FR')}<br/>Source publique : {n.source_reference} ({n.source_date})</p>
