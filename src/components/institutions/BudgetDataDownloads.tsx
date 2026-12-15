@@ -3,7 +3,7 @@ import React from 'react';
 type Scope = 'MINISTERE' | 'INSTITUTION' | 'COMMUNE' | 'CONSEIL_REGIONAL';
 
 const SCOPE_INFO: Record<Scope, { total: number; documented: number; label: string }> = {
-  MINISTERE: { total: 35, documented: 35, label: 'ministères avec budget voté (Loi de finances 2026)' },
+  MINISTERE: { total: 35, documented: 35, label: 'portefeuilles ministériels référencés dans la LFI 2026' },
   INSTITUTION: { total: 14, documented: 13, label: 'institutions avec budget voté (Loi de finances 2026)' },
   COMMUNE: { total: 201, documented: 30, label: 'communes avec budget municipal annoncé en ligne' },
   CONSEIL_REGIONAL: { total: 31, documented: 16, label: 'régions avec budget régional annoncé en ligne' },
@@ -28,7 +28,7 @@ export const BudgetDataDownloads: React.FC<{ scope: Scope }> = ({ scope }) => {
               Note sur les sources et les calculs
             </summary>
             <p className="mt-1 leading-relaxed text-slate-600">
-              Les budgets votés dans la Loi de finances et les budgets propres des communes sont présentés séparément. Les chiffres issus de la presse sont signalés en attendant les documents officiels, et un montant absent n’est jamais remplacé par zéro.
+              Les budgets votés dans la Loi de finances et les budgets propres des communes sont présentés séparément. Les chiffres issus de la presse sont signalés en attendant les documents officiels, et un montant absent n’est jamais remplacé par zéro. Pour certains portefeuilles, le rapprochement entre la section de la LFI et le ministère actuel reste à confirmer après le remaniement de janvier 2026.
             </p>
           </details>
         </div>
