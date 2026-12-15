@@ -667,17 +667,17 @@ export const AdministrativeAccountView: React.FC<AdministrativeAccountViewProps>
             <div className="space-y-1.5 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300">
-                  Compte Administratif en attente de publication
+                  Compte administratif non référencé ici
                 </span>
                 <span className="text-xs font-bold text-slate-500">
                   Exercice 2024 / 2025
                 </span>
               </div>
               <h3 className="text-lg sm:text-xl font-black text-slate-900">
-                Les dépenses réelles de {institution.name} ne sont pas encore publiées
+                Aucun compte administratif officiel n’est référencé ici pour {institution.name}
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
-                Le compte administratif montre <strong>l’argent réellement encaissé et dépensé</strong> à la fin de l’année. Il est voté par le conseil municipal ou régional après la clôture de l’exercice.
+                Le compte administratif montre <strong>l’argent réellement encaissé et dépensé</strong> à la fin de l’année. Nous affichons les dépenses réelles lorsqu’un document officiel est disponible et vérifié. Son absence de cette fiche ne signifie pas qu’il n’existe pas.
               </p>
             </div>
           </div>
@@ -685,7 +685,7 @@ export const AdministrativeAccountView: React.FC<AdministrativeAccountViewProps>
           <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2 text-xs">
             <div className="flex items-center gap-2 font-black text-slate-800 uppercase tracking-wider text-[11px]">
               <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-              <span>Des chiffres vérifiés sur document officiel</span>
+              <span>Notre règle de publication</span>
             </div>
             <p className="text-slate-600 leading-relaxed font-medium">
               Nous ne publions les dépenses réelles qu’à partir du <strong>compte administratif officiel</strong> voté par le conseil.
