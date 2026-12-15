@@ -199,7 +199,7 @@ describe('Public Indicators Reconciliation & Traceability', () => {
         />
       );
       expect(heroHtml).toContain('Non consolidé');
-      expect(heroHtml).toContain('1 projet(s) 2026 sans montant publié');
+      expect(heroHtml).toContain('1 projet(s) 2026 sans montant renseigné dans le catalogue');
       expect(heroHtml).not.toContain('0 FCFA');
     } finally {
       indicatorsSpy.mockRestore();
@@ -483,7 +483,7 @@ describe('Public Indicators Reconciliation & Traceability', () => {
         />
       );
       expect(heroHtml).not.toContain('classification automatisée');
-      expect(heroHtml).toContain('Projets classés par secteur');
+      expect(heroHtml).toContain('Classement indicatif par secteur');
       expect(heroHtml).toContain('1 062,7 Milliards FCFA');
       expect(heroHtml).toContain('122,5 Milliards FCFA');
       expect(heroHtml).toContain('4 195,7 Mds FCFA');
@@ -527,7 +527,7 @@ describe('Public Indicators Reconciliation & Traceability', () => {
       expect(homeHtml).not.toContain('classification automatisée');
       expect(homeHtml).toContain('Administration &amp; Équipements Publics');
       expect(homeHtml).toContain('Énergie, Sécurité, Culture &amp; Environnement');
-      expect(homeHtml).toContain(`${(3274).toLocaleString('fr-FR')} projets issus de la Loi de finances 2026`);
+      expect(homeHtml).toContain(`${(3274).toLocaleString('fr-FR')} opérations identifiées dans l’extraction de la Loi de finances 2026`);
       expect(homeHtml).not.toContain('•');
 
       const breakdown2026 = computeSectorBreakdown(dataStore.getProjects(), { fiscalYear: 2026 });
