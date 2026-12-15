@@ -213,13 +213,13 @@ export const ProjectAccountabilityPassport: React.FC<ProjectAccountabilityPasspo
       case 'OFFICIAL_SECONDARY_SOURCE':
         return 'Source presse (document officiel attendu)';
       case 'AUTOMATED_EXTRACTION':
-        return 'Issu de la Loi de finances 2026';
+        return 'Extraction du catalogue budgétaire ; rattachement à confirmer sur la pièce source';
       case 'SUIVIBUDGET_CALCULATION':
-        return 'Calcul SuiviBudget';
+        return 'Calcul effectué par SuiviBudget à partir des données référencées';
       case 'CITIZEN_OBSERVATION':
         return 'Constat citoyen';
       case 'INSTITUTION_RESPONSE':
-        return 'Réponse de l’institution';
+        return 'Réponse de l’institution (ne vaut pas certification financière indépendante)';
       case 'DECLARED_ADMIN':
       case 'UNVERIFIED_INPUT':
         return 'Information déclarée (à confirmer)';
@@ -246,7 +246,7 @@ export const ProjectAccountabilityPassport: React.FC<ProjectAccountabilityPasspo
         </dl>
         <p className="text-xs text-slate-600">Un budget voté ou un marché attribué ne prouve pas que les travaux sont terminés. L’absence de photo ne signifie pas que le projet n’avance pas.</p>
         <p className="text-sm"><strong>Preuve terrain :</strong> {showFact(passport.facts.citizen_evidence_status)}</p>
-        <p className="text-sm"><strong>Réponse de l’institution :</strong> {showFact(passport.facts.institution_response_status)}.</p>
+        <p className="text-sm"><strong>Réponse de l’institution :</strong> {showFact(passport.facts.institution_response_status)}. Cette réponse ne constitue pas une certification financière indépendante.</p>
       </div>
 
       <details className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
