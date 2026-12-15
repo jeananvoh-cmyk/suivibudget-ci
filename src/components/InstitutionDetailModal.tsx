@@ -1315,10 +1315,10 @@ export const InstitutionDetailModal: React.FC<InstitutionDetailModalProps> = ({
                   <FileText className="w-8 h-8 text-slate-300 mx-auto" />
                   <div className="space-y-1">
                     <h5 className="text-xs font-black text-slate-800 uppercase tracking-wider">
-                      Détail des lignes non encore publié
+                      Détail des lignes non documenté ici
                     </h5>
                     <p className="text-xs text-slate-500 max-w-md mx-auto">
-                      Le détail ligne par ligne du budget 2026 de <strong>{institution.name}</strong> n’est pas encore disponible. Vous pouvez le demander officiellement via la CAIDP.
+                      Aucun détail ligne par ligne du budget 2026 de <strong>{institution.name}</strong> n’est référencé ici. Vous pouvez le demander officiellement via la CAIDP.
                     </p>
                   </div>
                   <button
