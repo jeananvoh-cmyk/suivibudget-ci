@@ -274,7 +274,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Budget Ouvert 2026
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                Consultez les {publicIndicators.investments.physical2026Count.toLocaleString('fr-FR')} projets publics prévus en 2026 : montant, commune, ministère et source officielle.
+                Consultez les {publicIndicators.investments.physical2026Count.toLocaleString('fr-FR')} projets et opérations recensés dans les catalogues 2026 : montants renseignés, commune, ministère et références des sources.
               </p>
             </div>
             <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-brand-blue">
@@ -339,17 +339,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Où vont les investissements publics en 2026 ?
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">
-                Répartition par secteur des {sectorBreakdown2026.totalProjects.toLocaleString('fr-FR')} projets publics prévus en 2026
+                Répartition indicative par secteur des {sectorBreakdown2026.totalProjects.toLocaleString('fr-FR')} projets et opérations recensés en 2026
                 {hasCompleteSectorTotals
                   ? ` (${formatCompactFCFA(sectorBreakdown2026.consolidatedTotalAmountFcfa!)} recensés).`
-                  : ` (${sectorBreakdown2026.unknownAmountProjectsCount} projet(s) sans montant publié).`}
+                  : ` (${sectorBreakdown2026.unknownAmountProjectsCount} projet(s) sans montant renseigné dans le catalogue).`}
               </p>
               <details className="mt-1 text-xs text-slate-500">
                 <summary className="cursor-pointer font-semibold text-slate-600 hover:text-brand-blue">
                   Voir le détail des montants comptés
                 </summary>
                 <p className="mt-1 text-xs text-slate-600">
-                  {lfi2026Count.toLocaleString('fr-FR')} projets issus de la Loi de finances 2026 ({hasCompleteLfi2026Amounts ? formatCompactFCFA(lfi2026AmountFcfa) : 'montant non consolidé'}, sur {LFI_2026_OFFICIAL_MACRO.investmentsMilliardsLabel} d’investissements votés){publicIndicators.investments.localPortalBouakePhysical2026Count > 0 ? ` et ${publicIndicators.investments.localPortalBouakePhysical2026Count} projets municipaux de Bouaké (${hasCompleteBouake2026Amounts ? formatCompactFCFA(publicIndicators.investments.localPortalBouakePhysical2026AmountFcfa) : 'montant non consolidé'})` : ''}{sectorBreakdown2026.excludedOtherYearsCount > 0 ? `, hors ${sectorBreakdown2026.excludedOtherYearsCount} chantier pluriannuel lancé en 2021 (${hasCompletePre2026Amounts ? formatCompactFCFA(sectorBreakdown2026.excludedOtherYearsAmountFcfa) : 'montant non consolidé'})` : ''}.
+                  {lfi2026Count.toLocaleString('fr-FR')} opérations identifiées dans l’extraction de la Loi de finances 2026 ({hasCompleteLfi2026Amounts ? formatCompactFCFA(lfi2026AmountFcfa) : 'montant non consolidé'}, sur {LFI_2026_OFFICIAL_MACRO.investmentsMilliardsLabel} d’investissements votés){publicIndicators.investments.localPortalBouakePhysical2026Count > 0 ? ` et ${publicIndicators.investments.localPortalBouakePhysical2026Count} projets municipaux de Bouaké (${hasCompleteBouake2026Amounts ? formatCompactFCFA(publicIndicators.investments.localPortalBouakePhysical2026AmountFcfa) : 'montant non consolidé'})` : ''}{sectorBreakdown2026.excludedOtherYearsCount > 0 ? `, hors ${sectorBreakdown2026.excludedOtherYearsCount} chantier pluriannuel lancé en 2021 (${hasCompletePre2026Amounts ? formatCompactFCFA(sectorBreakdown2026.excludedOtherYearsAmountFcfa) : 'montant non consolidé'})` : ''}.
                 </p>
               </details>
             </div>
