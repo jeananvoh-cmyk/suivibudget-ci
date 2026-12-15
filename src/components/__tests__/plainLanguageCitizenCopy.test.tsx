@@ -99,6 +99,7 @@ describe('Plain-language citizen copy & anti-jargon regression gate', () => {
     );
     const footerHtml = renderToStaticMarkup(<Footer activeTab="home" onNavigateTab={() => {}} />);
     const downloadsHtml = renderToStaticMarkup(<BudgetDataDownloads scope="COMMUNE" />);
+    const ministryDownloadsHtml = renderToStaticMarkup(<BudgetDataDownloads scope="MINISTERE" />);
     const observatoryHtml = renderToStaticMarkup(
       <ObservatoryPage onOpenSendProof={() => {}} onSelectProjectById={() => {}} />
     );
@@ -148,6 +149,7 @@ describe('Plain-language citizen copy & anti-jargon regression gate', () => {
       ['ProjectCard', cardHtml],
       ['Footer', footerHtml],
       ['BudgetDataDownloads', downloadsHtml],
+      ['BudgetDataDownloadsMinistry', ministryDownloadsHtml],
       ['ObservatoryPage', observatoryHtml],
       ['DocumentsPage', documentsHtml],
       ['AnnuaireIndexPage', annuaireHtml],
@@ -159,6 +161,14 @@ describe('Plain-language citizen copy & anti-jargon regression gate', () => {
     for (const [label, html] of renderedTargets) {
       expectNoInternalJargon(html, label);
     }
+
+    expect(ministryDownloadsHtml).toContain('35 / 35');
+    expect(ministryDownloadsHtml).toContain('portefeuilles ministériels référencés dans la LFI 2026');
+    expect(ministryDownloadsHtml).toContain('reste à confirmer après le remaniement de janvier 2026');
+    expect(ministryDownloadsHtml).not.toContain('ministères avec budget voté');
+    expect(homeHtml).toContain('Répartition indicative par secteur');
+    expect(observatoryHtml).toContain('Le recensement ne signifie pas');
+    expect(bannerHtml).toContain('classement indicatif');
 
     // ProjectCard et HomePage doivent afficher le libellé français lisible et jamais le code brut EAU_POTABLE
     expect(cardHtml).toContain('Eau potable');
@@ -194,12 +204,12 @@ describe('Plain-language citizen copy & anti-jargon regression gate', () => {
     const artciHtml = renderToStaticMarkup(<BudgetReferenceHeader institution={artci} compact />);
     expectNoInternalJargon(artciHtml, 'BudgetReferenceHeader(ARTCI)');
     expect(artciHtml).toContain('Non documenté');
-    expect(artciHtml).toContain('n’est pas encore publié');
+    expect(artciHtml).toContain('Budget global non documenté');
 
     const anareHtml = renderToStaticMarkup(<BudgetReferenceHeader institution={anare} compact />);
     expectNoInternalJargon(anareHtml, 'BudgetReferenceHeader(ANARE-CI)');
     expect(anareHtml).toContain('Non documenté');
-    expect(anareHtml).toContain('n’est pas encore publié');
+    expect(anareHtml).toContain('Budget global non documenté');
 
     const comparatorHtml = renderToStaticMarkup(
       <CommuneComparatorModal
