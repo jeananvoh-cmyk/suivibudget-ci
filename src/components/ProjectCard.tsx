@@ -29,7 +29,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       : provenanceClass === 'OFFICIAL_SECONDARY_SOURCE'
         ? 'Budget annoncé (presse)'
         : provenanceClass === 'AUTOMATED_EXTRACTION'
-          ? 'Budget prévu (2026)'
+          ? 'Montant issu du catalogue (à confirmer sur pièce)'
           : provenanceClass === 'DECLARED_ADMIN'
             ? 'Budget déclaré'
             : 'Budget prévu';
