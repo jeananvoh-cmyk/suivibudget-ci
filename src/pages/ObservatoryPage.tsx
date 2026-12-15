@@ -172,7 +172,7 @@ export const ObservatoryPage: React.FC<ObservatoryPageProps> = ({
               Suivi de Terrain des Projets Publics
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
-              Photos et constats de terrain partagés par les citoyens sur les <strong>{publicIndicators.investments.physical2026Count.toLocaleString('fr-FR')} projets publics suivis en 2026</strong> à travers le pays.
+              Photos et constats de terrain partagés par les citoyens pour contribuer au suivi des <strong>{publicIndicators.investments.physical2026Count.toLocaleString('fr-FR')} projets et opérations recensés dans les catalogues 2026</strong>. Le recensement ne signifie pas qu’un constat citoyen existe déjà pour chaque opération.
             </p>
           </div>
 
