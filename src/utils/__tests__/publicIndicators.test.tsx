@@ -494,7 +494,7 @@ describe('Public Indicators Reconciliation & Traceability', () => {
       expect(bannerHtml).toContain('47 ont annoncé leur budget 2026 en ligne');
       expect(bannerHtml).toContain('4 195,7 Mds FCFA');
       expect(bannerHtml).not.toContain('classification automatisée');
-      expect(bannerHtml).toContain('Projets publics suivis');
+      expect(bannerHtml).toContain('Projets et opérations recensés');
       expect(bannerHtml).toContain('Objectif 2026 :');
       expect(bannerHtml).not.toContain('0 Constat');
 
