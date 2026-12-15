@@ -71,7 +71,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Note courte — niveau 1 + détail dépliable niveau 3 */}
         <div className="mt-3 text-xs sm:text-sm text-slate-500 max-w-2xl mx-auto leading-relaxed">
           <p>
-            Montants issus de la Loi de finances 2026 ({LFI_2026_OFFICIAL_MACRO.investmentsMilliardsLabel} d’investissements votés par l’État).
+            Montants issus de la Loi de finances 2026 ({LFI_2026_OFFICIAL_MACRO.investmentsMilliardsLabel} d’investissements votés par l’État). Les opérations sont recensées à partir des catalogues budgétaires ; leur classement par secteur est indicatif et ne certifie pas leur réalisation sur le terrain.
           </p>
           {(investments.localPortalBouakePhysical2026Count > 0 || investments.multiYearPre2026Count > 0 || investments.unknownAmount2026ProjectsCount > 0) && (
             <details className="mt-1.5 inline-block text-xs text-slate-500">
@@ -79,7 +79,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 Voir le détail du périmètre
               </summary>
               <p className="mt-1.5 text-left rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
-                Projets classés par secteur à partir des documents budgétaires.
+                Classement indicatif par secteur à partir des documents budgétaires ; le rattachement de chaque opération reste à vérifier sur la pièce source.
                 {(investments.localPortalBouakePhysical2026Count > 0 || investments.multiYearPre2026Count > 0) && (
                   <>
                     {' '}Hors ces deux montants :
@@ -89,8 +89,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     .
                   </>
                 )}
-                {investments.unknownAmount2026ProjectsCount > 0 && ` ${investments.unknownAmount2026ProjectsCount} projet(s) 2026 sans montant publié.`}
-                {!hasCompletePre2026Amounts && investments.multiYearPre2026Count > 0 && ` ${investments.unknownAmountPre2026ProjectsCount} projet(s) antérieur(s) sans montant publié.`}
+                {investments.unknownAmount2026ProjectsCount > 0 && ` ${investments.unknownAmount2026ProjectsCount} projet(s) 2026 sans montant renseigné dans le catalogue.`}
+                {!hasCompletePre2026Amounts && investments.multiYearPre2026Count > 0 && ` ${investments.unknownAmountPre2026ProjectsCount} projet(s) antérieur(s) sans montant renseigné dans le catalogue.`}
               </p>
             </details>
           )}
