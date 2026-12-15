@@ -90,7 +90,7 @@ describe('Dotations de l’État (LFI 2026) & visibilité BP en ligne des collec
     const doropo = ALL_COMMUNES_DATA.find((c) => c.id === 'inst-com-doropo')!;
     const compactDoropo = renderToStaticMarkup(createElement(BudgetReferenceHeader, { institution: doropo, compact: true }));
     expect(compactDoropo).toContain('Non documenté');
-    expect(compactDoropo).toContain('Budget municipal non encore publié');
+    expect(compactDoropo).toContain('Budget propre non documenté');
     expect(compactDoropo).not.toContain('Non documenté (aucune source en ligne)');
     expect(compactDoropo).toContain('Concours de l’État');
     expect(compactDoropo).toContain('644 104 527');
@@ -121,7 +121,7 @@ describe('Dotations de l’État (LFI 2026) & visibilité BP en ligne des collec
     // 5. Conseil Régional sans BP en ligne + dotation LFI sourcée (Iffou)
     const iffou = ALL_REGIONS_DATA.find((r) => r.id === 'inst-reg-conseil-regional-de-l-iffou')!;
     const compactIffou = renderToStaticMarkup(createElement(BudgetReferenceHeader, { institution: iffou, compact: true }));
-    expect(compactIffou).toContain('Budget municipal non encore publié');
+    expect(compactIffou).toContain('Budget propre non documenté');
     expect(compactIffou).toContain('2 515 468 416');
 
     // 6. Portrait sans nom d'élu affiche Collectivité et jamais de fausses initiales de mairie
