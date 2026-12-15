@@ -60,14 +60,14 @@ export const StatImpactBanner: React.FC<StatImpactBannerProps> = ({ stats }) => 
         {/* Card 2: Projets publics suivis */}
         <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between">
           <div className="mb-4">
-            <span className="text-[11px] font-black text-slate-400 uppercase tracking-wider">Projets publics suivis</span>
+            <span className="text-[11px] font-black text-slate-400 uppercase tracking-wider">Projets et opérations recensés</span>
           </div>
           <div>
             <div className="text-3xl font-black text-slate-900 tracking-tight">
               {physicalAllCount.toLocaleString('fr-FR')}
             </div>
             <p className="text-xs text-slate-600 font-semibold mt-1.5 leading-snug">
-              Écoles, centres de santé, eau potable, routes et équipements
+              Écoles, centres de santé, eau potable, routes et équipements recensés dans les catalogues publics ; classement indicatif, sans certification de réalisation.
             </p>
             {state2026Count !== undefined && localCsv2026Count !== undefined && (
               <p className="text-[11px] text-slate-500 mt-1 leading-snug">
@@ -122,7 +122,7 @@ export const StatImpactBanner: React.FC<StatImpactBannerProps> = ({ stats }) => 
             </p>
             {(verifiedCount > 0 || pendingProofsCount > 0) && (
               <p className="text-[11px] text-slate-500 mt-1 leading-snug">
-                {verifiedCount} publié{verifiedCount > 1 ? 's' : ''} · {pendingProofsCount} en cours de relecture
+                {verifiedCount} publié{verifiedCount > 1 ? 's' : ''} · {pendingProofsCount} en cours de relecture. La relecture éditoriale ne constitue pas une vérification technique ou financière indépendante.
               </p>
             )}
           </div>
