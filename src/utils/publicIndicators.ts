@@ -794,10 +794,10 @@ export function computePublicIndicators(params: {
       category: 'CATALOG_EXTRACTION',
       sourceDocument: 'Loi de finances 2026 (projets nationaux)',
       sourceUrl: LFI_2026_OFFICIAL_DOC_URL,
-      sourcePage: 'Par section et programme (Loi de finances 2026)',
+      sourcePage: 'Références de section et programme ; rattachement individuel à confirmer',
       verificationStatus: 'AUTOMATED_CLASSIFICATION',
       calculationMethod:
-        'Somme des projets nationaux 2026 identifiés dans la Loi de finances, hors transferts aux collectivités.',
+        'Somme des opérations identifiées dans l’extraction LFI 2026, hors transferts aux collectivités ; classement indicatif, rattachement ligne par ligne à confirmer sur pièce.',
     },
     localCsvPhysical2026: {
       id: 'localCsvPhysical2026',
@@ -809,10 +809,10 @@ export function computePublicIndicators(params: {
       category: 'CATALOG_EXTRACTION',
       sourceDocument: 'Loi de finances 2026 (projets locaux)',
       sourceUrl: LFI_2026_OFFICIAL_DOC_URL,
-      sourcePage: 'Programme 2204040 (Loi de finances 2026)',
+      sourcePage: 'Programme 2204040 ; répartition individuelle à confirmer',
       verificationStatus: 'AUTOMATED_CLASSIFICATION',
       calculationMethod:
-        'Somme des opérations communales/régionales 2026 classifiées PROJECT_PHYSICAL, après retrait des 32 lignes salariales et doublons exacts.',
+        'Somme des opérations communales et régionales identifiées dans l’extraction du programme 2204040, après retrait des lignes salariales et doublons exacts ; classement indicatif, rattachement ligne par ligne à confirmer sur pièce.',
     },
     bouakePortalPhysical2026: {
       id: 'bouakePortalPhysical2026',
@@ -884,7 +884,7 @@ export function computePublicIndicators(params: {
       sourceUrl: 'https://suivibudget.vercel.app/observatoire',
       sourcePage: 'Observatoire citoyen',
       verificationStatus: 'REPORTED',
-      calculationMethod: 'Nombre de constats citoyens relus et publiés sur la plateforme (objectif 2026 : 1 000).',
+      calculationMethod: 'Nombre de constats citoyens relus et publiés sur la plateforme (objectif 2026 : 1 000). La relecture éditoriale ne constitue pas une vérification indépendante.',
     },
   };
 
