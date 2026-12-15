@@ -1169,7 +1169,7 @@ export const REGULATOR_2026_DOCUMENTED_SCOPES: Record<string, RegulatorDocumente
     ass_total_2026_fcfa: null,
     lfi_partial_activity_code: null,
     lfi_partial_subsidy_2026_fcfa: null,
-    notice: 'Le budget 2026 de cette autorité n’est pas encore publié.',
+    notice: 'Le budget global 2026 de cette autorité n’est pas documenté dans les sources publiques consultées.',
     supplements: [],
   },
   'aai-anare': {
@@ -1180,7 +1180,7 @@ export const REGULATOR_2026_DOCUMENTED_SCOPES: Record<string, RegulatorDocumente
     ass_total_2026_fcfa: null,
     lfi_partial_activity_code: null,
     lfi_partial_subsidy_2026_fcfa: null,
-    notice: 'Le budget 2026 de cette autorité n’est pas encore publié.',
+    notice: 'Le budget global 2026 de cette autorité n’est pas documenté dans les sources publiques consultées.',
     supplements: [],
   },
 };
@@ -1202,12 +1202,12 @@ export function resolveInstitutionBudgetPresentation(institution: Partial<Instit
     },
     supplements: [], section_code: null, program_code: null, aggregation: 'SEPARATE_SCOPE',
     notice: local
-      ? 'Budget prévisionnel. Les dépenses réelles apparaîtront dans le compte administratif.'
+      ? 'Le budget primitif 2026 n’est pas documenté dans les sources consultées. Cela ne signifie pas qu’il n’existe pas.'
       : regulatorScope
         ? regulatorScope.notice
         : institution.type === 'AUTORITE_REGULATION'
-          ? 'Le budget 2026 de cette autorité n’est pas encore publié.'
-          : 'Budget non encore publié pour cette entité.',
+          ? 'Le budget global 2026 de cette autorité n’est pas documenté dans les sources publiques consultées.'
+          : 'Aucun montant officiel n’est documenté ici pour cette entité.',
     functioning_fcfa: null, investment_fcfa: null, functioning_pct: null, investment_pct: null,
   };
   if (regulatorScope && regulatorScope.supplements.length > 0) {
