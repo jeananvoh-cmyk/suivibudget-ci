@@ -45,7 +45,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* Editorial Summary — niveau 1 : comprendre en moins de 10 secondes */}
         <p className="mt-5 text-base sm:text-lg md:text-xl text-slate-600 max-w-3xl mx-auto font-normal leading-relaxed">
-          Suivez <strong className="text-slate-900">{investments.physicalAllCount.toLocaleString('fr-FR')} projets publics</strong> (écoles, centres de santé, eau potable, routes…).
+          Suivez <strong className="text-slate-900">{investments.physicalAllCount.toLocaleString('fr-FR')} projets et opérations recensés</strong> (écoles, centres de santé, eau potable, routes…).
         </p>
 
         {/* Chiffres clés — niveau 2 */}
@@ -55,7 +55,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {hasCompleteState2026Amounts ? formatCompactFCFA(investments.statePhysical2026AmountFcfa) : 'Non consolidé'}
             </p>
             <p className="text-xs sm:text-sm text-slate-600 leading-snug">
-              {investments.statePhysical2026Count.toLocaleString('fr-FR')} projets de l’État prévus en 2026
+              {investments.statePhysical2026Count.toLocaleString('fr-FR')} opérations de l’État recensées en 2026
             </p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 min-w-0">
@@ -63,7 +63,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {hasCompleteLocalCsv2026Amounts ? formatCompactFCFA(investments.localCsvPhysical2026AmountFcfa) : 'Non consolidé'}
             </p>
             <p className="text-xs sm:text-sm text-slate-600 leading-snug">
-              {investments.localCsvPhysical2026Count.toLocaleString('fr-FR')} projets prévus en 2026 pour les communes et régions
+              {investments.localCsvPhysical2026Count.toLocaleString('fr-FR')} opérations recensées en 2026 pour les communes et régions
             </p>
           </div>
         </div>
