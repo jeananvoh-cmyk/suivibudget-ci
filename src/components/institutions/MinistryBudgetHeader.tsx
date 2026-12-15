@@ -61,7 +61,7 @@ export const BudgetReferenceHeader: React.FC<{ institution: Partial<Institution>
     VERIFIED_AMOUNT: 'Source officielle',
     SECONDARY_SOURCE: 'Chiffre presse (budget officiel attendu)',
     TO_VERIFY: 'À confirmer',
-    UNKNOWN: isLocalEntity ? 'Budget municipal non encore publié' : 'Budget non encore publié',
+    UNKNOWN: institution.type === 'AUTORITE_REGULATION' ? 'Budget global non documenté' : isLocalEntity ? 'Budget propre non documenté' : 'Montant non documenté',
   };
   const renderAmount = (amount: BudgetPresentationAmount) => {
     const hideSecondaryWords = isApproximateBillionAmount(amount.amount_fcfa, amount.precision);
