@@ -430,7 +430,7 @@ export const BudgetReportsView: React.FC<{ projectsOverride?: BudgetProject[] }>
           <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 text-right flex-shrink-0">
             <div className="text-[10px] font-black text-slate-400 uppercase">Édition du Rapport</div>
             <div className="text-xs font-black text-slate-800">{formatDateFR(new Date().toISOString())}</div>
-            <div className="text-[10px] font-bold text-slate-600">Données issues de la Loi de finances 2026</div>
+            <div className="text-[10px] font-bold text-slate-600">Catalogue de projets et d’opérations recensés</div>
           </div>
         </div>
 
@@ -447,7 +447,7 @@ export const BudgetReportsView: React.FC<{ projectsOverride?: BudgetProject[] }>
                 <span className="font-black">Total partiel :</span>{' '}
                 <span>
                   {stats.unknownAmountProjectsCount.toLocaleString('fr-FR')} projet(s) sur{' '}
-                  {stats.totalProjects.toLocaleString('fr-FR')} n’ont pas de montant publié. Le total ci-dessous porte uniquement sur les {stats.documentedProjectsCount.toLocaleString('fr-FR')} projet(s) chiffré(s).
+                  {stats.totalProjects.toLocaleString('fr-FR')} n’ont pas de montant renseigné dans le catalogue. Le total ci-dessous porte uniquement sur les {stats.documentedProjectsCount.toLocaleString('fr-FR')} projet(s) avec montant renseigné.
                 </span>
               </div>
             </div>
@@ -737,7 +737,7 @@ export const BudgetReportsView: React.FC<{ projectsOverride?: BudgetProject[] }>
             Synthèse SuiviBudget Côte d’Ivoire — Budgets publics et projets 2026.
           </p>
           <p className="text-[11px]">
-            Établie à partir de la Loi de finances 2026, des budgets communaux publiés et des constats citoyens.
+            Synthèse des projets et montants référencés dans SuiviBudget. Chaque montant conserve la source et le statut de vérification indiqués sur sa fiche.
           </p>
         </div>
 
